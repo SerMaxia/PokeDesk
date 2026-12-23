@@ -38,66 +38,103 @@ function positionActor(actor) {
   actor.el.style.bottom = `${Math.round(GROUND_BOTTOM_PX + actor.y)}px`;
 }
 
+// Multi-lobe merged smoke cloud silhouettes (outline drawn around the whole cluster, not per circle)
+const CLOUD_SHAPES = [
+  // 5-lobe billowy puff
+  `<svg viewBox="0 0 40 30" aria-hidden="true">
+    <g fill="#475569" opacity="0.55">
+      <circle cx="11" cy="18" r="8"/><circle cx="19" cy="12" r="9.5"/><circle cx="28" cy="17" r="7.5"/><circle cx="20" cy="20" r="8"/>
+    </g>
+    <g fill="#d5dfe9">
+      <circle cx="11" cy="18" r="7"/><circle cx="19" cy="12" r="8.5"/><circle cx="28" cy="17" r="6.5"/><circle cx="20" cy="20" r="7"/>
+    </g>
+    <g fill="#ffffff">
+      <circle cx="11" cy="16.2" r="5.6"/><circle cx="18.5" cy="10.5" r="7.2"/><circle cx="27" cy="15.4" r="5.2"/><circle cx="19.5" cy="17" r="5.2"/>
+    </g>
+  </svg>`,
+  // 4-lobe compact cluster
+  `<svg viewBox="0 0 36 28" aria-hidden="true">
+    <g fill="#475569" opacity="0.55">
+      <circle cx="12" cy="16" r="7.5"/><circle cx="20" cy="11" r="8"/><circle cx="25" cy="17" r="6.8"/><circle cx="17" cy="19" r="6.5"/>
+    </g>
+    <g fill="#d5dfe9">
+      <circle cx="12" cy="16" r="6.5"/><circle cx="20" cy="11" r="7"/><circle cx="25" cy="17" r="5.8"/><circle cx="17" cy="19" r="5.5"/>
+    </g>
+    <g fill="#ffffff">
+      <circle cx="11.6" cy="14.5" r="5.2"/><circle cx="19.4" cy="9.8" r="5.8"/><circle cx="24.2" cy="15.6" r="4.5"/>
+    </g>
+  </svg>`,
+  // 3-lobe wispy trailing puff
+  `<svg viewBox="0 0 30 24" aria-hidden="true">
+    <g fill="#475569" opacity="0.5">
+      <circle cx="10" cy="14" r="6.2"/><circle cx="17" cy="10" r="6.8"/><circle cx="21" cy="15" r="5.4"/>
+    </g>
+    <g fill="#dce5ef">
+      <circle cx="10" cy="14" r="5.3"/><circle cx="17" cy="10" r="5.9"/><circle cx="21" cy="15" r="4.5"/>
+    </g>
+    <g fill="#ffffff">
+      <circle cx="9.6" cy="12.8" r="4.2"/><circle cx="16.5" cy="8.9" r="4.8"/><circle cx="20.4" cy="13.9" r="3.4"/>
+    </g>
+  </svg>`
+];
+
 function spawnImpactDust(cx, bottomY, edge = 'floor', speed = 500) {
-  const k = Math.max(0.75, Math.min(1.45, speed / 520));
-  let puffs;
+  const k = Math.max(0.75, Math.min(1.42, speed / 520));
+  let clusters;
 
   if (edge === 'left') {
-    puffs = [
-      { ox: 2, oy: -12, dx: 22, dy: -26, sz: 9 },
-      { ox: 4, oy: -4,  dx: 30, dy: -12, sz: 12 },
-      { ox: 3, oy: 4,   dx: 28, dy: 8,   sz: 11 },
-      { ox: 2, oy: 12,  dx: 20, dy: 24,  sz: 8 },
-      { ox: 6, oy: 0,   dx: 16, dy: -4,  sz: 13 },
-      { ox: 2, oy: -8,  dx: 14, dy: 16,  sz: 7 }
+    clusters = [
+      { ox: 4,  oy: 10,  dx: 24, dy: -22, w: 28, shape: 0, rot: -16 },
+      { ox: 5,  oy: -6,  dx: 28, dy: 16,  w: 26, shape: 1, rot: 14 },
+      { ox: 6,  oy: 2,   dx: 36, dy: -4,  w: 22, shape: 2, rot: 8 },
+      { ox: 3,  oy: -14, dx: 16, dy: 26,  w: 17, shape: 2, rot: -20 }
     ];
   } else if (edge === 'right') {
-    puffs = [
-      { ox: -2, oy: -12, dx: -22, dy: -26, sz: 9 },
-      { ox: -4, oy: -4,  dx: -30, dy: -12, sz: 12 },
-      { ox: -3, oy: 4,   dx: -28, dy: 8,   sz: 11 },
-      { ox: -2, oy: 12,  dx: -20, dy: 24,  sz: 8 },
-      { ox: -6, oy: 0,   dx: -16, dy: -4,  sz: 13 },
-      { ox: -2, oy: -8,  dx: -14, dy: 16,  sz: 7 }
+    clusters = [
+      { ox: -4, oy: 10,  dx: -24, dy: -22, w: 28, shape: 0, rot: 16 },
+      { ox: -5, oy: -6,  dx: -28, dy: 16,  w: 26, shape: 1, rot: -14 },
+      { ox: -6, oy: 2,   dx: -36, dy: -4,  w: 22, shape: 2, rot: -8 },
+      { ox: -3, oy: -14, dx: -16, dy: 26,  w: 17, shape: 2, rot: 20 }
     ];
   } else if (edge === 'ceiling') {
-    puffs = [
-      { ox: -14, oy: -2, dx: -30, dy: 16, sz: 9 },
-      { ox: -6,  oy: -3, dx: -16, dy: 24, sz: 12 },
-      { ox: 0,   oy: -4, dx: 0,   dy: 20, sz: 13 },
-      { ox: 6,   oy: -3, dx: 16,  dy: 24, sz: 12 },
-      { ox: 14,  oy: -2, dx: 30,  dy: 16, sz: 9 },
-      { ox: -9,  oy: -2, dx: -22, dy: 10, sz: 7 }
+    clusters = [
+      { ox: -10, oy: -4, dx: -28, dy: 16, w: 27, shape: 0, rot: -14 },
+      { ox: 10,  oy: -4, dx: 28,  dy: 16, w: 27, shape: 1, rot: 14 },
+      { ox: 0,   oy: -5, dx: 0,   dy: 24, w: 22, shape: 2, rot: 6 }
     ];
   } else {
-    // floor bounce
-    puffs = [
-      { ox: -16, oy: 2, dx: -36, dy: -12, sz: 9 },
-      { ox: -9,  oy: 3, dx: -22, dy: -22, sz: 12 },
-      { ox: -2,  oy: 4, dx: -8,  dy: -26, sz: 13 },
-      { ox: 4,   oy: 4, dx: 8,   dy: -26, sz: 13 },
-      { ox: 10,  oy: 3, dx: 22,  dy: -22, sz: 12 },
-      { ox: 16,  oy: 2, dx: 36,  dy: -12, sz: 9 },
-      { ox: 0,   oy: 2, dx: 0,   dy: -14, sz: 10 }
+    // floor bounce: 2 lush side billowing clouds + 2 lighter curling puffs
+    clusters = [
+      { ox: -12, oy: 4, dx: -34, dy: -12, w: 30, shape: 0, rot: -16 },
+      { ox: 12,  oy: 4, dx: 34,  dy: -12, w: 30, shape: 0, rot: 16 },
+      { ox: -6,  oy: 6, dx: -18, dy: -24, w: 23, shape: 1, rot: -10 },
+      { ox: 6,   oy: 6, dx: 18,  dy: -24, w: 23, shape: 1, rot: 10 },
+      { ox: 0,   oy: 3, dx: 0,   dy: -15, w: 19, shape: 2, rot: 4 }
     ];
   }
 
-  for (const pf of puffs) {
-    const el = document.createElement('span');
-    el.className = 'land-dust';
-    const size = Math.max(6, Math.round(pf.sz * (0.85 + k * 0.25)));
+  for (const cl of clusters) {
+    const el = document.createElement('div');
+    el.className = 'land-dust-cloud';
+    const w = Math.max(15, Math.round(cl.w * (0.85 + k * 0.25)));
+    const h = Math.round(w * 0.76);
     const jitterX = (Math.random() - 0.5) * 6;
     const jitterY = (Math.random() - 0.5) * 5;
-    const dur = (0.42 + Math.random() * 0.14).toFixed(2);
-    el.style.width = `${size}px`;
-    el.style.height = `${size}px`;
-    el.style.left = `${Math.round(cx + pf.ox * k)}px`;
-    el.style.bottom = `${Math.round(bottomY + pf.oy)}px`;
-    el.style.setProperty('--dx', `${Math.round((pf.dx * k) + jitterX)}px`);
-    el.style.setProperty('--dy', `${Math.round((pf.dy * k) + jitterY)}px`);
+    const r0 = Math.round((Math.random() - 0.5) * 16);
+    const dur = (0.44 + Math.random() * 0.14).toFixed(2);
+
+    el.innerHTML = CLOUD_SHAPES[cl.shape];
+    el.style.width = `${w}px`;
+    el.style.height = `${h}px`;
+    el.style.left = `${Math.round(cx + cl.ox * k)}px`;
+    el.style.bottom = `${Math.round(bottomY + cl.oy)}px`;
+    el.style.setProperty('--dx', `${Math.round(cl.dx * k + jitterX)}px`);
+    el.style.setProperty('--dy', `${Math.round(cl.dy * k + jitterY)}px`);
+    el.style.setProperty('--r0', `${r0}deg`);
+    el.style.setProperty('--r1', `${cl.rot}deg`);
     el.style.setProperty('--dur', `${dur}s`);
     stage.appendChild(el);
-    setTimeout(() => el.remove(), 620);
+    setTimeout(() => el.remove(), 660);
   }
 }
 
