@@ -121,7 +121,7 @@ const UPGRADE_CATALOG = {
     id: 'expShare',
     name: 'Multi Exp',
     icon: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/exp-share.png',
-    description: 'Partage 50 % de l’XP des clics/touches à toute ton équipe (2 à 6)',
+    description: 'Partage l’XP des clics/touches et combats à toute ton équipe (Leader : 75 %, Équipe : 50–60 %)',
     maxLevel: 1,
     baseCost: 800,
     costMult: 1.0
@@ -553,7 +553,7 @@ class GameEngine {
   }
 
   xpForNextLevel(level) {
-    return Math.round(50 + 22 * Math.pow(level, 1.55));
+    return Math.round(58 + 25 * Math.pow(level, 1.56));
   }
 
   hasExpShare() {
@@ -631,15 +631,21 @@ class GameEngine {
 
     const totalActions = this.state.totalClicks + this.state.totalKeys;
 
-    // 1 XP per interaction to Team Leader (#1), plus 50% (1 XP every 2 interactions) to rest of team if Multi Exp is active!
+    // XP per interaction:
+    // - Without Multi Exp: Leader #1 focuses 100% (+1 XP / action)
+    // - With Multi Exp ON: Leader #1 shares XP (0.75 XP / action) and slots 2-6 receive 0.5 XP / action
     const team = this.state.pets.filter((p) => p.inTeam).slice(0, 6);
     if (team.length > 0) {
       const leader = team[0];
-      const leveledLeader = this.grantXp(leader, 1);
+      const sharing = team.length > 1 && this.isExpShareActive();
+      let anyLeveled = false;
+
+      if (!sharing || totalActions % 4 !== 0) {
+        if (this.grantXp(leader, 1)) anyLeveled = true;
+      }
       if (totalActions % 100 === 0) this.addHappiness(leader, 1);
 
-      let anyLeveled = leveledLeader;
-      if (team.length > 1 && this.isExpShareActive() && totalActions % 2 === 0) {
+      if (sharing && totalActions % 2 === 0) {
         for (let i = 1; i < team.length; i++) {
           if (this.grantXp(team[i], 1)) anyLeveled = true;
         }
@@ -887,11 +893,11 @@ class GameEngine {
     this.lastPetClick.set(petUid, now);
 
     this.state.coins += 2;
-    this.grantXp(pet, 4);
+    this.grantXp(pet, 3);
     this.addHappiness(pet, 6);
     this.scheduleSave();
     this.emitState();
-    return { ok: true, coinsGained: 2, xpGained: 4, happinessGained: 6 };
+    return { ok: true, coinsGained: 2, xpGained: 3, happinessGained: 6 };
   }
 
   toggleDesk(petUid) {
@@ -1103,12 +1109,12 @@ class GameEngine {
     if (now - last < 1500) return { ok: true, cooldown: true };
     this.lastPetClick.set(key, now);
 
-    const leveled = this.grantXp(pet, 8);
+    const leveled = this.grantXp(pet, 6);
     this.addHappiness(pet, 3);
     if (leveled) this.syncTeamIntoBattle();
     this.scheduleSave();
     this.emitState();
-    return { ok: true, xpGained: 8, leveled };
+    return { ok: true, xpGained: 6, leveled };
   }
 
   // --- Items, Training & Care ---
@@ -1619,20 +1625,20 @@ class GameEngine {
 
   tickBattle() {
     this._daycareTick = (this._daycareTick || 0) + 1;
-    if (this._daycareTick % 12 === 0 && Array.isArray(this.state.daycare) && this.state.daycare.length > 0) {
+    if (this._daycareTick % 16 === 0 && Array.isArray(this.state.daycare) && this.state.daycare.length > 0) {
       for (const dp of this.state.daycare) {
         this.grantXp(dp, 2);
         this.addHappiness(dp, 2);
       }
     }
 
-    // Passive Gym training XP (+4 XP every ~6.6s for each Pokémon in the Gym!)
+    // Passive Gym training XP (+3 XP every ~6.6s for each Pokémon in the Gym!)
     if (this._daycareTick % 6 === 0 && Array.isArray(this.state.gymUids) && this.state.gymUids.length > 0) {
       let gymLeveled = false;
       for (const uid of this.state.gymUids) {
         const gp = this.state.pets.find((p) => p.uid === uid);
         if (gp) {
-          if (this.grantXp(gp, 4)) gymLeveled = true;
+          if (this.grantXp(gp, 3)) gymLeveled = true;
           if (this._daycareTick % 30 === 0) this.addHappiness(gp, 1);
         }
       }
@@ -1734,18 +1740,22 @@ class GameEngine {
     const isBoss = this.battle.isBoss;
     const coinMult = 1 + (this.state.upgrades.coinBoost || 0) * 0.2;
     const coinsWon = Math.round((14 + stage * 8) * (isBoss ? 3.0 : 1.0) * coinMult);
-    const xpWon = Math.round((12 + stage * 6) * (isBoss ? 2.4 : 1.0));
+    const xpWon = Math.round((10 + stage * 4.5) * (isBoss ? 2.2 : 1.0));
 
     this.state.coins += coinsWon;
     this.state.totalBattlesWon += 1;
 
-    for (const ally of this.battle.allies) {
+    const sharing = this.battle.allies.length > 1 && this.isExpShareActive();
+    const leaderXp = sharing ? Math.max(1, Math.round(xpWon * 0.75)) : xpWon;
+    const allyXp = sharing ? Math.max(1, Math.round(xpWon * 0.6)) : Math.max(1, Math.round(xpWon * 0.35));
+
+    this.battle.allies.forEach((ally, idx) => {
       const pet = this.state.pets.find((p) => p.uid === ally.uid);
       if (pet) {
-        this.grantXp(pet, xpWon);
+        this.grantXp(pet, idx === 0 ? leaderXp : allyXp);
         this.addHappiness(pet, isBoss ? 5 : 2);
       }
-    }
+    });
 
     let dropParts = [];
     if (isBoss || Math.random() < 0.2) {
@@ -1770,7 +1780,10 @@ class GameEngine {
     }
 
     const dropMsg = dropParts.length > 0 ? ` (${dropParts.join(', ')})` : '';
-    const winLine = `Victoire Route ${stage} : +${coinsWon} ₽, +${xpWon} XP${dropMsg}`;
+    const xpLog = sharing
+      ? `+${leaderXp} XP Leader / +${allyXp} XP Équipe`
+      : (this.battle.allies.length > 1 ? `+${leaderXp} XP Leader / +${allyXp} XP Alliés` : `+${leaderXp} XP`);
+    const winLine = `Victoire Route ${stage} : +${coinsWon} ₽, ${xpLog}${dropMsg}`;
     this.battle.status = 'victory';
     this.battle.cooldownTicks = 2;
     this.battle.log.unshift(winLine);

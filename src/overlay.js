@@ -235,7 +235,7 @@ function syncActors(snapshot) {
         applyActorClasses(actor);
         const res = await window.pocketDesk.petCreature(pet.uid);
         if (res?.ok && !res.cooldown) {
-          spawnPopText(actor.wrap, '+4 XP  +Bonheur');
+          spawnPopText(actor.wrap, `+${res.xpGained || 3} XP  +Bonheur`);
         } else {
           spawnPopText(actor.wrap, '+Bonheur');
         }

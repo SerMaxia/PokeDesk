@@ -458,7 +458,7 @@ function renderGym(force = false) {
         const res = await window.pocketDesk.cheerGymPet(p.uid);
         const pop = document.createElement('div');
         pop.className = 'pasture-heart';
-        pop.textContent = res?.cooldown ? 'Allez !' : '+8 XP';
+        pop.textContent = res?.cooldown ? 'Allez !' : `+${res?.xpGained || 6} XP`;
         wrap.appendChild(pop);
         setTimeout(() => pop.remove(), 860);
       });
@@ -968,11 +968,11 @@ function renderCollection(force = false) {
     expBtn.classList.toggle('active', snap.limits.expShareActive);
     expBtn.textContent = snap.limits.expShareActive ? 'Multi Exp : ON' : 'Multi Exp : OFF';
     expNote.textContent = snap.limits.expShareActive
-      ? '(Leader #1 : +1 XP, Équipe : +50 % XP / interaction)'
-      : '(Leader #1 : +1 XP / interaction)';
+      ? '(Multi Exp ON — Leader #1 : 75 % XP, Équipe 2–6 : 50–60 % XP)'
+      : '(Multi Exp OFF — Leader #1 : 100 % XP solo)';
   } else {
     expBtn.classList.add('hidden');
-    expNote.textContent = '(Leader #1 : +1 XP / interaction — Multi Exp dispo chez l’Éleveur)';
+    expNote.textContent = '(Leader #1 : 100 % XP solo — Multi Exp dispo chez l’Éleveur)';
   }
 
   const stripEl = document.getElementById('team-slots-strip');
