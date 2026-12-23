@@ -38,6 +38,69 @@ function positionActor(actor) {
   actor.el.style.bottom = `${Math.round(GROUND_BOTTOM_PX + actor.y)}px`;
 }
 
+function spawnImpactDust(cx, bottomY, edge = 'floor', speed = 500) {
+  const k = Math.max(0.75, Math.min(1.45, speed / 520));
+  let puffs;
+
+  if (edge === 'left') {
+    puffs = [
+      { ox: 2, oy: -12, dx: 22, dy: -26, sz: 9 },
+      { ox: 4, oy: -4,  dx: 30, dy: -12, sz: 12 },
+      { ox: 3, oy: 4,   dx: 28, dy: 8,   sz: 11 },
+      { ox: 2, oy: 12,  dx: 20, dy: 24,  sz: 8 },
+      { ox: 6, oy: 0,   dx: 16, dy: -4,  sz: 13 },
+      { ox: 2, oy: -8,  dx: 14, dy: 16,  sz: 7 }
+    ];
+  } else if (edge === 'right') {
+    puffs = [
+      { ox: -2, oy: -12, dx: -22, dy: -26, sz: 9 },
+      { ox: -4, oy: -4,  dx: -30, dy: -12, sz: 12 },
+      { ox: -3, oy: 4,   dx: -28, dy: 8,   sz: 11 },
+      { ox: -2, oy: 12,  dx: -20, dy: 24,  sz: 8 },
+      { ox: -6, oy: 0,   dx: -16, dy: -4,  sz: 13 },
+      { ox: -2, oy: -8,  dx: -14, dy: 16,  sz: 7 }
+    ];
+  } else if (edge === 'ceiling') {
+    puffs = [
+      { ox: -14, oy: -2, dx: -30, dy: 16, sz: 9 },
+      { ox: -6,  oy: -3, dx: -16, dy: 24, sz: 12 },
+      { ox: 0,   oy: -4, dx: 0,   dy: 20, sz: 13 },
+      { ox: 6,   oy: -3, dx: 16,  dy: 24, sz: 12 },
+      { ox: 14,  oy: -2, dx: 30,  dy: 16, sz: 9 },
+      { ox: -9,  oy: -2, dx: -22, dy: 10, sz: 7 }
+    ];
+  } else {
+    // floor bounce
+    puffs = [
+      { ox: -16, oy: 2, dx: -36, dy: -12, sz: 9 },
+      { ox: -9,  oy: 3, dx: -22, dy: -22, sz: 12 },
+      { ox: -2,  oy: 4, dx: -8,  dy: -26, sz: 13 },
+      { ox: 4,   oy: 4, dx: 8,   dy: -26, sz: 13 },
+      { ox: 10,  oy: 3, dx: 22,  dy: -22, sz: 12 },
+      { ox: 16,  oy: 2, dx: 36,  dy: -12, sz: 9 },
+      { ox: 0,   oy: 2, dx: 0,   dy: -14, sz: 10 }
+    ];
+  }
+
+  for (const pf of puffs) {
+    const el = document.createElement('span');
+    el.className = 'land-dust';
+    const size = Math.max(6, Math.round(pf.sz * (0.85 + k * 0.25)));
+    const jitterX = (Math.random() - 0.5) * 6;
+    const jitterY = (Math.random() - 0.5) * 5;
+    const dur = (0.42 + Math.random() * 0.14).toFixed(2);
+    el.style.width = `${size}px`;
+    el.style.height = `${size}px`;
+    el.style.left = `${Math.round(cx + pf.ox * k)}px`;
+    el.style.bottom = `${Math.round(bottomY + pf.oy)}px`;
+    el.style.setProperty('--dx', `${Math.round((pf.dx * k) + jitterX)}px`);
+    el.style.setProperty('--dy', `${Math.round((pf.dy * k) + jitterY)}px`);
+    el.style.setProperty('--dur', `${dur}s`);
+    stage.appendChild(el);
+    setTimeout(() => el.remove(), 620);
+  }
+}
+
 function triggerLandingSquash(actor, hard = false) {
   actor.el.classList.remove('landing-squash', 'landing-squash-hard');
   void actor.el.offsetWidth;
@@ -46,24 +109,6 @@ function triggerLandingSquash(actor, hard = false) {
   actor.squashTimer = setTimeout(() => {
     actor.el.classList.remove('landing-squash', 'landing-squash-hard');
   }, hard ? 350 : 290);
-
-  if (hard) {
-    const offsets = [
-      { left: '28%', dx: '-18px', dy: '-8px' },
-      { left: '40%', dx: '-10px', dy: '-14px' },
-      { left: '60%', dx: '10px', dy: '-14px' },
-      { left: '72%', dx: '18px', dy: '-8px' }
-    ];
-    for (const o of offsets) {
-      const p = document.createElement('span');
-      p.className = 'land-dust';
-      p.style.left = o.left;
-      p.style.setProperty('--dx', o.dx);
-      p.style.setProperty('--dy', o.dy);
-      actor.wrap.appendChild(p);
-      setTimeout(() => p.remove(), 400);
-    }
-  }
 }
 
 function releaseActiveDrag(e = null) {
@@ -546,30 +591,46 @@ function loop(now) {
 
       // Side screen walls bounce
       if (actor.x < wallMinX) {
+        const hitSpd = Math.abs(actor.vx);
         actor.x = wallMinX;
-        actor.vx = Math.abs(actor.vx) * WALL_RESTITUTION;
+        actor.vx = hitSpd * WALL_RESTITUTION;
         actor.facingLeft = false;
         actor.el.classList.toggle('facing-right', true);
+        if (hitSpd > 75) {
+          spawnImpactDust(6, GROUND_BOTTOM_PX + actor.y + h * 0.45, 'left', hitSpd);
+          triggerLandingSquash(actor, hitSpd > 520);
+        }
       } else if (actor.x > wallMaxX) {
+        const hitSpd = Math.abs(actor.vx);
         actor.x = wallMaxX;
-        actor.vx = -Math.abs(actor.vx) * WALL_RESTITUTION;
+        actor.vx = -hitSpd * WALL_RESTITUTION;
         actor.facingLeft = true;
         actor.el.classList.toggle('facing-right', false);
+        if (hitSpd > 75) {
+          spawnImpactDust(window.innerWidth - 6, GROUND_BOTTOM_PX + actor.y + h * 0.45, 'right', hitSpd);
+          triggerLandingSquash(actor, hitSpd > 520);
+        }
       }
 
       // Top screen edge bounce
       if (actor.y > ceilY) {
+        const hitSpd = Math.abs(actor.vy);
         actor.y = ceilY;
-        actor.vy = -Math.abs(actor.vy) * 0.35;
+        actor.vy = -hitSpd * 0.35;
+        if (hitSpd > 75) {
+          spawnImpactDust(actor.x + w * 0.5, window.innerHeight - 6, 'ceiling', hitSpd);
+          triggerLandingSquash(actor, hitSpd > 520);
+        }
       }
 
-      // Taskbar floor impact & bounce!
+      // Taskbar floor impact & bounce! (Dust on every bounce contact, NOT the final settle)
       if (actor.y <= 0) {
         actor.y = 0;
         const impact = Math.abs(actor.vy);
         if (impact > MIN_BOUNCE_SPEED) {
           actor.vy = impact * BOUNCE_RESTITUTION;
           actor.vx *= 0.68;
+          spawnImpactDust(actor.x + w * 0.5, GROUND_BOTTOM_PX + 2, 'floor', impact);
           triggerLandingSquash(actor, impact > 560);
         } else {
           actor.vy = 0;
