@@ -459,7 +459,7 @@ function renderGym(force = false) {
         const pop = document.createElement('div');
         pop.className = 'pasture-heart';
         pop.textContent = res?.cooldown ? 'Allez !' : `+${res?.xpGained || 6} XP`;
-        wrap.appendChild(pop);
+        el.appendChild(pop);
         setTimeout(() => pop.remove(), 860);
       });
 
@@ -494,7 +494,7 @@ function renderGym(force = false) {
     }
   });
 
-  // Left panel: PC list sorted with Gym members first + quick Inscrire/Retirer toggle
+  // Left panel: PC list sorted with Gym members first + quick Inscrire/Désinscrire toggle
   const sortedPets = [...snap.pets].sort((a, b) => Number(b.inGym) - Number(a.inGym) || b.level - a.level);
   const petListEl = document.getElementById('training-pet-list');
   petListEl.innerHTML = sortedPets.map((p) => {
@@ -503,11 +503,15 @@ function renderGym(force = false) {
     return `
       <div class="training-pet-row ${sel ? 'selected' : ''}" data-train-pick="${p.uid}">
         ${getSpriteTag(sp, p.shiny, '', true)}
-        <div style="flex:1; min-width:0;">
-          <div style="font-weight:800; font-size:12.5px;">${shinyBadge(p.shiny)}${p.nickname || sp.name}${genderBadge(p.gender)}</div>
-          <div class="muted small">Niv.${p.level} • Bonheur ${p.happiness}/255</div>
+        <div class="training-pet-info">
+          <div class="training-pet-name">${shinyBadge(p.shiny)}${p.nickname || sp.name}${genderBadge(p.gender)}</div>
+          <div class="training-pet-meta muted small">Niv.${p.level} • Bonheur ${p.happiness}/255</div>
         </div>
-        <button class="btn-mini ${p.inGym ? 'active' : ''}" data-toggle-gym="${p.uid}">${p.inGym ? 'Dans Gym' : 'Inscrire'}</button>
+        <button class="btn-mini btn-gym-toggle ${p.inGym ? 'in-gym' : ''}" data-toggle-gym="${p.uid}">
+          ${p.inGym
+            ? '<span class="gym-lbl-default">S’entraîne</span><span class="gym-lbl-hover">Désinscrire</span>'
+            : 'Inscrire'}
+        </button>
       </div>
     `;
   }).join('');
@@ -525,7 +529,7 @@ function renderGym(force = false) {
       e.stopPropagation();
       const res = await window.pocketDesk.toggleGym(btn.dataset.toggleGym);
       if (!res.ok) showToast(res.error);
-      else showToast(res.inGym ? 'Inscrit à la Salle d’Entraînement !' : 'Retiré de la Salle d’Entraînement.');
+      else showToast(res.inGym ? 'Inscrit au Dojo !' : 'Désinscrit du Dojo.');
     });
   });
 
@@ -639,7 +643,7 @@ function renderDaycare(force = false) {
         const heart = document.createElement('div');
         heart.className = 'pasture-heart';
         heart.textContent = '+Bonheur';
-        wrap.appendChild(heart);
+        el.appendChild(heart);
         setTimeout(() => heart.remove(), 860);
       });
 
