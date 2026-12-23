@@ -1,0 +1,6 @@
+node_modules/
+data/save.json
+*.lnk
+*.log
+.DS_Store
+Thumbs.db

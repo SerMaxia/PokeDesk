@@ -1,0 +1,379 @@
+{
+  "version": 1,
+  "trainingItems": [
+    {
+      "id": "exp-candy-s",
+      "name": "Bonbon Exp. S",
+      "category": "training",
+      "xpGain": 150,
+      "happinessGain": 5,
+      "cost": 50,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/exp-candy-s.png",
+      "description": "Octroie +150 XP et +5 Bonheur à un Pokémon."
+    },
+    {
+      "id": "exp-candy-m",
+      "name": "Bonbon Exp. M",
+      "category": "training",
+      "xpGain": 550,
+      "happinessGain": 8,
+      "cost": 160,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/exp-candy-m.png",
+      "description": "Octroie +550 XP et +8 Bonheur à un Pokémon."
+    },
+    {
+      "id": "exp-candy-l",
+      "name": "Bonbon Exp. L",
+      "category": "training",
+      "xpGain": 1800,
+      "happinessGain": 12,
+      "cost": 450,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/exp-candy-l.png",
+      "description": "Octroie +1 800 XP et +12 Bonheur à un Pokémon."
+    },
+    {
+      "id": "rare-candy",
+      "name": "Super Bonbon",
+      "category": "training",
+      "levelGain": 1,
+      "happinessGain": 10,
+      "cost": 300,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rare-candy.png",
+      "description": "Fait immédiatement monter un Pokémon de +1 niveau."
+    },
+    {
+      "id": "sitrus-berry",
+      "name": "Baie Sitrus",
+      "category": "care",
+      "xpGain": 15,
+      "happinessGain": 35,
+      "cost": 65,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rare-candy.png",
+      "description": "Friandise appréciée : +35 Bonheur et +15 XP."
+    },
+    {
+      "id": "soothe-bell-treat",
+      "name": "Bain & Toilettage",
+      "category": "care",
+      "xpGain": 25,
+      "happinessGain": 80,
+      "cost": 150,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rare-candy.png",
+      "description": "Soin complet chez l’Éleveur : +80 Bonheur immédiatement."
+    }
+  ],
+  "evolutionItems": [
+    {
+      "id": "up-grade",
+      "name": "Améliorator",
+      "category": "evo-item",
+      "cost": 320,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rare-candy.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "auspicious-armor",
+      "name": "Armure de la Fortune",
+      "category": "evo-item",
+      "cost": 320,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/auspicious-armor.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "malicious-armor",
+      "name": "Armure de la Rancune",
+      "category": "evo-item",
+      "cost": 320,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/dusk-stone.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "peat-block",
+      "name": "Bloc de Tourbe",
+      "category": "evo-item",
+      "cost": 320,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rare-candy.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "unremarkable-teacup",
+      "name": "Bol Médiocre",
+      "category": "evo-item",
+      "cost": 320,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/cracked-pot.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "dubious-disc",
+      "name": "CD Dubieux",
+      "category": "evo-item",
+      "cost": 320,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/dubious-disc.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "whipped-dream",
+      "name": "Chantibonbon",
+      "category": "evo-item",
+      "cost": 320,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rare-candy.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "razor-fang",
+      "name": "Croc Rasoir",
+      "category": "evo-item",
+      "cost": 320,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rare-candy.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "deep-sea-tooth",
+      "name": "Dent Océan",
+      "category": "evo-item",
+      "cost": 320,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/deep-sea-tooth.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "prism-scale",
+      "name": "Écaille Bel",
+      "category": "evo-item",
+      "cost": 320,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rare-candy.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "dragon-scale",
+      "name": "Écaille Draco",
+      "category": "evo-item",
+      "cost": 320,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/dragon-scale.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "deep-sea-scale",
+      "name": "Écaille Océan",
+      "category": "evo-item",
+      "cost": 320,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/deep-sea-scale.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "electirizer",
+      "name": "Électiriseur",
+      "category": "evo-item",
+      "cost": 320,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/electirizer.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "linking-cord",
+      "name": "Fil de Liaison",
+      "category": "trade",
+      "cost": 350,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/escape-rope.png",
+      "description": "Objet mystérieux qui déclenche les évolutions habituellement réservées aux échanges."
+    },
+    {
+      "id": "strawberry-sweet",
+      "name": "Fraise en Sucre",
+      "category": "evo-item",
+      "cost": 320,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rare-candy.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "razor-claw",
+      "name": "Griffe Rasoir",
+      "category": "evo-item",
+      "cost": 320,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rare-candy.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "magmarizer",
+      "name": "Magmariseur",
+      "category": "evo-item",
+      "cost": 320,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rare-candy.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "metal-alloy",
+      "name": "Métal Composite",
+      "category": "evo-item",
+      "cost": 320,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rare-candy.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "black-augurite",
+      "name": "Obsidienne",
+      "category": "evo-item",
+      "cost": 320,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/black-augurite.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "metal-coat",
+      "name": "Peau Métal",
+      "category": "evo-item",
+      "cost": 320,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rare-candy.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "dawn-stone",
+      "name": "Pierre Aube",
+      "category": "stone",
+      "cost": 250,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/dawn-stone.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "water-stone",
+      "name": "Pierre Eau",
+      "category": "stone",
+      "cost": 250,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rare-candy.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "shiny-stone",
+      "name": "Pierre Éclat",
+      "category": "stone",
+      "cost": 250,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rare-candy.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "fire-stone",
+      "name": "Pierre Feu",
+      "category": "stone",
+      "cost": 250,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/fire-stone.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "thunder-stone",
+      "name": "Pierre Foudre",
+      "category": "stone",
+      "cost": 250,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rare-candy.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "ice-stone",
+      "name": "Pierre Glace",
+      "category": "stone",
+      "cost": 250,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/ice-stone.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "moon-stone",
+      "name": "Pierre Lune",
+      "category": "stone",
+      "cost": 250,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rare-candy.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "dusk-stone",
+      "name": "Pierre Nuit",
+      "category": "stone",
+      "cost": 250,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/dusk-stone.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "oval-stone",
+      "name": "Pierre Ovale",
+      "category": "stone",
+      "cost": 250,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rare-candy.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "leaf-stone",
+      "name": "Pierre Plante",
+      "category": "stone",
+      "cost": 250,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rare-candy.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "sun-stone",
+      "name": "Pierre Soleil",
+      "category": "stone",
+      "cost": 250,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rare-candy.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "tart-apple",
+      "name": "Pomme Acidulée",
+      "category": "evo-item",
+      "cost": 320,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rare-candy.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "syrupy-apple",
+      "name": "Pomme Nectar",
+      "category": "evo-item",
+      "cost": 320,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rare-candy.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "sweet-apple",
+      "name": "Pomme Sucrée",
+      "category": "evo-item",
+      "cost": 320,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rare-candy.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "protector",
+      "name": "Protecteur",
+      "category": "evo-item",
+      "cost": 320,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rare-candy.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "kings-rock",
+      "name": "Roche Royale",
+      "category": "evo-item",
+      "cost": 320,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rare-candy.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "sachet",
+      "name": "Sachet Senteur",
+      "category": "evo-item",
+      "cost": 320,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rare-candy.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "cracked-pot",
+      "name": "Théière Fêlée",
+      "category": "evo-item",
+      "cost": 320,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/cracked-pot.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    },
+    {
+      "id": "reaper-cloth",
+      "name": "Tissu Fauche",
+      "category": "evo-item",
+      "cost": 320,
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rare-candy.png",
+      "description": "Objet d’évolution requis par certaines espèces de Pokémon."
+    }
+  ]
+}

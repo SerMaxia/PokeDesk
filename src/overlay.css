@@ -1,0 +1,423 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.pixel {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+#stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.desk-pet {
+  position: absolute;
+  bottom: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: grab;
+  pointer-events: auto;
+  transition: filter 0.15s ease;
+  will-change: transform, left;
+}
+
+.desk-pet:active {
+  cursor: grabbing;
+}
+
+.desk-pet-sprite-wrap {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.desk-pet-img {
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
+  transform-origin: bottom center;
+}
+
+.desk-pet.is-static.idle .desk-pet-sprite-wrap {
+  animation: petStaticIdle 1.6s ease-in-out infinite;
+}
+
+.desk-pet.facing-right .desk-pet-img {
+  transform: scaleX(-1);
+}
+
+.desk-pet.walking .desk-pet-sprite-wrap {
+  animation: petWalk 0.42s ease-in-out infinite;
+}
+
+.desk-pet.hopping .desk-pet-sprite-wrap {
+  animation: petHop 0.45s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.desk-pet.sleeping .desk-pet-sprite-wrap {
+  opacity: 0.9;
+}
+
+.desk-pet.shiny-fallback .desk-pet-img {
+  filter: hue-rotate(48deg) saturate(1.2) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+}
+
+.desk-pet.shiny .desk-pet-img {
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+}
+
+.shiny-sparkle {
+  position: absolute;
+  font-size: 11px;
+  color: #fde047;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+  animation: shinyGlint 0.7s ease-out forwards;
+}
+
+@keyframes shinyGlint {
+  0% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+  45% { opacity: 1; transform: scale(1.15) rotate(35deg); }
+  100% { opacity: 0; transform: scale(0.4) translateY(-8px) rotate(75deg); }
+}
+
+.pet-tag {
+  margin-bottom: 2px;
+  padding: 2px 6px;
+  border-radius: 0;
+  background: #181c22;
+  color: #f8fafc;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+  border: 1px solid #cbd5e1;
+  pointer-events: none;
+}
+
+.desk-pet:hover .pet-tag {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+body.hide-pet-tags .pet-tag {
+  display: none;
+}
+
+.float-pop {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  font-weight: 700;
+  color: #fde047;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+  animation: floatUp 0.9s ease-out forwards;
+  white-space: nowrap;
+}
+
+.zzz-pop {
+  position: absolute;
+  top: -4px;
+  right: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #93c5fd;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+  animation: floatUp 1.6s ease-out infinite;
+}
+
+/* Corner HUD */
+#corner-hud {
+  position: fixed;
+  bottom: 8px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+#corner-hud.pos-right {
+  right: 14px;
+  left: auto;
+}
+
+#corner-hud.pos-left {
+  left: 14px;
+  right: auto;
+  flex-direction: row-reverse;
+}
+
+#corner-hud.hidden,
+.hud-pill.hidden,
+.hud-btn.hidden {
+  display: none;
+}
+
+.hud-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 2px;
+  background: #181c22;
+  border: 2px solid #cbd5e1;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  color: #f8fafc;
+  min-width: 146px;
+  transition: transform 0.1s ease;
+  transform-origin: bottom center;
+}
+
+.hud-pill:hover {
+  transform: translateY(-2px);
+  border-color: #ffffff;
+}
+
+.hud-pill.ready {
+  border-color: #fde047;
+  animation: readyPulse 1.2s ease-in-out infinite;
+}
+
+/* Compact Mode: just the egg + crisp segmented DS progress bar underneath */
+.hud-pill.mode-compact {
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 4px 5px 3px;
+  border-radius: 0;
+}
+
+.hud-pill.mode-compact .hud-egg-top {
+  display: none;
+}
+
+.hud-pill.mode-compact .hud-egg-info {
+  width: 44px;
+  flex: none;
+}
+
+.hud-pill.mode-compact .hud-bar {
+  height: 6px;
+  border-radius: 0;
+  background: #181c22;
+  border: 1px solid #cbd5e1;
+  box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.6);
+}
+
+.hud-pill.mode-compact #hud-egg-img {
+  width: 34px;
+  height: 34px;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.55));
+}
+
+.hud-pill.transparent-bg {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.hud-pill.transparent-bg:hover {
+  border-color: transparent;
+}
+
+.hud-pill.transparent-bg.ready {
+  box-shadow: none;
+  border-color: transparent;
+}
+
+.hud-pill.transparent-bg.ready #hud-egg-img {
+  filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.95));
+  animation: eggWobble 0.65s ease-in-out infinite;
+}
+
+.hud-egg-hover-tip {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%) translateY(3px);
+  padding: 2px 6px;
+  border-radius: 0;
+  background: #181c22;
+  border: 1px solid #cbd5e1;
+  color: #f8fafc;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+.hud-pill.mode-compact:hover .hud-egg-hover-tip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.hud-pill.mode-full .hud-egg-hover-tip {
+  display: none;
+}
+
+.hatch-banner {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 0;
+  background: #181c22;
+  border: 2px solid #cbd5e1;
+  border-left: 4px solid #cc2232;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+  animation: bannerFade 3.2s ease forwards;
+}
+
+#corner-hud.pos-left .hatch-banner {
+  left: 0;
+  right: auto;
+}
+
+.hatch-banner img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+@keyframes bannerFade {
+  0% { opacity: 0; transform: translateY(6px); }
+  12% { opacity: 1; transform: translateY(0); }
+  82% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-8px); }
+}
+
+#hud-egg-img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.hud-egg-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.hud-egg-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  gap: 6px;
+}
+
+.hud-bar {
+  width: 100%;
+  height: 6px;
+  border-radius: 0;
+  background: #232a34;
+  overflow: hidden;
+}
+
+#hud-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 0;
+  background: #38c45e;
+  transition: width 0.2s ease;
+}
+
+.hud-pill.ready #hud-bar-fill {
+  background: #f59e0b;
+}
+
+.hud-btn {
+  padding: 5px 9px;
+  border-radius: 0;
+  border: 2px solid #6b0f18;
+  background: linear-gradient(180deg, #e03444 0%, #e03444 49%, #cc2232 50%, #9b1623 100%);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45);
+  transition: transform 0.08s ease;
+}
+
+.hud-btn:hover {
+  transform: translateY(-1px);
+  background: #dc2626;
+}
+
+@keyframes petStaticIdle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes petWalk {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(2deg); }
+}
+
+@keyframes petBreathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.95) scaleX(1.03); }
+}
+
+@keyframes petHop {
+  0% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-18px) scale(1.06); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes petSleep {
+  0%, 100% { transform: scaleY(0.92); }
+  50% { transform: scaleY(0.87) scaleX(1.04); }
+}
+
+@keyframes floatUp {
+  0% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, -22px); }
+}
+
+@keyframes readyPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+@keyframes eggWobble {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-9deg); }
+  75% { transform: rotate(9deg); }
+}

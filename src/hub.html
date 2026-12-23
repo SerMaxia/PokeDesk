@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>PokéDesk — PC Pokémon</title>
+  <link rel="stylesheet" href="hub.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- DS-STYLE SIDEBAR -->
+    <aside class="sidebar">
+      <div class="pokedex-brand">
+        <div class="dex-lens"></div>
+        <div class="dex-brand-text">
+          <h1>PokéDesk</h1>
+          <div class="dex-leds">
+            <span class="led led-red"></span>
+            <span class="led led-yellow"></span>
+            <span class="led led-green"></span>
+            <span id="time-pill" class="time-tag">Jour</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="incubator">
+          <span class="nav-left">
+            <img class="nav-icon pixel" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/lucky-egg.png" alt="" />
+            <span>Couveuse</span>
+          </span>
+        </button>
+        <button class="nav-btn" data-tab="daycare">
+          <span class="nav-left">
+            <img class="nav-icon pixel" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/soothe-bell.png" alt="" />
+            <span>Pension</span>
+          </span>
+          <span id="nav-daycare-badge" class="nav-badge hidden">0</span>
+        </button>
+        <button class="nav-btn" data-tab="gym">
+          <span class="nav-left">
+            <img class="nav-icon pixel" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/black-belt.png" alt="" />
+            <span>Dojo</span>
+          </span>
+          <span id="nav-gym-badge" class="nav-badge badge-green hidden">0/4</span>
+        </button>
+        <button class="nav-btn" data-tab="collection">
+          <span class="nav-left">
+            <img class="nav-icon pixel" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt="" />
+            <span>Boîte PC</span>
+          </span>
+          <span id="nav-evo-badge" class="nav-badge badge-green hidden" title="Pokémon prêt(s) à évoluer">0</span>
+        </button>
+        <button class="nav-btn" data-tab="battle">
+          <span class="nav-left">
+            <img class="nav-icon pixel" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/vs-seeker.png" alt="" />
+            <span>Combats</span>
+          </span>
+        </button>
+        <button class="nav-btn" data-tab="shop">
+          <span class="nav-left">
+            <img class="nav-icon pixel" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/oval-charm.png" alt="" />
+            <span>Éleveur</span>
+          </span>
+        </button>
+        <button class="nav-btn" data-tab="dex">
+          <span class="nav-left">
+            <img class="nav-icon pixel" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/town-map.png" alt="" />
+            <span>Pokédex</span>
+          </span>
+        </button>
+        <button class="nav-btn" data-tab="sprites">
+          <span class="nav-left">
+            <img class="nav-icon pixel" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/gb-sounds.png" alt="" />
+            <span>Options</span>
+          </span>
+        </button>
+      </nav>
+
+      <div class="sidebar-stats">
+        <div class="stat-row">
+          <span class="stat-label">
+            <img class="mini-icon pixel" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/amulet-coin.png" alt="" />
+            Pokédollars
+          </span>
+          <strong id="stat-coins">0 ₽</strong>
+        </div>
+        <div class="stat-row"><span>Pas (Clics/Touches)</span><strong id="stat-inputs">0</strong></div>
+        <div class="stat-row"><span>Éclosions</span><strong id="stat-hatched">0</strong></div>
+        <div class="stat-row"><span>Route Max</span><strong id="stat-stage">1</strong></div>
+      </div>
+
+      <button id="btn-quit-app" class="btn-quit">Quitter PokéDesk</button>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+      <!-- TAB: INCUBATOR -->
+      <section id="tab-incubator" class="tab-panel active">
+        <div class="ds-banner">
+          <div>
+            <h2>Couveuse d’Œufs</h2>
+            <p class="banner-sub">Chaque clic ou frappe clavier fait avancer tes œufs comme des pas dans le jeu.</p>
+          </div>
+          <div class="header-badges">
+            <span class="ds-chip" id="badge-hatch-power">Pas : +1 / action</span>
+            <span class="ds-chip chip-accent" id="badge-shiny-rate">Shiny : 5%</span>
+          </div>
+        </div>
+
+        <div class="auto-hatch-bar">
+          <label class="auto-hatch-toggle">
+            <input type="checkbox" id="opt-auto-hatch" checked />
+            <span><strong>Enchaînement automatique</strong> — envoie les œufs éclos à la Pension et lance le suivant</span>
+          </label>
+          <select id="opt-auto-hatch-order">
+            <option value="rarest">Priorité : Plus rare d’abord</option>
+            <option value="common">Priorité : Standard d’abord</option>
+          </select>
+        </div>
+
+        <div id="incubator-slots" class="incubator-grid"></div>
+
+        <h3 class="section-title">Sac d’Œufs</h3>
+        <div id="egg-inventory" class="egg-inv-grid"></div>
+
+        <h3 class="section-title">Dernières éclosions</h3>
+        <div id="recent-hatches" class="recent-hatches-grid"></div>
+      </section>
+
+      <!-- TAB: DAYCARE (PENSION) -->
+      <section id="tab-daycare" class="tab-panel">
+        <div class="ds-banner banner-green">
+          <div>
+            <h2>Pension Pokémon</h2>
+            <p class="banner-sub">Les œufs éclos automatiquement en arrière-plan t’attendent dans la prairie et gagnent XP et Bonheur.</p>
+          </div>
+          <div class="btn-row" id="daycare-prairie-actions">
+            <button id="btn-claim-all-daycare" class="btn-primary">Tout transférer au PC</button>
+            <button id="btn-release-dups-daycare" class="btn-secondary">Relâcher doublons</button>
+          </div>
+        </div>
+
+        <div id="daycare-pasture" class="daycare-pasture">
+          <div class="pasture-sky">
+            <div class="pasture-cloud cloud-1"></div>
+            <div class="pasture-cloud cloud-2"></div>
+            <div class="pasture-house">
+              <div class="house-roof"></div>
+              <div class="house-body">
+                <div class="house-window"></div>
+                <div class="house-door"></div>
+                <div class="house-window"></div>
+              </div>
+              <div class="house-sign">PENSION</div>
+            </div>
+          </div>
+          <div class="pasture-fence"></div>
+          <div class="pasture-grass" id="daycare-stage">
+            <div id="daycare-empty-msg" class="daycare-empty-msg">
+              La prairie est vide. Les prochains œufs éclos en arrière-plan joueront ici.
+            </div>
+          </div>
+        </div>
+
+        <h3 class="section-title" id="daycare-list-title">Pokémon à la Pension (0)</h3>
+        <div id="daycare-cards" class="daycare-compact-grid"></div>
+      </section>
+
+      <!-- TAB: DOJO (SALLE D'ENTRAÎNEMENT) -->
+      <section id="tab-gym" class="tab-panel">
+        <div class="ds-banner banner-red">
+          <div>
+            <h2>Dojo d’Entraînement</h2>
+            <p class="banner-sub">Inscris jusqu’à 4 Pokémon : ils s’entraînent en continu (+4 XP / 6s). Clique dessus pour les encourager ou donne-leur des Bonbons Exp.</p>
+          </div>
+          <div class="header-badges">
+            <span class="ds-chip" id="gym-header-chip">Inscrits : 0 / 4</span>
+          </div>
+        </div>
+
+        <div id="gym-enclosure" class="gym-enclosure">
+          <div class="gym-wall">
+            <div class="gym-window gw-1"></div>
+            <div class="gym-banner-center">
+              <span>DOJO POKÉDESK</span>
+            </div>
+            <div class="gym-window gw-2"></div>
+            <div class="punch-bag-wrap" title="Sac de frappe">
+              <div class="punch-chain"></div>
+              <div class="punch-bag"></div>
+            </div>
+          </div>
+          <div class="gym-trim"></div>
+          <div class="gym-floor" id="gym-stage">
+            <div class="gym-mat">
+              <div class="gym-mat-circle"></div>
+            </div>
+            <div class="gym-dumbbells" title="Haltères"></div>
+            <div id="gym-empty-msg" class="daycare-empty-msg">
+              Inscris jusqu’à 4 Pokémon ci-dessous : ils s’entraînent ici et gagnent de l’XP en continu (+4 XP / 6s). Clique dessus pour les encourager !
+            </div>
+          </div>
+        </div>
+
+        <div class="training-split" style="margin-top: 12px;">
+          <div class="ds-card">
+            <div class="pc-box-header">
+              <span>INSCRITS AU DOJO & BOÎTE PC</span>
+              <span id="gym-slots-label" class="muted small">0 / 4</span>
+            </div>
+            <div id="training-pet-list" class="training-pet-list"></div>
+          </div>
+          <div class="ds-card">
+            <div class="pc-box-header">
+              <span>BONBONS EXP. & SOINS DE BONHEUR</span>
+            </div>
+            <div id="training-selected-info" class="training-selected-info"></div>
+            <div id="training-items-grid" class="training-items-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: PC BOX (COLLECTION) -->
+      <section id="tab-collection" class="tab-panel">
+        <div class="ds-banner banner-blue">
+          <div>
+            <h2>Système de Stockage PC</h2>
+            <p class="banner-sub" id="collection-summary">0 Pokémon — 0/6 sur le bureau — 0/6 en équipe</p>
+          </div>
+          <div class="filter-bar">
+            <input type="text" id="search-pets" class="search-input" placeholder="Nom ou #..." />
+            <select id="filter-type-pets"><option value="all">Tous types</option></select>
+            <select id="filter-rarity">
+              <option value="all">Toutes raretés</option>
+              <option value="common">Commun</option>
+              <option value="rare">Rare</option>
+              <option value="epic">Épique</option>
+              <option value="legendary">Légendaire</option>
+              <option value="mythic">Fabuleux</option>
+            </select>
+            <select id="sort-pets">
+              <option value="power">Puissance</option>
+              <option value="level">Niveau</option>
+              <option value="dex">N° Pokédex</option>
+              <option value="recent">Récents</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 6-slot Team Bar -->
+        <div class="team-bar-card">
+          <div class="team-bar-header">
+            <div class="team-bar-title">
+              <img class="mini-icon pixel" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt="" />
+              <strong>Équipe active</strong>
+              <span class="muted small" id="team-bar-count">0 / 6</span>
+              <span class="muted small" id="team-xp-note">(Leader #1 : +1 XP / interaction)</span>
+            </div>
+            <div class="btn-row">
+              <button id="btn-toggle-expshare" class="btn-mini hidden" title="Activer/désactiver le Multi Exp (50% XP aux slots 2–6)">Multi Exp : ON</button>
+              <button id="btn-sync-desk-team" class="btn-mini active">Afficher l’équipe sur le bureau</button>
+              <button id="btn-desk-leader-only" class="btn-mini">Uniquement le 1er</button>
+            </div>
+          </div>
+          <div id="team-slots-strip" class="team-slots-strip"></div>
+        </div>
+
+        <!-- Split PC Box + Summary Pane -->
+        <div class="pc-split">
+          <div class="pc-box-pane" id="pc-box-dropzone">
+            <div class="pc-box-header">
+              <span>BOÎTE PC (glisse vers l’équipe ou dépose ici pour retirer)</span>
+              <span id="pc-box-count" class="muted small">0 Pokémon</span>
+            </div>
+            <div id="pet-grid" class="pc-box-grid"></div>
+          </div>
+
+          <div id="pet-summary-pane" class="pc-summary-pane">
+            <div class="summary-empty">Sélectionne un Pokémon dans la Boîte PC pour voir sa fiche.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: BATTLE -->
+      <section id="tab-battle" class="tab-panel">
+        <div class="ds-banner banner-red">
+          <div>
+            <h2>Combats sur Route</h2>
+            <p class="banner-sub">Ton équipe (1 à 6) gagne XP, Pokédollars, Bonheur, œufs et objets d’évolution sur les Boss.</p>
+          </div>
+          <div class="battle-controls">
+            <button id="btn-stage-prev" class="btn-secondary">Préc.</button>
+            <span id="battle-stage-label" class="stage-badge">Route 1</span>
+            <button id="btn-stage-next" class="btn-secondary">Suiv.</button>
+            <button id="btn-toggle-battle" class="btn-primary">Pause</button>
+          </div>
+        </div>
+
+        <div class="arena-box">
+          <div class="arena-side">
+            <div class="side-title">Ton Équipe</div>
+            <div id="arena-allies" class="fighters-col"></div>
+          </div>
+          <div class="arena-vs">VS</div>
+          <div class="arena-side">
+            <div class="side-title" id="enemy-side-title">Pokémon Sauvages</div>
+            <div id="arena-enemies" class="fighters-col"></div>
+          </div>
+        </div>
+
+        <div class="battle-log-box">
+          <h3>Journal de combat</h3>
+          <ul id="battle-log"></ul>
+        </div>
+      </section>
+
+      <!-- TAB: BREEDER (ÉLEVEUR) -->
+      <section id="tab-shop" class="tab-panel">
+        <div class="ds-banner banner-green">
+          <div>
+            <h2>L’Éleveur Pokémon</h2>
+            <p class="banner-sub">Compagnons du jour, étal journalier de pierres & objets d’évolution, œufs et équipement.</p>
+          </div>
+          <div class="header-badges">
+            <span class="ds-chip" id="daily-shop-timer">Rotation : --h --m</span>
+          </div>
+        </div>
+
+        <div class="subtab-bar">
+          <button class="subtab-btn active" data-breeder="daily">Compagnons du Jour</button>
+          <button class="subtab-btn" data-breeder="items">Pierres & Objets</button>
+          <button class="subtab-btn" data-breeder="eggs">Œufs & Équipement</button>
+        </div>
+
+        <!-- Subtab 1: Daily companions -->
+        <div id="breeder-daily" class="subtab-panel active">
+          <div class="subtab-toolbar">
+            <span class="muted small">Mêmes taux de rareté et Shiny que les œufs. Renouvelé chaque jour à minuit.</span>
+            <button id="btn-reroll-shop" class="btn-secondary">Nouvelles rencontres (150 ₽)</button>
+          </div>
+          <div id="shop-daily-pokemon" class="daily-grid"></div>
+        </div>
+
+        <!-- Subtab 2: Daily Rotating Evolution Stones & Items + Bag -->
+        <div id="breeder-items" class="subtab-panel">
+          <div class="subtab-toolbar">
+            <span class="muted small">Étal journalier : 6 pierres & objets d’évolution en stock limité (renouvelé chaque jour à minuit). Les Boss de Route en lâchent aussi !</span>
+            <button id="btn-reroll-items" class="btn-secondary">Renouveler l’étal (200 ₽)</button>
+          </div>
+          <div id="shop-evo-items" class="items-grid"></div>
+
+          <h3 class="section-title">Mon Sac d’objets d’évolution</h3>
+          <div id="bag-evo-items" class="bag-items-grid"></div>
+        </div>
+
+        <!-- Subtab 4: Eggs & Equipment -->
+        <div id="breeder-eggs" class="subtab-panel">
+          <h3 class="section-title" style="margin-top:0;">Œufs de l’Éleveur</h3>
+          <div id="shop-eggs" class="shop-grid"></div>
+          <h3 class="section-title">Équipement d’Éleveur</h3>
+          <div id="shop-upgrades" class="shop-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB: POKÉDEX -->
+      <section id="tab-dex" class="tab-panel">
+        <div class="ds-banner banner-red">
+          <div>
+            <h2>Pokédex National</h2>
+            <p class="banner-sub" id="dex-progress">0 / 1025 capturés (0 Shiny)</p>
+          </div>
+          <div class="filter-bar">
+            <input type="text" id="search-dex" class="search-input" placeholder="Nom FR ou #25..." />
+            <select id="filter-dex-gen">
+              <option value="1">Gen 1 — Kanto (151)</option>
+              <option value="2">Gen 2 — Johto (100)</option>
+              <option value="3">Gen 3 — Hoenn (135)</option>
+              <option value="4">Gen 4 — Sinnoh (107)</option>
+              <option value="5">Gen 5 — Unys (156)</option>
+              <option value="6">Gen 6 — Kalos (72)</option>
+              <option value="7">Gen 7 — Alola (88)</option>
+              <option value="8">Gen 8 — Galar (96)</option>
+              <option value="9">Gen 9 — Paldea (120)</option>
+              <option value="all">National (1025)</option>
+            </select>
+            <select id="filter-dex-type"><option value="all">Tous types</option></select>
+            <select id="filter-dex-status">
+              <option value="all">Tous</option>
+              <option value="discovered">Capturés</option>
+              <option value="undiscovered">Manquants</option>
+              <option value="shiny">Shiny</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="dex-split">
+          <div class="dex-list-pane">
+            <div id="dex-grid" class="dex-list"></div>
+          </div>
+          <div id="dex-detail-pane" class="dex-detail-pane">
+            <div class="summary-empty">Sélectionne une entrée du Pokédex.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: OPTIONS & SPRITES -->
+      <section id="tab-sprites" class="tab-panel">
+        <div class="ds-banner">
+          <div>
+            <h2>Options & Sprites Locaux</h2>
+            <p class="banner-sub">Réglages de l’overlay bureau, du HUD minimaliste et des sprites personnalisés.</p>
+          </div>
+        </div>
+
+        <div class="ds-card">
+          <h3>Sprites locaux (prioritaires sur Showdown)</h3>
+          <p class="muted small" style="margin:6px 0 12px;">
+            Dépose des fichiers <code>&lt;id&gt;.gif</code> ou <code>&lt;id&gt;.png</code> dans <code>sprites/pets/</code> pour remplacer n’importe quel sprite localement.
+          </p>
+          <div class="btn-row">
+            <button id="btn-open-sprites" class="btn-primary">Ouvrir sprites/pets/</button>
+            <button id="btn-open-json" class="btn-secondary">Ouvrir creatures.json</button>
+            <button id="btn-reload-sprites" class="btn-accent">Recharger sprites & JSON</button>
+          </div>
+        </div>
+
+        <div class="ds-card" style="margin-top: 14px;">
+          <h3>Personnalisation de l’overlay & du HUD</h3>
+          <div class="settings-list">
+            <label class="setting-item">
+              <span>Afficher l’overlay des Pokémon sur le bureau</span>
+              <input type="checkbox" id="opt-overlay-visible" checked />
+            </label>
+            <label class="setting-item">
+              <span>Afficher le HUD d’œuf sur le bureau</span>
+              <input type="checkbox" id="opt-show-hud" checked />
+            </label>
+            <label class="setting-item">
+              <span>Style de l’œuf HUD</span>
+              <select id="opt-hud-egg-mode">
+                <option value="compact">Mini (œuf + petite barre dessous)</option>
+                <option value="full">Complet (œuf + texte + barre)</option>
+                <option value="hidden">Masqué</option>
+              </select>
+            </label>
+            <label class="setting-item">
+              <span>Mode Mini sans cadre sombre (fond transparent)</span>
+              <input type="checkbox" id="opt-hud-transparent-bg" checked />
+            </label>
+            <label class="setting-item">
+              <span>Afficher le bouton Pokédollars à droite</span>
+              <input type="checkbox" id="opt-show-hud-coins" />
+            </label>
+            <label class="setting-item">
+              <span>Position du HUD sur le bureau</span>
+              <select id="opt-hud-position">
+                <option value="right">Bas droite</option>
+                <option value="left">Bas gauche</option>
+              </select>
+            </label>
+            <label class="setting-item">
+              <span>Taille de l’œuf HUD (<span id="opt-egg-scale-val">100%</span>)</span>
+              <input type="range" id="opt-egg-scale" min="0.6" max="1.6" step="0.1" value="1.0" />
+            </label>
+            <label class="setting-item">
+              <span>Taille des Pokémon sur le bureau (<span id="opt-scale-val">65%</span>)</span>
+              <input type="range" id="opt-pet-scale" min="0.35" max="1.8" step="0.05" value="0.65" />
+            </label>
+            <label class="setting-item">
+              <span>Afficher le nom du Pokémon au survol</span>
+              <input type="checkbox" id="opt-pet-hover-tag" checked />
+            </label>
+            <label class="setting-item">
+              <span>Compter les clics & touches globaux Windows</span>
+              <input type="checkbox" id="opt-global-hook" checked />
+            </label>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- REVEAL MODAL -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div id="modal-badge" class="modal-badge">ÉCLOSION</div>
+      <div class="modal-sprite-ring">
+        <img id="modal-sprite" class="pixel" alt="" />
+      </div>
+      <h2 id="modal-title">Bulbizarre</h2>
+      <p id="modal-desc" class="muted"></p>
+      <div id="modal-meta" class="modal-meta"></div>
+      <button id="btn-close-modal" class="btn-primary" style="margin-top: 14px; width: 100%;">Continuer</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="hub.js"></script>
+</body>
+</html>

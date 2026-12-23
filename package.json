@@ -1,0 +1,14 @@
+{
+  "name": "pokedesk",
+  "productName": "PokéDesk",
+  "version": "1.0.0",
+  "description": "PokéDesk — Compagnon Pokémon de bureau style DS/5G avec éclosion aux clics/touches, Boîte PC, Pension, Éleveur et Pokédex National.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build-hook": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe /nologo /optimize+ /target:exe /out:native\\input-hook.exe /r:System.Windows.Forms.dll native\\InputHook.cs"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2"
+  }
+}

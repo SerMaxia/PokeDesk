@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title></title>
+  <link rel="stylesheet" href="overlay.css" />
+</head>
+<body>
+  <div id="stage"></div>
+
+  <div id="corner-hud" class="interactive pos-right">
+    <div id="egg-pill" class="hud-pill mode-compact transparent-bg" title="Cliquer pour ouvrir l'incubateur ou faire éclore">
+      <div class="hud-egg-hover-tip" id="hud-egg-tip">0/60</div>
+      <img id="hud-egg-img" class="pixel" alt="Œuf" />
+      <div class="hud-egg-info">
+        <div class="hud-egg-top">
+          <span id="hud-egg-label">Œuf</span>
+          <span id="hud-egg-pct">0%</span>
+        </div>
+        <div class="hud-bar"><div id="hud-bar-fill"></div></div>
+      </div>
+    </div>
+    <button id="btn-open-hub" class="hud-btn" title="Ouvrir PokéDesk">
+      <span id="hud-coins">0</span> ₽
+    </button>
+  </div>
+
+  <script src="overlay.js"></script>
+</body>
+</html>
