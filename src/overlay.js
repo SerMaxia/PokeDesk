@@ -9,6 +9,13 @@ const hudBarFill = document.getElementById('hud-bar-fill');
 const hudCoins = document.getElementById('hud-coins');
 const btnOpenHub = document.getElementById('btn-open-hub');
 
+const GROUND_BOTTOM_PX = 4;
+const GRAVITY = 2150;
+const BOUNCE_RESTITUTION = 0.44;
+const MIN_BOUNCE_SPEED = 240;
+const WALL_RESTITUTION = 0.56;
+const MAX_THROW_SPEED = 1550;
+
 let latestSnapshot = null;
 const actors = new Map();
 let ignoringMouse = true;
@@ -20,12 +27,122 @@ function setIgnore(ignore) {
   window.pocketDesk.setOverlayIgnoreMouse(ignore);
 }
 
+function getActorDimensions(actor) {
+  const w = actor.wrap.offsetWidth || parseInt(actor.wrap.style.width, 10) || 56;
+  const h = actor.wrap.offsetHeight || parseInt(actor.wrap.style.height, 10) || 56;
+  return { w, h };
+}
+
+function positionActor(actor) {
+  actor.el.style.left = `${Math.round(actor.x)}px`;
+  actor.el.style.bottom = `${Math.round(GROUND_BOTTOM_PX + actor.y)}px`;
+}
+
+function triggerLandingSquash(actor, hard = false) {
+  actor.el.classList.remove('landing-squash', 'landing-squash-hard');
+  void actor.el.offsetWidth;
+  actor.el.classList.add(hard ? 'landing-squash-hard' : 'landing-squash');
+  clearTimeout(actor.squashTimer);
+  actor.squashTimer = setTimeout(() => {
+    actor.el.classList.remove('landing-squash', 'landing-squash-hard');
+  }, hard ? 350 : 290);
+
+  if (hard) {
+    const offsets = [
+      { left: '28%', dx: '-18px', dy: '-8px' },
+      { left: '40%', dx: '-10px', dy: '-14px' },
+      { left: '60%', dx: '10px', dy: '-14px' },
+      { left: '72%', dx: '18px', dy: '-8px' }
+    ];
+    for (const o of offsets) {
+      const p = document.createElement('span');
+      p.className = 'land-dust';
+      p.style.left = o.left;
+      p.style.setProperty('--dx', o.dx);
+      p.style.setProperty('--dy', o.dy);
+      actor.wrap.appendChild(p);
+      setTimeout(() => p.remove(), 400);
+    }
+  }
+}
+
+function releaseActiveDrag(e = null) {
+  if (!activeDrag) return;
+  const actor = activeDrag;
+  activeDrag = null;
+  document.body.classList.remove('is-dragging');
+
+  actor.dragging = false;
+  actor.wrap.style.transform = '';
+  actor.dragTilt = 0;
+
+  const hasAirOrThrow = actor.y > 2 || Math.abs(actor.dragVx) > 90 || actor.dragVy > 90;
+  if (hasAirOrThrow) {
+    actor.state = 'falling';
+    actor.vx = Math.max(-MAX_THROW_SPEED, Math.min(MAX_THROW_SPEED, actor.dragVx));
+    actor.vy = Math.max(-MAX_THROW_SPEED, Math.min(MAX_THROW_SPEED, actor.dragVy));
+    if (Math.abs(actor.vx) > 20) {
+      actor.facingLeft = actor.vx < 0;
+    }
+  } else {
+    actor.y = 0;
+    actor.vx = 0;
+    actor.vy = 0;
+    actor.state = 'idle';
+    actor.timer = 1.4 + Math.random() * 2.2;
+  }
+
+  actor.dragVx = 0;
+  actor.dragVy = 0;
+  positionActor(actor);
+  applyActorClasses(actor);
+
+  if (e && typeof e.clientX === 'number') {
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    const hit = el && el.closest('.interactive, .desk-pet');
+    setIgnore(!hit);
+  } else {
+    setIgnore(true);
+  }
+}
+
 window.addEventListener('mousemove', (e) => {
   if (activeDrag) {
     setIgnore(false);
-    const maxX = Math.max(40, window.innerWidth - 70);
-    activeDrag.x = Math.max(8, Math.min(maxX, e.clientX - activeDrag.dragOffsetX));
-    activeDrag.el.style.left = `${Math.round(activeDrag.x)}px`;
+    const now = performance.now();
+    const dt = Math.max(0.008, (now - activeDrag.lastDragTime) / 1000);
+    const { w, h } = getActorDimensions(activeDrag);
+
+    const maxX = Math.max(8, window.innerWidth - w - 4);
+    const maxY = Math.max(0, window.innerHeight - h - GROUND_BOTTOM_PX - 12);
+
+    const newX = Math.max(4, Math.min(maxX, e.clientX - activeDrag.dragOffsetX));
+    const newY = Math.max(0, Math.min(maxY, (window.innerHeight - e.clientY) - activeDrag.dragOffsetY - GROUND_BOTTOM_PX));
+
+    const instVx = (newX - activeDrag.x) / dt;
+    const instVy = (newY - activeDrag.y) / dt;
+    // Exponential moving average so flicking feels weighty & crisp like Cat Companion
+    activeDrag.dragVx = activeDrag.dragVx * 0.55 + instVx * 0.45;
+    activeDrag.dragVy = activeDrag.dragVy * 0.55 + instVy * 0.45;
+
+    if (Math.abs(newX - activeDrag.x) > 1.5) {
+      activeDrag.facingLeft = newX < activeDrag.x;
+      activeDrag.el.classList.toggle('facing-right', !activeDrag.facingLeft);
+    }
+
+    activeDrag.x = newX;
+    activeDrag.y = newY;
+    activeDrag.lastDragTime = now;
+    if (Math.hypot(e.clientX - activeDrag.downX, e.clientY - activeDrag.downY) > 6) {
+      activeDrag.movedDuringDrag = true;
+    }
+
+    // Gentle pendulum sway while carried by the cursor
+    const targetTilt = Math.max(-22, Math.min(22, -activeDrag.dragVx * 0.022));
+    activeDrag.dragTilt = activeDrag.dragTilt * 0.72 + targetTilt * 0.28;
+    activeDrag.wrap.style.transform = `rotate(${activeDrag.dragTilt.toFixed(1)}deg) scale(1.04)`;
+
+    positionActor(activeDrag);
     return;
   }
 
@@ -34,12 +151,16 @@ window.addEventListener('mousemove', (e) => {
   setIgnore(!hit);
 });
 
-window.addEventListener('mouseup', () => {
+window.addEventListener('mouseup', (e) => {
   if (activeDrag) {
-    activeDrag.dragging = false;
-    activeDrag.state = 'idle';
-    activeDrag.timer = 1.2 + Math.random() * 2;
-    activeDrag = null;
+    releaseActiveDrag(e);
+  }
+});
+
+window.addEventListener('blur', () => {
+  if (activeDrag) {
+    releaseActiveDrag();
+    setIgnore(true);
   }
 });
 
@@ -205,31 +326,55 @@ function syncActors(snapshot) {
         wrap,
         img,
         x: startX,
+        y: 0,
         vx: 0,
+        vy: 0,
         state: 'idle',
         timer: 1 + Math.random() * 2.5,
         facingLeft: Math.random() < 0.5,
         dragging: false,
         dragOffsetX: 0,
+        dragOffsetY: 0,
+        dragVx: 0,
+        dragVy: 0,
+        dragTilt: 0,
+        lastDragTime: performance.now(),
         downX: 0,
+        downY: 0,
+        movedDuringDrag: false,
+        squashTimer: null,
         zzzEl: null,
         isShiny: Boolean(pet.shiny),
         sparkleTimer: 8 + Math.random() * 10
       };
 
-      el.style.left = `${Math.round(actor.x)}px`;
+      positionActor(actor);
 
       el.addEventListener('mousedown', (e) => {
         if (e.button !== 0) return;
+        e.preventDefault();
         actor.dragging = true;
+        actor.state = 'dragging';
+        actor.vx = 0;
+        actor.vy = 0;
+        actor.dragVx = 0;
+        actor.dragVy = 0;
+        actor.dragTilt = 0;
         actor.downX = e.clientX;
+        actor.downY = e.clientY;
+        actor.movedDuringDrag = false;
+        actor.lastDragTime = performance.now();
         actor.dragOffsetX = e.clientX - actor.x;
+        actor.dragOffsetY = (window.innerHeight - e.clientY) - (GROUND_BOTTOM_PX + actor.y);
         activeDrag = actor;
+        document.body.classList.add('is-dragging');
+        applyActorClasses(actor);
         setIgnore(false);
       });
 
       el.addEventListener('click', async (e) => {
-        if (Math.abs(e.clientX - actor.downX) > 6) return;
+        if (actor.movedDuringDrag || Math.hypot(e.clientX - actor.downX, e.clientY - actor.downY) > 6) return;
+        if (actor.y > 2) return;
         actor.state = 'hopping';
         actor.timer = 0.5;
         applyActorClasses(actor);
@@ -239,6 +384,11 @@ function syncActors(snapshot) {
         } else {
           spawnPopText(actor.wrap, '+Bonheur');
         }
+      });
+
+      el.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+        window.pocketDesk.openHub('collection');
       });
 
       actor.el.addEventListener('dblclick', () => {
@@ -268,6 +418,8 @@ function syncActors(snapshot) {
 }
 
 function applyActorClasses(actor) {
+  actor.el.classList.toggle('dragging', actor.state === 'dragging');
+  actor.el.classList.toggle('falling', actor.state === 'falling');
   actor.el.classList.toggle('walking', actor.state === 'walking');
   actor.el.classList.toggle('idle', actor.state === 'idle');
   actor.el.classList.toggle('hopping', actor.state === 'hopping');
@@ -355,7 +507,16 @@ function loop(now) {
   const { minX, maxX } = getRoamingBounds();
 
   for (const actor of actors.values()) {
-    if (actor.dragging) continue;
+    if (actor.dragging) {
+      // Gently relax tilt back to 0 when holding still in mid-air
+      if (performance.now() - actor.lastDragTime > 45 && Math.abs(actor.dragTilt) > 0.2) {
+        actor.dragTilt *= Math.pow(0.02, dt);
+        actor.dragVx *= Math.pow(0.02, dt);
+        actor.dragVy *= Math.pow(0.02, dt);
+        actor.wrap.style.transform = `rotate(${actor.dragTilt.toFixed(1)}deg) scale(1.04)`;
+      }
+      continue;
+    }
 
     if (actor.isShiny) {
       actor.sparkleTimer -= dt;
@@ -371,6 +532,62 @@ function loop(now) {
       }
     }
 
+    // --- Gravity, Air Arc, Wall Bounce & Taskbar Floor Bounce ---
+    if (actor.state === 'falling') {
+      const { w, h } = getActorDimensions(actor);
+      const wallMinX = 4;
+      const wallMaxX = Math.max(40, window.innerWidth - w - 4);
+      const ceilY = Math.max(0, window.innerHeight - h - GROUND_BOTTOM_PX - 8);
+
+      actor.vy -= GRAVITY * dt;
+      actor.vx *= Math.pow(0.84, dt);
+      actor.x += actor.vx * dt;
+      actor.y += actor.vy * dt;
+
+      // Side screen walls bounce
+      if (actor.x < wallMinX) {
+        actor.x = wallMinX;
+        actor.vx = Math.abs(actor.vx) * WALL_RESTITUTION;
+        actor.facingLeft = false;
+        actor.el.classList.toggle('facing-right', true);
+      } else if (actor.x > wallMaxX) {
+        actor.x = wallMaxX;
+        actor.vx = -Math.abs(actor.vx) * WALL_RESTITUTION;
+        actor.facingLeft = true;
+        actor.el.classList.toggle('facing-right', false);
+      }
+
+      // Top screen edge bounce
+      if (actor.y > ceilY) {
+        actor.y = ceilY;
+        actor.vy = -Math.abs(actor.vy) * 0.35;
+      }
+
+      // Taskbar floor impact & bounce!
+      if (actor.y <= 0) {
+        actor.y = 0;
+        const impact = Math.abs(actor.vy);
+        if (impact > MIN_BOUNCE_SPEED) {
+          actor.vy = impact * BOUNCE_RESTITUTION;
+          actor.vx *= 0.68;
+          triggerLandingSquash(actor, impact > 560);
+        } else {
+          actor.vy = 0;
+          actor.vx *= 0.45;
+          if (impact > 95) triggerLandingSquash(actor, false);
+          if (Math.abs(actor.vx) < 28) {
+            actor.vx = 0;
+            actor.state = 'idle';
+            actor.timer = 1.2 + Math.random() * 2.0;
+            applyActorClasses(actor);
+          }
+        }
+      }
+
+      positionActor(actor);
+      continue;
+    }
+
     actor.timer -= dt;
     if (actor.state === 'walking') {
       actor.x += actor.vx * dt;
@@ -378,12 +595,14 @@ function loop(now) {
         actor.x = minX;
         actor.vx = Math.abs(actor.vx);
         actor.facingLeft = false;
+        actor.el.classList.toggle('facing-right', true);
       } else if (actor.x > maxX) {
         actor.x = maxX;
         actor.vx = -Math.abs(actor.vx);
         actor.facingLeft = true;
+        actor.el.classList.toggle('facing-right', false);
       }
-      actor.el.style.left = `${Math.round(actor.x)}px`;
+      positionActor(actor);
     }
 
     if (actor.timer <= 0) {

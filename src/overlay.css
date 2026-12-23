@@ -25,6 +25,12 @@ html, body {
   pointer-events: none;
 }
 
+body.is-dragging,
+body.is-dragging #stage {
+  pointer-events: auto;
+  cursor: grabbing;
+}
+
 .desk-pet {
   position: absolute;
   bottom: 4px;
@@ -34,7 +40,44 @@ html, body {
   cursor: grab;
   pointer-events: auto;
   transition: filter 0.15s ease;
-  will-change: transform, left;
+  will-change: transform, left, bottom;
+}
+
+.desk-pet.dragging {
+  cursor: grabbing;
+  z-index: 900;
+}
+
+.desk-pet.dragging .desk-pet-img {
+  filter: drop-shadow(0 12px 10px rgba(0, 0, 0, 0.38));
+}
+
+.desk-pet.falling .desk-pet-img {
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.32));
+}
+
+.desk-pet.dragging .pet-tag,
+.desk-pet.falling .pet-tag {
+  opacity: 0 !important;
+}
+
+.desk-pet.landing-squash .desk-pet-sprite-wrap {
+  animation: petLandSquash 0.28s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.desk-pet.landing-squash-hard .desk-pet-sprite-wrap {
+  animation: petLandSquashHard 0.34s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.land-dust {
+  position: absolute;
+  bottom: 0;
+  width: 5px;
+  height: 5px;
+  background: rgba(241, 245, 249, 0.85);
+  border: 1px solid rgba(100, 116, 139, 0.55);
+  pointer-events: none;
+  animation: dustPuff 0.38s ease-out forwards;
 }
 
 .desk-pet:active {
@@ -399,6 +442,24 @@ body.hide-pet-tags .pet-tag {
   0% { transform: translateY(0) scale(1); }
   45% { transform: translateY(-18px) scale(1.06); }
   100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes petLandSquash {
+  0% { transform: scaleX(1.18) scaleY(0.84); }
+  45% { transform: scaleX(0.95) scaleY(1.06); }
+  100% { transform: scaleX(1) scaleY(1); }
+}
+
+@keyframes petLandSquashHard {
+  0% { transform: scaleX(1.30) scaleY(0.72); }
+  40% { transform: scaleX(0.92) scaleY(1.10); }
+  72% { transform: scaleX(1.04) scaleY(0.97); }
+  100% { transform: scaleX(1) scaleY(1); }
+}
+
+@keyframes dustPuff {
+  0% { opacity: 0.95; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx, 14px), var(--dy, -10px)) scale(0.35); }
 }
 
 @keyframes petSleep {

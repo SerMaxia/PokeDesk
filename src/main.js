@@ -41,13 +41,12 @@ function getAppIconPath() {
 function createOverlayWindow() {
   const display = screen.getPrimaryDisplay();
   const workArea = display.workArea;
-  const overlayHeight = 240;
 
   overlayWindow = new BrowserWindow({
     x: workArea.x,
-    y: workArea.y + workArea.height - overlayHeight,
+    y: workArea.y,
     width: workArea.width,
-    height: overlayHeight,
+    height: workArea.height,
     show: false,
     frame: false,
     transparent: true,
@@ -326,12 +325,11 @@ if (!singleInstanceLock) {
     screen.on('display-metrics-changed', () => {
       if (!overlayWindow || overlayWindow.isDestroyed()) return;
       const workArea = screen.getPrimaryDisplay().workArea;
-      const h = 240;
       overlayWindow.setBounds({
         x: workArea.x,
-        y: workArea.y + workArea.height - h,
+        y: workArea.y,
         width: workArea.width,
-        height: h
+        height: workArea.height
       });
     });
   });
