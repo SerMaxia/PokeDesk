@@ -761,7 +761,68 @@ select, .search-input {
   overflow: hidden;
 }
 
-.daycare-empty-msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px 26px; text-align: center; line-height: 1.4; color: #122b1a; font-weight: 700; font-size: 13px; background: rgba(255, 255, 255, 0.35); }
+.enclosure-signboard {
+  position: absolute;
+  left: 16px;
+  bottom: 18px;
+  width: 210px;
+  max-width: calc(100% - 32px);
+  border: 3px solid #4a2511;
+  background: linear-gradient(180deg, #fcf4e1 0%, #eeddb9 100%);
+  box-shadow: inset 0 0 0 2px #d6b685, 3px 3px 0 rgba(36, 18, 8, 0.34);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.enclosure-signboard::before,
+.enclosure-signboard::after {
+  content: '';
+  position: absolute;
+  bottom: -14px;
+  width: 7px;
+  height: 11px;
+  background: linear-gradient(90deg, #5c3114 0%, #8a4f24 55%, #4a2511 100%);
+  border: 1px solid #331708;
+  border-top: none;
+}
+
+.enclosure-signboard::before { left: 20px; }
+.enclosure-signboard::after { right: 20px; }
+
+.enclosure-signboard .sign-head {
+  padding: 3px 8px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: #fef3c7;
+  border-bottom: 2px solid #4a2511;
+}
+
+.enclosure-signboard.sign-dojo .sign-head {
+  background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
+}
+
+.enclosure-signboard.sign-pasture .sign-head {
+  background: linear-gradient(180deg, #2f9e59 0%, #1d6b3b 100%);
+}
+
+.enclosure-signboard .sign-body {
+  padding: 7px 9px;
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: #3b1d0c;
+  text-align: left;
+}
+
+.enclosure-signboard .sign-body strong {
+  color: #8c1d18;
+}
+
+.enclosure-signboard.sign-pasture .sign-body strong {
+  color: #165e33;
+}
 .pasture-actor { position: absolute; display: flex; flex-direction: column; align-items: center; cursor: pointer; transform: translate(-50%, -100%); will-change: left, top; }
 .pasture-actor-sprite { object-fit: contain; filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.35)); }
 .pasture-actor.facing-right .pasture-actor-sprite { transform: scaleX(-1); }
