@@ -49,7 +49,7 @@
       "happinessGain": 35,
       "cost": 65,
       "description": "Friandise appréciée : +35 Bonheur et +15 XP.",
-      "sprite": "rare-candy.png"
+      "sprite": "sitrus-berry.png"
     },
     {
       "id": "soothe-bell-treat",
@@ -59,7 +59,7 @@
       "happinessGain": 80,
       "cost": 150,
       "description": "Soin complet chez l’Éleveur : +80 Bonheur immédiatement.",
-      "sprite": "rare-candy.png"
+      "sprite": "soothe-bell-treat.png"
     }
   ],
   "evolutionItems": [
@@ -69,7 +69,7 @@
       "category": "evo-item",
       "cost": 320,
       "description": "Objet d’évolution requis par certaines espèces de Pokémon.",
-      "sprite": "rare-candy.png"
+      "sprite": "up-grade.png"
     },
     {
       "id": "auspicious-armor",
@@ -85,7 +85,7 @@
       "category": "evo-item",
       "cost": 320,
       "description": "Objet d’évolution requis par certaines espèces de Pokémon.",
-      "sprite": "dusk-stone.png"
+      "sprite": "malicious-armor.png"
     },
     {
       "id": "peat-block",
@@ -93,7 +93,7 @@
       "category": "evo-item",
       "cost": 320,
       "description": "Objet d’évolution requis par certaines espèces de Pokémon.",
-      "sprite": "rare-candy.png"
+      "sprite": "peat-block.png"
     },
     {
       "id": "unremarkable-teacup",
@@ -101,7 +101,7 @@
       "category": "evo-item",
       "cost": 320,
       "description": "Objet d’évolution requis par certaines espèces de Pokémon.",
-      "sprite": "cracked-pot.png"
+      "sprite": "unremarkable-teacup.png"
     },
     {
       "id": "dubious-disc",
@@ -117,7 +117,7 @@
       "category": "evo-item",
       "cost": 320,
       "description": "Objet d’évolution requis par certaines espèces de Pokémon.",
-      "sprite": "rare-candy.png"
+      "sprite": "whipped-dream.png"
     },
     {
       "id": "razor-fang",
@@ -125,7 +125,7 @@
       "category": "evo-item",
       "cost": 320,
       "description": "Objet d’évolution requis par certaines espèces de Pokémon.",
-      "sprite": "rare-candy.png"
+      "sprite": "razor-fang.png"
     },
     {
       "id": "deep-sea-tooth",
@@ -141,7 +141,7 @@
       "category": "evo-item",
       "cost": 320,
       "description": "Objet d’évolution requis par certaines espèces de Pokémon.",
-      "sprite": "rare-candy.png"
+      "sprite": "prism-scale.png"
     },
     {
       "id": "dragon-scale",
@@ -173,7 +173,7 @@
       "category": "trade",
       "cost": 350,
       "description": "Objet mystérieux qui déclenche les évolutions habituellement réservées aux échanges.",
-      "sprite": "escape-rope.png"
+      "sprite": "linking-cord.png"
     },
     {
       "id": "strawberry-sweet",
@@ -181,7 +181,7 @@
       "category": "evo-item",
       "cost": 320,
       "description": "Objet d’évolution requis par certaines espèces de Pokémon.",
-      "sprite": "rare-candy.png"
+      "sprite": "strawberry-sweet.png"
     },
     {
       "id": "razor-claw",
@@ -189,7 +189,7 @@
       "category": "evo-item",
       "cost": 320,
       "description": "Objet d’évolution requis par certaines espèces de Pokémon.",
-      "sprite": "rare-candy.png"
+      "sprite": "razor-claw.png"
     },
     {
       "id": "magmarizer",
@@ -197,7 +197,7 @@
       "category": "evo-item",
       "cost": 320,
       "description": "Objet d’évolution requis par certaines espèces de Pokémon.",
-      "sprite": "rare-candy.png"
+      "sprite": "magmarizer.png"
     },
     {
       "id": "metal-alloy",
@@ -205,7 +205,7 @@
       "category": "evo-item",
       "cost": 320,
       "description": "Objet d’évolution requis par certaines espèces de Pokémon.",
-      "sprite": "rare-candy.png"
+      "sprite": "metal-alloy.png"
     },
     {
       "id": "black-augurite",
@@ -221,7 +221,7 @@
       "category": "evo-item",
       "cost": 320,
       "description": "Objet d’évolution requis par certaines espèces de Pokémon.",
-      "sprite": "rare-candy.png"
+      "sprite": "metal-coat.png"
     },
     {
       "id": "dawn-stone",
@@ -237,7 +237,7 @@
       "category": "stone",
       "cost": 250,
       "description": "Objet d’évolution requis par certaines espèces de Pokémon.",
-      "sprite": "rare-candy.png"
+      "sprite": "water-stone.png"
     },
     {
       "id": "shiny-stone",
@@ -245,7 +245,7 @@
       "category": "stone",
       "cost": 250,
       "description": "Objet d’évolution requis par certaines espèces de Pokémon.",
-      "sprite": "rare-candy.png"
+      "sprite": "shiny-stone.png"
     },
     {
       "id": "fire-stone",
@@ -261,7 +261,7 @@
       "category": "stone",
       "cost": 250,
       "description": "Objet d’évolution requis par certaines espèces de Pokémon.",
-      "sprite": "rare-candy.png"
+      "sprite": "thunder-stone.png"
     },
     {
       "id": "ice-stone",
@@ -277,7 +277,7 @@
       "category": "stone",
       "cost": 250,
       "description": "Objet d’évolution requis par certaines espèces de Pokémon.",
-      "sprite": "rare-candy.png"
+      "sprite": "moon-stone.png"
     },
     {
       "id": "dusk-stone",
@@ -293,7 +293,7 @@
       "category": "stone",
       "cost": 250,
       "description": "Objet d’évolution requis par certaines espèces de Pokémon.",
-      "sprite": "rare-candy.png"
+      "sprite": "oval-stone.png"
     },
     {
       "id": "leaf-stone",
@@ -301,7 +301,7 @@
       "category": "stone",
       "cost": 250,
       "description": "Objet d’évolution requis par certaines espèces de Pokémon.",
-      "sprite": "rare-candy.png"
+      "sprite": "leaf-stone.png"
     },
     {
       "id": "sun-stone",
@@ -309,7 +309,7 @@
       "category": "stone",
       "cost": 250,
       "description": "Objet d’évolution requis par certaines espèces de Pokémon.",
-      "sprite": "rare-candy.png"
+      "sprite": "sun-stone.png"
     },
     {
       "id": "tart-apple",
@@ -317,7 +317,7 @@
       "category": "evo-item",
       "cost": 320,
       "description": "Objet d’évolution requis par certaines espèces de Pokémon.",
-      "sprite": "rare-candy.png"
+      "sprite": "tart-apple.png"
     },
     {
       "id": "syrupy-apple",
@@ -325,7 +325,7 @@
       "category": "evo-item",
       "cost": 320,
       "description": "Objet d’évolution requis par certaines espèces de Pokémon.",
-      "sprite": "rare-candy.png"
+      "sprite": "syrupy-apple.png"
     },
     {
       "id": "sweet-apple",
@@ -333,7 +333,7 @@
       "category": "evo-item",
       "cost": 320,
       "description": "Objet d’évolution requis par certaines espèces de Pokémon.",
-      "sprite": "rare-candy.png"
+      "sprite": "sweet-apple.png"
     },
     {
       "id": "protector",
@@ -341,7 +341,7 @@
       "category": "evo-item",
       "cost": 320,
       "description": "Objet d’évolution requis par certaines espèces de Pokémon.",
-      "sprite": "rare-candy.png"
+      "sprite": "protector.png"
     },
     {
       "id": "kings-rock",
@@ -349,7 +349,7 @@
       "category": "evo-item",
       "cost": 320,
       "description": "Objet d’évolution requis par certaines espèces de Pokémon.",
-      "sprite": "rare-candy.png"
+      "sprite": "kings-rock.png"
     },
     {
       "id": "sachet",
@@ -357,7 +357,7 @@
       "category": "evo-item",
       "cost": 320,
       "description": "Objet d’évolution requis par certaines espèces de Pokémon.",
-      "sprite": "rare-candy.png"
+      "sprite": "sachet.png"
     },
     {
       "id": "cracked-pot",
@@ -373,7 +373,7 @@
       "category": "evo-item",
       "cost": 320,
       "description": "Objet d’évolution requis par certaines espèces de Pokémon.",
-      "sprite": "rare-candy.png"
+      "sprite": "reaper-cloth.png"
     }
   ]
 }

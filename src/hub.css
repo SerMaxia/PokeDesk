@@ -1180,7 +1180,7 @@ select, .search-input {
 .req-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; font-size: 10.5px; font-weight: 800; border: 1px solid transparent; }
 .req-pill.ok { background: #dcfce7; color: #14532d; border-color: #22c55e; }
 .req-pill.miss { background: #fee2e2; color: #7f1d1d; border-color: #ef4444; }
-.req-pill img { width: 15px; height: 15px; }
+.req-pill img { width: 15px; height: 15px; image-rendering: auto; }
 .evo-branch-select { padding: 4px 6px; font-size: 11.5px; }
 
 /* ==========================================================================
@@ -1316,12 +1316,12 @@ select, .search-input {
 .item-card { background: var(--card-bg); border: 2px solid var(--frame-dark); box-shadow: 2px 2px 0 rgba(26,32,40,0.12); padding: 9px; display: flex; flex-direction: column; justify-content: space-between; gap: 7px; }
 .item-card.sold-out { opacity: 0.52; }
 .item-top { display: flex; align-items: center; gap: 8px; }
-.item-top img { width: 26px; height: 26px; object-fit: contain; }
+.item-top img { width: 28px; height: 28px; object-fit: contain; image-rendering: auto; }
 .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 9px; }
 
 .bag-items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 7px; }
 .bag-chip { display: flex; align-items: center; gap: 8px; padding: 6px 8px; background: var(--card-bg); border: 2px solid var(--frame-dark); font-size: 11.5px; }
-.bag-chip img { width: 24px; height: 24px; object-fit: contain; }
+.bag-chip img { width: 26px; height: 26px; object-fit: contain; image-rendering: auto; }
 
 .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 10px; }
 .shop-card { background: var(--card-bg); border: 2px solid var(--frame-dark); box-shadow: 2px 2px 0 rgba(26,32,40,0.12); padding: 11px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
