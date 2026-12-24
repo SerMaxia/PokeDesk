@@ -351,11 +351,11 @@ function computeProportionalHeightPx(species, scale) {
   if (heightM <= 2.2) {
     baseH = Math.max(22, heightM * BASE_PX_PER_METER);
   } else {
-    // Gentle compression only for colossi > 2.2m (e.g. Rayquaza 7m, Wailord 14.5m) so they stay inside the overlay
-    baseH = 2.2 * BASE_PX_PER_METER + Math.sqrt(heightM - 2.2) * 26;
+    // Generous colossus scaling for giants > 2.2m (Groudon 3.5m, Rayquaza 7m, Wailord 14.5m, Eternatus 20m!)
+    baseH = 2.2 * BASE_PX_PER_METER + Math.pow(heightM - 2.2, 0.62) * 58;
   }
 
-  return Math.min(205 * Math.max(0.75, scale), baseH * scale);
+  return Math.min(480 * Math.max(0.75, scale), baseH * scale);
 }
 
 function applyActorScale(actor, pet, scale) {
@@ -379,8 +379,8 @@ function applyActorScale(actor, pet, scale) {
   let h = targetH;
   let w = h * aspect;
 
-  // For very wide serpentine/horizontal sprites (e.g. Onix/Wailord), cap width nicely
-  const maxW = 230 * Math.max(0.8, scale);
+  // For very wide serpentine/horizontal sprites (e.g. Onix/Wailord/Eternatus), allow colossal width
+  const maxW = 540 * Math.max(0.8, scale);
   if (w > maxW) {
     const r = maxW / w;
     w *= r;
