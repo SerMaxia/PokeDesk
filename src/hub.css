@@ -759,6 +759,134 @@ select, .search-input {
   opacity: 0.86;
 }
 
+/* === FOSSIL DNA REVIVAL CAPSULE (SAME 3D DOME, DISTINCT PREHISTORIC DNA GLOW!) === */
+.incubator-card.fossil-pod {
+  --pod-glow: #2dd4bf;
+  --pod-glow-soft: rgba(45, 212, 191, 0.24);
+  --pod-core: #0f766e;
+  border-color: rgba(45, 212, 191, 0.55);
+}
+
+.incubator-card.fossil-pod.fossil-reviving {
+  --pod-glow: #14b8a6;
+  --pod-glow-soft: rgba(20, 184, 166, 0.48);
+  --pod-core: #0d9488;
+  border-color: rgba(45, 212, 191, 0.82);
+  box-shadow:
+    inset 0 1px 0 rgba(204, 251, 241, 0.28),
+    0 0 22px rgba(20, 184, 166, 0.28),
+    0 5px 14px rgba(0, 0, 0, 0.4);
+}
+
+.incubator-card.fossil-pod.fossil-awaiting {
+  --pod-glow: #c084fc;
+  --pod-glow-soft: rgba(192, 132, 252, 0.48);
+  --pod-core: #9333ea;
+  border-color: rgba(192, 132, 252, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(243, 232, 255, 0.28),
+    0 0 22px rgba(168, 85, 247, 0.30),
+    0 5px 14px rgba(0, 0, 0, 0.4);
+}
+
+.incubator-card.fossil-pod.fossil-galar-reviving {
+  --pod-glow: #a855f7;
+  --pod-glow-soft: rgba(168, 85, 247, 0.50);
+  --pod-core: #7e22ce;
+  border-color: rgba(192, 132, 252, 0.88);
+  box-shadow:
+    inset 0 1px 0 rgba(243, 232, 255, 0.3),
+    0 0 24px rgba(168, 85, 247, 0.32),
+    0 5px 14px rgba(0, 0, 0, 0.4);
+}
+
+.incubator-card.fossil-pod.ready {
+  --pod-glow: #4ade80;
+  --pod-glow-soft: rgba(74, 222, 128, 0.52);
+  --pod-core: #16a34a;
+  border-color: rgba(74, 222, 128, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(220, 252, 231, 0.35),
+    0 0 24px rgba(34, 197, 94, 0.38),
+    0 5px 14px rgba(0, 0, 0, 0.4);
+}
+
+.fossil-sprite-in-dome {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px var(--pod-glow));
+  animation: eggFloat 2.4s ease-in-out infinite;
+}
+
+.fossil-duo-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.fossil-duo-stage .fossil-sprite-in-dome {
+  width: 36px;
+  height: 36px;
+}
+
+.fossil-duo-plus {
+  font-size: 13px;
+  font-weight: 900;
+  color: #e9d5ff;
+  text-shadow: 0 0 6px #c084fc;
+}
+
+.fossil-pair-prompt {
+  margin-top: 6px;
+  padding: 5px 7px;
+  border-radius: 4px;
+  background: rgba(88, 28, 135, 0.55);
+  border: 1px solid rgba(192, 132, 252, 0.65);
+  color: #f3e8ff;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.fossil-cancel-btn {
+  margin-top: 6px;
+  width: 100%;
+  padding: 4px 8px;
+  border-radius: 3px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background: rgba(15, 23, 42, 0.72);
+  color: #cbd5e1;
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.fossil-cancel-btn:hover {
+  background: rgba(30, 41, 59, 0.95);
+  color: #ffffff;
+}
+
+.fossil-part-pill {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 2px;
+  font-size: 9.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-left: 4px;
+}
+.fossil-part-pill.part-top { background: #fef08a; color: #854d0e; border: 1px solid #eab308; }
+.fossil-part-pill.part-bottom { background: #e0e7ff; color: #3730a3; border: 1px solid #818cf8; }
+.fossil-part-pill.part-classic { background: #ccfbf1; color: #115e59; border: 1px solid #2dd4bf; }
+
+.egg-inv-card.fossil-highlight {
+  border-color: #9333ea;
+  background: linear-gradient(180deg, #faf5ff 0%, #f3e8ff 100%);
+  box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.25);
+}
+
 .inc-top-meta {
   width: 100%;
   display: flex;
@@ -4694,34 +4822,36 @@ select, .search-input {
   background-size: 20px 20px;
 }
 
-/* UPPER WALL: Larger Oak Cupboard + Fan, Copper Range Hood, Window */
-.kitchen-upper-wall {
+/* UNIFIED 3-COL x 2-ROW ARCHITECTURAL KITCHEN GRID (Full-height Flush Fridge fills entire right side!) */
+.kitchen-scene-grid {
   display: grid;
-  grid-template-columns: 190px 1fr 164px;
+  grid-template-columns: 168px 1fr 200px;
+  grid-template-rows: auto auto;
   align-items: end;
-  gap: 8px;
-  padding: 8px 14px 0;
-  min-height: 126px;
+  padding: 0 0 0 10px;
 }
 
 .kitchen-upper-cupboard-wrap {
+  grid-column: 1;
+  grid-row: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
+  padding-top: 8px;
 }
 
 .cupboard-top-props {
   display: flex;
   align-items: flex-end;
-  gap: 10px;
-  padding: 0 8px;
-  margin-bottom: -2px;
+  gap: 8px;
+  padding: 0 6px;
+  margin-bottom: -3px;
 }
 
 .oak-wall-cupboard {
   position: relative;
-  width: 178px;
-  height: 76px;
+  width: 154px;
+  height: 70px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 5px;
@@ -4782,26 +4912,27 @@ select, .search-input {
   background: linear-gradient(180deg, #78350f 0 28%, #86efac 28% 100%);
 }
 
-/* Center Range Hood hanging right above the Poffin Stove */
+/* Center Range Hood hanging at top of Col 2 */
 .kitchen-range-hood {
+  grid-column: 2;
+  grid-row: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  align-self: stretch;
+  align-self: start;
   justify-content: flex-start;
-  margin-top: -8px;
 }
 .hood-chimney {
-  width: 78px;
-  height: 44px;
+  width: 74px;
+  height: 26px;
   background: linear-gradient(90deg, #52525b 0%, #71717a 35%, #3f3f46 100%);
   border-left: 2.5px solid #18181b;
   border-right: 2.5px solid #18181b;
 }
 .hood-canopy {
   position: relative;
-  width: 196px;
-  height: 40px;
+  width: 190px;
+  height: 34px;
   background: linear-gradient(180deg, #71717a 0%, #3f3f46 75%, #27272a 100%);
   border: 2.5px solid #18181b;
   clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%);
@@ -4825,8 +4956,19 @@ select, .search-input {
   border-radius: 3px;
   overflow: hidden;
   box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.25), 0 4px 6px rgba(74, 33, 10, 0.18);
-  margin-bottom: 4px;
-  justify-self: end;
+}
+
+/* Scenic window mounted high on the backsplash between the range hood and the Poffin Marmite */
+.kitchen-window-center {
+  position: absolute;
+  left: 50%;
+  bottom: 122px;
+  transform: translateX(-50%);
+  width: 224px;
+  height: 112px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.96;
 }
 .kw-valance {
   position: absolute;
@@ -4842,42 +4984,41 @@ select, .search-input {
 }
 .kw-sky {
   position: absolute;
-  inset: 0 0 42% 0;
+  inset: 0 0 34% 0;
   background: linear-gradient(180deg, #60a5fa 0%, #bae6fd 100%);
 }
 .kw-hills {
   position: absolute;
-  left: -8px; right: -8px; bottom: 26px; height: 26px;
+  left: -10px; right: -10px; bottom: 34px; height: 28px;
   background: radial-gradient(ellipse 55% 100% at 30% 100%, #22c55e 0 85%, transparent 86%),
               radial-gradient(ellipse 60% 100% at 78% 100%, #16a34a 0 85%, transparent 86%);
 }
 .kw-meadow {
   position: absolute;
   inset: 64% 0 0 0;
-  background: linear-gradient(180deg, #4ade80 0%, #15803d 100%);
-  border-top: 2px solid #166534;
+  background: linear-gradient(180deg, #22c55e 0%, #16a34a 55%, #15803d 100%);
 }
 .kw-tree {
   position: absolute;
-  bottom: 14px;
+  bottom: 12px;
   width: 30px;
   height: 36px;
   object-fit: contain;
   z-index: 2;
   pointer-events: none;
 }
-.kw-tree-1 { left: 16px; }
-.kw-tree-2 { right: 16px; }
+.kw-tree-1 { left: 18px; }
+.kw-tree-2 { right: 18px; }
 .kw-mullion-v {
   position: absolute;
-  top: 0; bottom: 0; left: 50%;
-  width: 3px; transform: translateX(-50%);
+  top: 0; bottom: 0; left: calc(50% - 2px);
+  width: 4px;
   background: #7c3f18; pointer-events: none; z-index: 3;
 }
 .kw-mullion-h {
   position: absolute;
-  left: 0; right: 0; top: 54%;
-  height: 3px; transform: translateY(-50%);
+  left: 0; right: 0; top: 56%;
+  height: 4px;
   background: #7c3f18; pointer-events: none; z-index: 3;
 }
 
@@ -4894,10 +5035,10 @@ select, .search-input {
   transform: scale(1.05);
   filter: drop-shadow(0 0 7px rgba(249, 115, 22, 0.78));
 }
-.rotom-appliance.app-fan { width: 48px; height: 52px; }
-.rotom-appliance.app-heat { width: 108px; height: 70px; display: block; margin: 0 auto 4px; }
-.rotom-appliance.app-wash { width: 92px; height: 90px; display: block; margin: 0 auto; }
-.rotom-appliance.app-frost { width: 132px; height: 256px; display: block; margin: 0 auto; }
+.rotom-appliance.app-fan { width: 66px; height: 70px; }
+.rotom-appliance.app-heat { width: 118px; height: 76px; display: block; margin: 0 auto 4px; }
+.rotom-appliance.app-wash { width: 132px; height: 122px; display: block; margin: 0 auto; }
+.rotom-appliance.app-frost { width: 186px; height: 420px; display: block; margin: 0; }
 .rotom-appliance.app-mow-orchard {
   position: absolute;
   right: 14px;
@@ -4907,22 +5048,16 @@ select, .search-input {
   z-index: 3;
 }
 
-/* 3-COLUMN ARCHITECTURAL ELEVATION — ONE CONTINUOUS SEAMLESS COUNTERTOP + FULL-HEIGHT FRIDGE */
-.kitchen-elevation {
-  display: grid;
-  grid-template-columns: 146px 1fr 142px;
-  align-items: end;
-  padding: 0 12px;
-}
-
 .kitchen-bay-left {
+  grid-column: 1;
+  grid-row: 2;
   display: flex;
   flex-direction: column;
 }
 
 /* Exact 34px bottom-anchored oak top plane — identical pixel height in BOTH left & center bays! */
 .counter-surface-left {
-  height: 174px;
+  height: 186px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -4946,11 +5081,11 @@ select, .search-input {
 }
 
 .under-counter-alcove {
-  height: 106px;
+  height: 128px;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  padding: 6px;
+  padding: 4px 6px 2px;
   background:
     repeating-linear-gradient(90deg, rgba(60, 25, 8, 0.16) 0 1px, transparent 1px 22px),
     linear-gradient(180deg, #7c3f18 0%, #5c2b0e 100%);
@@ -4960,12 +5095,15 @@ select, .search-input {
 
 /* Center Stove Bay */
 .kitchen-bay-center {
+  grid-column: 2;
+  grid-row: 2;
   display: flex;
   flex-direction: column;
 }
 
 .stove-hearth-surface {
-  height: 174px;
+  position: relative;
+  height: 186px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -4985,9 +5123,15 @@ select, .search-input {
 }
 
 .poffin-hud-strip {
+  position: relative;
+  z-index: 5;
   display: flex;
   gap: 8px;
   align-items: center;
+  justify-content: center;
+}
+.poffin-hud-strip.hidden {
+  display: none;
 }
 
 .poffin-dir-badge,
@@ -5087,12 +5231,12 @@ select, .search-input {
 
 .poffin-spoon-wrap {
   position: absolute;
-  top: -34px;
+  top: -30px;
   left: 50%;
   width: 14px;
-  height: 52px;
+  height: 46px;
   margin-left: -7px;
-  transform-origin: 50% 48px;
+  transform-origin: 50% 44px;
   transform: translateX(0px) rotate(16deg);
   transition: transform 0.08s ease-out;
   z-index: 3;
@@ -5101,18 +5245,19 @@ select, .search-input {
 
 .poffin-spoon-shaft {
   width: 12px;
-  height: 48px;
+  height: 45px;
   margin: 0 auto;
-  border-radius: 6px 6px 3px 3px;
+  border-radius: 6px 6px 2px 2px;
   background: linear-gradient(90deg, #92400e 0%, #f59e0b 48%, #78350f 100%);
   border: 2px solid #451a03;
-  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.32);
+  border-bottom: none;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.28);
 }
 
 .poffin-pot-profile {
   position: relative;
   width: 152px;
-  height: 82px;
+  height: 84px;
   z-index: 3;
   transition: transform 0.07s ease;
 }
@@ -5126,35 +5271,37 @@ select, .search-input {
   border-radius: 10px;
   background: transparent;
   box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
-  z-index: 1;
+  z-index: 0;
 }
 .pot-handle-l { left: -12px; }
 .pot-handle-r { right: -12px; }
 
-/* Perspective open top oval rim (back half behind spoon!) */
+/* Full 3D elliptical rim & simmering batter — sits IN FRONT of the cauldron belly! */
 .poffin-pot-rim {
   position: relative;
   z-index: 2;
   width: 152px;
-  height: 30px;
+  height: 32px;
   border-radius: 50%;
   background: linear-gradient(180deg, #52525b 0%, #27272a 55%, #18181b 100%);
   border: 3px solid #09090b;
-  box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.24),
+    0 3px 4px rgba(0, 0, 0, 0.35);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* Front curved lip overlaps the spoon base so the spoon plunges INSIDE the pot! */
+/* Subtle metallic front lip arc hugging only the exact bottom curve of the oval */
 .poffin-pot-front-lip {
   position: absolute;
-  top: 14px;
+  top: 16px;
   left: 0;
   width: 152px;
   height: 16px;
-  border-radius: 0 0 50% 50% / 0 0 100% 100%;
-  border-bottom: 5px solid #27272a;
+  border-radius: 0 0 76px 76px / 0 0 16px 16px;
+  border-bottom: 3.5px solid #3f3f46;
   box-shadow: 0 2px 0 #09090b;
   z-index: 4;
   pointer-events: none;
@@ -5163,7 +5310,7 @@ select, .search-input {
 .poffin-dough {
   position: relative;
   width: 132px;
-  height: 19px;
+  height: 20px;
   border-radius: 50%;
   background: radial-gradient(ellipse at 42% 40%, #fef3c7 0%, #f5c97b 60%, #d97706 100%);
   border: 2px solid #78350f;
@@ -5181,14 +5328,14 @@ select, .search-input {
   transition: transform 0.08s linear;
 }
 
-/* Curved cast-iron cauldron belly (in front of spoon!) */
+/* Curved cast-iron cauldron belly — sits BEHIND the oval rim so the 3D ellipse curves cleanly! */
 .poffin-pot-belly {
   position: relative;
-  z-index: 4;
-  width: 146px;
-  height: 64px;
-  margin: -15px auto 0;
-  border-radius: 14px 14px 52px 52px / 12px 12px 46px 46px;
+  z-index: 1;
+  width: 148px;
+  height: 68px;
+  margin: -16px auto 0;
+  border-radius: 8px 8px 64px 64px / 8px 8px 54px 54px;
   background: linear-gradient(90deg, #18181b 0%, #3f3f46 24%, #52525b 36%, #27272a 68%, #09090b 100%);
   border: 3px solid #09090b;
   border-top: none;
@@ -5281,18 +5428,106 @@ select, .search-input {
 
 /* Built-in Cast-Iron Stove Front Control Panel */
 .stove-control-fascia {
-  height: 106px;
-  padding: 10px 14px 8px;
+  height: 128px;
+  padding: 10px 14px 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   background: linear-gradient(180deg, #3f3f46 0%, #27272a 55%, #18181b 100%);
   border-left: 2px solid #18181b;
   border-right: 2px solid #18181b;
   box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.14);
 }
+
+.stove-knobs-row {
+  width: 100%;
+  max-width: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 4px 6px 2px;
+}
+.stove-knobs-row.hidden { display: none; }
+
+.stove-knob-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.stove-knob {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #71717a 0%, #3f3f46 52%, #18181b 100%);
+  border: 2px solid #09090b;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.28),
+    0 3px 5px rgba(0, 0, 0, 0.55);
+}
+
+.stove-knob::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 3px;
+  height: 10px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: #fde047;
+  box-shadow: 0 0 3px rgba(250, 204, 21, 0.5);
+}
+.stove-knob.k1 { transform: rotate(-28deg); }
+.stove-knob.k2 { transform: rotate(15deg); }
+.stove-knob.k3 { transform: rotate(-12deg); }
+.stove-knob.k4 { transform: rotate(32deg); }
+
+.stove-knob-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #52525b;
+  border: 1px solid #09090b;
+}
+
+.stove-pilot-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 10px;
+  border-radius: 3px;
+  background: #09090b;
+  border: 1.5px solid #3f3f46;
+}
+.stove-pilot-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f97316;
+  box-shadow: 0 0 6px #fb923c;
+}
+.stove-pilot-label {
+  font-size: 8.5px;
+  font-weight: 900;
+  letter-spacing: 0.9px;
+  color: #a1a1aa;
+  font-family: 'Consolas', monospace;
+}
+
+.poffin-cook-hud {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.poffin-cook-hud.hidden { display: none; }
 
 .poffin-gauge-wrap {
   width: 100%;
@@ -5345,10 +5580,119 @@ select, .search-input {
 }
 
 .kitchen-bay-right {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  align-self: stretch;
   display: flex;
   align-items: flex-end;
-  justify-content: flex-end;
-  padding: 0 2px 0 6px;
+  justify-content: stretch;
+  padding: 12px 4px 0 4px;
+}
+
+.rotom-appliance.app-frost-panel {
+  width: 100%;
+  height: 100%;
+  min-height: 416px;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border-radius: 20px 20px 0 0;
+  border: 3.5px solid #0c4a6e;
+  border-bottom: none;
+  background: linear-gradient(90deg, #bae6fd 0%, #bae6fd 82%, #7dd3fc 82%, #7dd3fc 100%);
+  box-shadow: inset 3px 3px 0 rgba(255, 255, 255, 0.5), -3px 0 8px rgba(30, 14, 4, 0.14);
+  overflow: hidden;
+  transform-origin: bottom center;
+}
+.rotom-appliance.app-frost-panel:hover {
+  transform: scale(1.012);
+}
+
+.fridge-top-door {
+  position: relative;
+  height: 35%;
+  width: 100%;
+  border-bottom: 3.5px solid #0c4a6e;
+}
+
+.fridge-bottom-door {
+  position: relative;
+  flex: 1;
+  width: 100%;
+}
+
+.fridge-gloss {
+  position: absolute;
+  top: 12px;
+  bottom: 14px;
+  left: 14px;
+  width: 20px;
+  border-radius: 10px;
+  background: rgba(240, 249, 255, 0.58);
+  pointer-events: none;
+}
+
+.fridge-handle {
+  position: absolute;
+  left: 18px;
+  width: 12px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #ffffff 0%, #e2e8f0 100%);
+  border: 2.5px solid #0c4a6e;
+  box-shadow: 2px 2px 0 rgba(12, 74, 110, 0.18);
+  pointer-events: none;
+}
+.fridge-handle-top { bottom: 20px; height: 48px; }
+.fridge-handle-bot { top: 22px; height: 84px; }
+
+.fridge-sticky-note {
+  position: absolute;
+  right: 34px;
+  top: 46px;
+  width: 38px;
+  height: 28px;
+  border-radius: 2px;
+  background: #fef08a;
+  border: 2px solid #a16207;
+  transform: rotate(-6deg);
+  box-shadow: 2px 2px 0 rgba(12, 74, 110, 0.16);
+  pointer-events: none;
+}
+.fridge-pin {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #ef4444;
+  border: 1.5px solid #7f1d1d;
+}
+
+.fridge-pokeball-magnet {
+  position: absolute;
+  right: 36px;
+  top: 70px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2.5px solid #0f172a;
+  background: linear-gradient(180deg, #ef4444 0 46%, #0f172a 46% 54%, #ffffff 54% 100%);
+  box-shadow: 2px 3px 0 rgba(12, 74, 110, 0.22);
+  pointer-events: none;
+}
+.fridge-pokeball-magnet::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.2px solid #0f172a;
 }
 
 /* Terracotta Kitchen Floor & Bottom Oak Status Bar */
@@ -5807,26 +6151,26 @@ select, .search-input {
 
 .evo-sprites-anchor {
   position: relative;
-  width: 184px;
-  height: 184px;
-  margin-top: -12px;
+  width: 200px;
+  height: 192px;
+  margin-top: -10px;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   z-index: 3;
 }
 
 .evo-sprite {
   position: absolute;
-  max-width: 152px;
-  max-height: 152px;
+  bottom: 14px;
+  max-width: 176px;
+  max-height: 164px;
   width: auto;
   height: auto;
-  min-width: 88px;
   object-fit: contain;
   image-rendering: pixelated;
   will-change: transform, opacity, filter;
-  transform-origin: 50% 62%;
+  transform-origin: 50% 82%;
   pointer-events: none;
 }
 
@@ -5889,8 +6233,8 @@ select, .search-input {
 
 .pasture-meteorite {
   position: absolute;
-  right: 16px;
-  bottom: 10px;
+  right: 18px;
+  bottom: 8px;
   z-index: 5;
   width: 56px;
   height: 44px;
@@ -5909,25 +6253,97 @@ select, .search-input {
   filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.85));
 }
 
-.meteor-crater {
+.meteor-pixel-shadow {
   position: absolute;
   bottom: 0;
   left: 50%;
   width: 52px;
   height: 18px;
   transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, #292524 0%, #57534e 52%, #78716c 76%, rgba(63, 98, 18, 0.55) 100%);
-  border: 1.5px solid #44403c;
-  box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.65);
+  image-rendering: pixelated;
+  pointer-events: none;
+  z-index: 1;
 }
 
-.meteor-rock {
+.meteor-embed-clip {
   position: relative;
   z-index: 2;
   width: 34px;
-  height: 34px;
+  height: 23px;
   margin-bottom: 5px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.meteor-rock {
+  width: 34px;
+  height: 34px;
   object-fit: contain;
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+  transform: translateY(1px);
+}
+
+.meteor-front-rim {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 52px;
+  height: 11px;
+  transform: translateX(-50%);
+  image-rendering: pixelated;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Type Transition Arrow inside Form-Change Reveal Modal */
+.modal-type-transition {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.modal-type-arrow {
+  font-size: 14px;
+  font-weight: 900;
+  color: #475569;
+}
+
+/* Small Inline Pokémon Clue Speech Bubble anchored right beside clicked Easter Eggs */
+.inline-clue-bubble {
+  position: fixed;
+  z-index: 980;
+  max-width: 230px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #fffbeb;
+  border: 2px solid #451a03;
+  color: #292524;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.3;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.28);
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+  animation: clueBubblePop 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.25s ease;
+}
+
+.inline-clue-bubble::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 10px;
+  height: 10px;
+  background: #fffbeb;
+  border-right: 2px solid #451a03;
+  border-bottom: 2px solid #451a03;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+@keyframes clueBubblePop {
+  from { opacity: 0; transform: translate(-50%, -82%) scale(0.92); }
+  to   { opacity: 1; transform: translate(-50%, -100%) scale(1); }
 }

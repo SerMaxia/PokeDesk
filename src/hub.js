@@ -216,17 +216,49 @@ function switchCasinoSubtab(name) {
 }
 
 // --- Modal ---
-function showRevealModal({ title, badge, species, shiny, desc, metaTags }) {
+function showRevealModal({ title, badge, species, fromSpecies, shiny, desc, metaTags }) {
   document.getElementById('modal-badge').textContent = badge;
   document.getElementById('modal-title').innerHTML = `${shinyBadge(shiny)}${title}`;
   document.getElementById('modal-desc').textContent = desc || '';
   const img = document.getElementById('modal-sprite');
   img.src = shiny ? (species.shinySpriteUrl || species.spriteUrl) : species.spriteUrl;
   img.className = `pixel ${shiny ? (species.hasDedicatedShiny ? 'shiny-img' : 'shiny-fallback-img') : ''}`;
+  const typeHtml = fromSpecies
+    ? `<span class="modal-type-transition">${renderTypeBadges(fromSpecies)}<span class="modal-type-arrow">→</span>${renderTypeBadges(species)}</span>`
+    : renderTypeBadges(species);
   document.getElementById('modal-meta').innerHTML =
     (metaTags || []).map((t) => `<span class="rarity-tag" style="background:#e2e8f0;color:#1e293b;">${t}</span>`).join('') +
-    renderTypeBadges(species);
+    typeHtml;
   document.getElementById('modal-overlay').classList.remove('hidden');
+}
+
+let activeClueBubble = null;
+let activeClueTimer = null;
+function showInlineClueBubble(anchorEl, message) {
+  if (activeClueBubble) {
+    activeClueBubble.remove();
+    activeClueBubble = null;
+  }
+  clearTimeout(activeClueTimer);
+  const bubble = document.createElement('div');
+  bubble.className = 'inline-clue-bubble';
+  bubble.textContent = message;
+  document.body.appendChild(bubble);
+
+  const rect = anchorEl.getBoundingClientRect();
+  const cx = Math.max(125, Math.min(window.innerWidth - 125, rect.left + rect.width / 2));
+  const topY = Math.max(54, rect.top - 10);
+  bubble.style.left = `${Math.round(cx)}px`;
+  bubble.style.top = `${Math.round(topY)}px`;
+
+  activeClueBubble = bubble;
+  activeClueTimer = setTimeout(() => {
+    bubble.style.opacity = '0';
+    setTimeout(() => {
+      if (activeClueBubble === bubble) activeClueBubble = null;
+      bubble.remove();
+    }, 260);
+  }, 2700);
 }
 
 document.getElementById('btn-close-modal').addEventListener('click', () => {
@@ -235,8 +267,10 @@ document.getElementById('btn-close-modal').addEventListener('click', () => {
 
 function formatMegaRemaining(ms) {
   const sec = Math.max(0, Math.floor((ms || 0) / 1000));
-  const m = Math.floor(sec / 60);
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
   const s = sec % 60;
+  if (h > 0) return `${h}h ${String(m).padStart(2, '0')}m`;
   return `${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s`;
 }
 
@@ -283,10 +317,12 @@ function renderIncubator() {
   document.getElementById('opt-auto-hatch-order').value = state.settings?.autoHatchOrder || 'rarest';
 
   const slotsEl = document.getElementById('incubator-slots');
+  const fr = snap.fossilReviver || { status: 'idle', progress: 0, requiredSteps: 0, pct: 0, ready: false };
+  const fossilSig = `${fr.status}:${fr.fossil1Id || ''}:${fr.fossil2Id || ''}:${Boolean(fr.ready)}`;
   const layoutKey = `${limits.maxIncubatorSlots}|` + Array.from({ length: limits.maxIncubatorSlots }, (_, i) => {
     const e = state.incubators[i];
     return e ? `${e.uid}:${e.eggType}:${e.progress >= e.requiredSteps}` : 'empty';
-  }).join(',');
+  }).join(',') + `|F:${fossilSig}`;
 
   if (layoutKey !== lastIncubatorLayoutKey) {
     lastIncubatorLayoutKey = layoutKey;
@@ -397,6 +433,163 @@ function renderIncubator() {
         `;
       }
     }
+
+    // Add the Fossil DNA Revival Capsule right alongside the Egg Capsules (same 3D dome, distinct DNA glow!)
+    if (fr.status === 'reviving') {
+      const isGalar = Boolean(fr.fossil2Id);
+      const podCls = fr.ready
+        ? 'fossil-pod ready'
+        : (isGalar ? 'fossil-pod fossil-galar-reviving active-pod' : 'fossil-pod fossil-reviving active-pod');
+      const chipLabel = isGalar ? 'CHIMÈRE GALAR' : 'ADN FOSSILE';
+      const titleLabel = isGalar
+        ? `${fr.fossil1?.name?.replace('Fossile ', '') || ''} + ${fr.fossil2?.name?.replace('Fossile ', '') || ''}`
+        : (fr.fossil1?.name || 'Fossile');
+      const stageImg = isGalar
+        ? `<div class="fossil-duo-stage">
+             <img src="${fr.fossil1?.spriteUrl || ''}" class="fossil-sprite-in-dome pixel" alt="" />
+             <span class="fossil-duo-plus">+</span>
+             <img src="${fr.fossil2?.spriteUrl || ''}" class="fossil-sprite-in-dome pixel" alt="" />
+           </div>`
+        : `<img src="${fr.fossil1?.spriteUrl || ''}" class="fossil-sprite-in-dome pixel" alt="" />`;
+
+      html += `
+        <div class="incubator-card ${podCls}" data-fossil-pod="1">
+          <div class="inc-top-meta">
+            <span class="inc-unit-tag"><span class="inc-led"></span>MACHINE ADN</span>
+            <span class="rarity-tag" style="background:rgba(20,184,166,0.18);color:#5eead4;border:1px solid rgba(45,212,191,0.6);">${chipLabel}</span>
+          </div>
+          <div class="inc-dome-assembly">
+            <div class="inc-dome-crown" aria-hidden="true">
+              <span class="inc-crown-vent"></span>
+              <span class="inc-crown-led"></span>
+              <span class="inc-crown-vent"></span>
+            </div>
+            <div class="inc-dome-glass">
+              <div class="inc-dome-glare" aria-hidden="true"></div>
+              <div class="inc-scanlines" aria-hidden="true"></div>
+              <div class="inc-motes" aria-hidden="true">
+                <span class="mote m1"></span>
+                <span class="mote m2"></span>
+                <span class="mote m3"></span>
+                <span class="mote m4"></span>
+                <span class="mote m5"></span>
+              </div>
+              <div class="inc-energy-glow" aria-hidden="true"></div>
+              <div class="inc-egg-stage">${stageImg}</div>
+              <div class="inc-dome-back-rim" aria-hidden="true"></div>
+            </div>
+            <div class="inc-dome-pedestal" aria-hidden="true">
+              <div class="inc-pedestal-top"><div class="inc-pedestal-ring"></div></div>
+              <div class="inc-pedestal-skirt"><div class="inc-pedestal-band"></div></div>
+            </div>
+            <div class="inc-floor-shadow" aria-hidden="true"></div>
+          </div>
+          <div class="inc-base">
+            <div class="inc-egg-title-row">
+              <strong>${titleLabel}</strong>
+              <span class="inc-pct-readout">${fr.pct}%</span>
+            </div>
+            <div class="inc-progress-track">
+              <div class="inc-progress-fill" style="width:${fr.pct}%"></div>
+            </div>
+            <div class="inc-steps-row">
+              <span class="inc-steps-val">${(fr.progress || 0).toLocaleString('fr-FR')} / ${(fr.requiredSteps || 0).toLocaleString('fr-FR')} pas</span>
+              <span>${fr.ready ? 'PRÊT !' : 'RÉGÉNÉRATION'}</span>
+            </div>
+            ${fr.ready
+              ? `<button class="btn-hatch-ready" id="btn-claim-fossil">Extraire le Pokémon !</button>`
+              : `<div class="inc-status-pill">Reconstruction ADN en cours...</div>`
+            }
+          </div>
+        </div>
+      `;
+    } else if (fr.status === 'awaiting_pair') {
+      const needTxt = fr.needsPart === 'bottom'
+        ? 'Insère un 2ᵉ fossile Bas (Dragon ou Aileron) pour lancer la machine !'
+        : 'Insère un 2ᵉ fossile Haut (Oiseau ou Poisson) pour lancer la machine !';
+      html += `
+        <div class="incubator-card fossil-pod fossil-awaiting active-pod" data-fossil-pod="1">
+          <div class="inc-top-meta">
+            <span class="inc-unit-tag"><span class="inc-led"></span>MACHINE ADN</span>
+            <span class="rarity-tag" style="background:rgba(168,85,247,0.22);color:#e9d5ff;border:1px solid rgba(192,132,252,0.7);">GALAR 1/2</span>
+          </div>
+          <div class="inc-dome-assembly">
+            <div class="inc-dome-crown" aria-hidden="true">
+              <span class="inc-crown-vent"></span>
+              <span class="inc-crown-led"></span>
+              <span class="inc-crown-vent"></span>
+            </div>
+            <div class="inc-dome-glass">
+              <div class="inc-dome-glare" aria-hidden="true"></div>
+              <div class="inc-scanlines" aria-hidden="true"></div>
+              <div class="inc-motes" aria-hidden="true">
+                <span class="mote m1"></span>
+                <span class="mote m2"></span>
+                <span class="mote m3"></span>
+              </div>
+              <div class="inc-energy-glow" aria-hidden="true"></div>
+              <div class="inc-egg-stage">
+                <div class="fossil-duo-stage">
+                  <img src="${fr.fossil1?.spriteUrl || ''}" class="fossil-sprite-in-dome pixel" alt="" />
+                  <span class="fossil-duo-plus">+ ?</span>
+                </div>
+              </div>
+              <div class="inc-dome-back-rim" aria-hidden="true"></div>
+            </div>
+            <div class="inc-dome-pedestal" aria-hidden="true">
+              <div class="inc-pedestal-top"><div class="inc-pedestal-ring"></div></div>
+              <div class="inc-pedestal-skirt"><div class="inc-pedestal-band"></div></div>
+            </div>
+            <div class="inc-floor-shadow" aria-hidden="true"></div>
+          </div>
+          <div class="inc-base">
+            <div class="inc-egg-title-row">
+              <strong>${fr.fossil1?.name || 'Demi-fossile'}</strong>
+              <span class="inc-pct-readout" style="color:#e9d5ff;">1/2</span>
+            </div>
+            <div class="fossil-pair-prompt">${needTxt}</div>
+            <button class="fossil-cancel-btn" id="btn-cancel-fossil">Retirer le fossile</button>
+          </div>
+        </div>
+      `;
+    } else {
+      html += `
+        <div class="incubator-card fossil-pod empty" data-fossil-pod="1">
+          <div class="inc-top-meta">
+            <span class="inc-unit-tag"><span class="inc-led led-standby"></span>MACHINE ADN</span>
+            <span class="inc-standby-chip" style="border-color:#0f766e;color:#5eead4;">FOSSILES</span>
+          </div>
+          <div class="inc-dome-assembly">
+            <div class="inc-dome-crown crown-standby" aria-hidden="true">
+              <span class="inc-crown-vent"></span>
+              <span class="inc-crown-led"></span>
+              <span class="inc-crown-vent"></span>
+            </div>
+            <div class="inc-dome-glass chamber-empty">
+              <div class="inc-dome-glare" aria-hidden="true"></div>
+              <div class="inc-scanlines" aria-hidden="true"></div>
+              <div class="inc-empty-reticle" style="border-color:rgba(45,212,191,0.45);"></div>
+              <div class="inc-dome-back-rim" aria-hidden="true"></div>
+            </div>
+            <div class="inc-dome-pedestal pedestal-empty" aria-hidden="true">
+              <div class="inc-pedestal-top"><div class="inc-pedestal-ring"></div></div>
+              <div class="inc-pedestal-skirt"><div class="inc-pedestal-band"></div></div>
+            </div>
+            <div class="inc-floor-shadow" aria-hidden="true"></div>
+          </div>
+          <div class="inc-base">
+            <div class="inc-egg-title-row">
+              <strong style="color:#99f6e4;">Résurrection ADN</strong>
+              <span class="inc-pct-readout" style="color:#64748b;">--%</span>
+            </div>
+            <div class="inc-steps-row" style="justify-content:center;">
+              <span>Insère un Fossile ci-dessous</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     slotsEl.innerHTML = html;
 
     slotsEl.querySelectorAll('[data-hatch]').forEach((btn) => {
@@ -405,8 +598,19 @@ function renderIncubator() {
         if (!res.ok) showToast(res.error);
       });
     });
+
+    document.getElementById('btn-claim-fossil')?.addEventListener('click', async () => {
+      const res = await window.pocketDesk.claimRevivedFossil();
+      if (!res.ok) showToast(res.error);
+    });
+
+    document.getElementById('btn-cancel-fossil')?.addEventListener('click', async () => {
+      const res = await window.pocketDesk.cancelPendingFossil();
+      if (!res.ok) showToast(res.error);
+      else showToast('Fossile remis dans ton Sac.');
+    });
   } else {
-    // Smooth in-place progress update so glass motes & egg bobbing never reset on keypresses
+    // Smooth in-place progress update so glass motes & egg/fossil bobbing never reset on keypresses
     for (let i = 0; i < limits.maxIncubatorSlots; i++) {
       const egg = state.incubators[i];
       if (!egg) continue;
@@ -419,6 +623,17 @@ function renderIncubator() {
       if (pctEl) pctEl.textContent = `${pct}%`;
       if (fillEl) fillEl.style.width = `${pct}%`;
       if (stepsEl) stepsEl.textContent = `${egg.progress.toLocaleString('fr-FR')} / ${egg.requiredSteps.toLocaleString('fr-FR')} pas`;
+    }
+    if (fr.status === 'reviving') {
+      const fCard = slotsEl.querySelector('[data-fossil-pod="1"]');
+      if (fCard) {
+        const pctEl = fCard.querySelector('.inc-pct-readout');
+        const fillEl = fCard.querySelector('.inc-progress-fill');
+        const stepsEl = fCard.querySelector('.inc-steps-val');
+        if (pctEl) pctEl.textContent = `${fr.pct}%`;
+        if (fillEl) fillEl.style.width = `${fr.pct}%`;
+        if (stepsEl) stepsEl.textContent = `${(fr.progress || 0).toLocaleString('fr-FR')} / ${(fr.requiredSteps || 0).toLocaleString('fr-FR')} pas`;
+      }
     }
   }
 
@@ -444,6 +659,57 @@ function renderIncubator() {
       if (!res.ok) showToast(res.error);
     });
   });
+
+  // Fossils Inventory Grid (right below Sac d'Œufs)
+  const fossilEl = document.getElementById('fossil-inventory');
+  const fossilCountEl = document.getElementById('fossil-inv-count');
+  if (fossilEl) {
+    const ownedFossils = (snap.fossils || []).filter((f) => (state.itemInventory?.[f.id] || 0) > 0);
+    const totalOwnedFossils = ownedFossils.reduce((acc, f) => acc + (state.itemInventory?.[f.id] || 0), 0);
+    if (fossilCountEl) fossilCountEl.textContent = `(${totalOwnedFossils})`;
+
+    if (ownedFossils.length === 0) {
+      fossilEl.innerHTML = `<div class="muted small" style="grid-column:1/-1;">Aucun Fossile en stock — trouve-les via le Ramassage sur le bureau, les Boss de Route, l’Éleveur ou le Casino !</div>`;
+    } else {
+      fossilEl.innerHTML = ownedFossils.map((f) => {
+        const qty = state.itemInventory?.[f.id] || 0;
+        const isPairMatch = fr.status === 'awaiting_pair' && f.galarPart === fr.needsPart;
+        const canInsert = (fr.status === 'idle') || isPairMatch;
+        const partPill = f.galarPart === 'top'
+          ? '<span class="fossil-part-pill part-top">Galar Haut</span>'
+          : (f.galarPart === 'bottom'
+            ? '<span class="fossil-part-pill part-bottom">Galar Bas</span>'
+            : '<span class="fossil-part-pill part-classic">Classique</span>');
+        const btnLabel = isPairMatch
+          ? 'Combiner (2/2)'
+          : (f.galarPart ? 'Insérer (1/2)' : 'Régénérer');
+        return `
+          <div class="egg-inv-card ${isPairMatch ? 'fossil-highlight' : ''}">
+            <img src="${f.spriteUrl || ''}" class="pixel" alt="${f.name}" />
+            <div style="flex:1; min-width:0;">
+              <div style="font-weight:700; font-size:12.5px;">${f.name}${partPill}</div>
+              <div class="muted small">Stock : <strong>${qty}</strong> • ${f.steps.toLocaleString('fr-FR')} pas</div>
+            </div>
+            <button class="${isPairMatch ? 'btn-accent' : 'btn-mini'}" data-insert-fossil="${f.id}" ${canInsert ? '' : 'disabled'}>${btnLabel}</button>
+          </div>
+        `;
+      }).join('');
+
+      fossilEl.querySelectorAll('[data-insert-fossil]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const res = await window.pocketDesk.insertFossil(btn.dataset.insertFossil);
+          if (!res.ok) showToast(res.error);
+          else if (res.status === 'awaiting_pair') {
+            showToast(res.needsPart === 'bottom'
+              ? 'Demi-fossile inséré (1/2) ! Ajoute un Fossile Dragon ou Aileron pour démarrer la machine.'
+              : 'Demi-fossile inséré (1/2) ! Ajoute un Fossile Oiseau ou Poisson pour démarrer la machine.');
+          } else {
+            showToast('Résurrection ADN lancée ! Tes clics et touches clavier reconstruisent le Pokémon.');
+          }
+        });
+      });
+    }
+  }
 
   const recentEl = document.getElementById('recent-hatches');
   const recent = state.recentHatches || [];
@@ -1926,6 +2192,29 @@ function buildBagEntries() {
     });
   }
 
+  // 4c. Prehistoric Fossils (Classic & Galar 2-Half Fossils)
+  for (const f of snap.fossils || []) {
+    const qty = Math.max(0, Number(inv[f.id]) || 0);
+    const catLbl = f.galarPart === 'top'
+      ? 'Fossile Galar (Moitié Haute)'
+      : (f.galarPart === 'bottom' ? 'Fossile Galar (Moitié Basse)' : 'Fossile Préhistorique');
+    entries.push({
+      key: `fossil:${f.id}`,
+      pocket: 'key',
+      id: f.id,
+      name: f.name,
+      categoryLabel: catLbl,
+      description: `${f.description} (${f.steps.toLocaleString('fr-FR')} pas dans la Machine ADN)`,
+      spriteUrl: f.spriteUrl,
+      isPixelIcon: true,
+      qty,
+      owned: qty > 0,
+      qtyText: `×${qty}`,
+      readyCount: qty > 0 && snap.fossilReviver?.status !== 'reviving' ? 1 : 0,
+      fossil: f
+    });
+  }
+
   return entries;
 }
 
@@ -2203,6 +2492,25 @@ function renderBagDetail(entry) {
         </div>
       `;
     }
+  } else if (entry.pocket === 'key' && entry.fossil) {
+    const f = entry.fossil;
+    const fr = snap.fossilReviver || { status: 'idle' };
+    const canIns = entry.qty > 0 && (fr.status === 'idle' || (fr.status === 'awaiting_pair' && f.galarPart === fr.needsPart));
+    actionHtml = `
+      <div class="bag-action-section">
+        <div class="bag-action-title">Machine de Résurrection ADN</div>
+        <div class="muted small">${entry.qty > 0
+          ? (f.galarPart
+            ? 'Demi-fossile de Galar : nécessite un second demi-fossile complémentaire dans la Machine ADN.'
+            : 'Insère ce fossile dans la Machine ADN (onglet Couveuse) pour ressusciter ce Pokémon éteint !')
+          : 'Trouvable via Ramassage sur le bureau, Boss de Route, l’Éleveur ou le Casino.'
+        }</div>
+        ${canIns
+          ? `<button class="btn-accent" id="btn-bag-insert-fossil" data-bag-fossil="${f.id}" style="width:100%;">Insérer dans la Machine ADN</button>`
+          : `<button class="btn-primary" id="btn-bag-goto-incubator" style="width:100%;">Voir la Machine ADN</button>`
+        }
+      </div>
+    `;
   } else if (entry.pocket === 'key' && entry.formItem) {
     actionHtml = `
       <div class="bag-action-section">
@@ -2261,6 +2569,21 @@ function renderBagDetail(entry) {
         showToast(`Bon voyage vers ${rName} ! Retour dans ${snap.voyageDurationMin || 10} min.`);
       }
     });
+  });
+
+  document.getElementById('btn-bag-insert-fossil')?.addEventListener('click', async (e) => {
+    const res = await window.pocketDesk.insertFossil(e.currentTarget.dataset.bagFossil);
+    if (!res.ok) showToast(res.error);
+    else {
+      switchTab('incubator');
+      showToast(res.status === 'awaiting_pair'
+        ? 'Demi-fossile inséré (1/2) ! Ajoute le 2ᵉ demi-fossile complémentaire.'
+        : 'Résurrection ADN lancée !');
+    }
+  });
+
+  document.getElementById('btn-bag-goto-incubator')?.addEventListener('click', () => {
+    switchTab('incubator');
   });
 
   document.getElementById('btn-bag-goto-evo-shop')?.addEventListener('click', () => {
@@ -3643,6 +3966,22 @@ window.pocketDesk.onGameEvent(({ type, payload }) => {
     showToast(payload.message);
   } else if (type === 'casino-auto-step' && payload) {
     handleAutoCasinoVisualStep(payload);
+  } else if (type === 'fossil-revived' && payload?.species) {
+    const sp = payload.species;
+    const tags = [snap?.rarityMeta?.[sp.rarity]?.label || sp.rarity];
+    if (payload.pet?.gender === 'M') tags.push('Mâle ♂');
+    else if (payload.pet?.gender === 'F') tags.push('Femelle ♀');
+    if (payload.title) tags.push(`${payload.title.markName} : ${payload.title.bonusLabel}`);
+    if (payload.pet?.shiny) tags.push('SHINY');
+    if (payload.isNewDex) tags.push('NOUVEAU DEX');
+    showRevealModal({
+      badge: payload.isGalarChimera ? 'CHIMÈRE DE GALAR RÉANIMÉE' : 'RÉSURRECTION ADN RÉUSSIE',
+      title: payload.title ? `${sp.name} ${payload.title.label}` : sp.name,
+      species: sp,
+      shiny: payload.pet?.shiny,
+      desc: sp.description,
+      metaTags: tags
+    });
   } else if (type === 'evolved' && payload?.to) {
     playEvolutionCeremony(payload);
   }
@@ -3696,6 +4035,19 @@ function playEvolutionCeremony(payload) {
 
   fromImg.src = pickSpriteUrl(fromSp);
   toImg.src = pickSpriteUrl(toSp);
+
+  // Respect true Pokédex height proportions between pre-evolution and evolved form!
+  const rawFromM = Math.max(0.15, (fromSp?.heightDm || 8) / 10);
+  const rawToM = Math.max(0.15, (toSp?.heightDm || 12) / 10);
+  const maxM = Math.max(rawFromM, rawToM);
+  const targetMaxH = maxM >= 1.4 ? 146 : (maxM >= 0.9 ? 132 : 116);
+  const scaleEvoSpriteH = (sp, m) => {
+    let h = Math.max(66, Math.round(targetMaxH * (m / maxM)));
+    if (sp?.spriteStyle === 'gen5') h = Math.min(162, Math.round(h * 1.24));
+    return Math.min(162, h);
+  };
+  fromImg.style.height = `${scaleEvoSpriteH(fromSp, rawFromM)}px`;
+  toImg.style.height = `${scaleEvoSpriteH(toSp, rawToM)}px`;
 
   const regionName = payload.fromVoyage
     ? (snap?.regionVoyageMeta?.[payload.fromVoyage]?.name || String(payload.fromVoyage))
@@ -4188,7 +4540,7 @@ document.querySelectorAll('[data-rotom-appliance]').forEach((btn) => {
     const info = ROTOM_APPLIANCE_META[targetForm];
     const rotoms = (snap?.pets || []).filter((p) => ROTOM_IDS.includes(p.speciesId));
     if (rotoms.length === 0) {
-      showToast(`Tu inspectes ${info?.label || 'cet appareil'}… Cela devrait intéresser un Pokémon en particulier…`);
+      showInlineClueBubble(btn, `Cela devrait intéresser un Pokémon en particulier…`);
       return;
     }
     // Prefer the Rotom on desk/team, or first owned Rotom
@@ -4196,7 +4548,6 @@ document.querySelectorAll('[data-rotom-appliance]').forEach((btn) => {
     const nextForm = rotom.speciesId === targetForm ? 'rotom' : targetForm;
     const res = await window.pocketDesk.changePetForm(rotom.uid, nextForm);
     if (res.ok && res.to) {
-      const typeNames = (res.to.types || [res.to.type]).map((t) => snap?.typeMeta?.[t]?.label || t);
       const desc = nextForm === 'rotom'
         ? `Motisma sort de ${info?.label || 'l’appareil'} et retrouve sa forme normale !`
         : `Bzzzt ! Motisma s’est glissé dans ${info?.label || 'l’appareil'} et prend la forme ${res.to.name} !`;
@@ -4204,9 +4555,9 @@ document.querySelectorAll('[data-rotom-appliance]').forEach((btn) => {
         badge: 'CHANGEMENT DE FORME • MOTISMA',
         title: res.to.name,
         species: res.to,
+        fromSpecies: res.from,
         shiny: rotom.shiny,
-        desc,
-        metaTags: typeNames
+        desc
       });
     } else if (!res.ok) {
       showToast(res.error);
@@ -4216,10 +4567,11 @@ document.querySelectorAll('[data-rotom-appliance]').forEach((btn) => {
 
 // Crashed Meteorite Easter Egg in the Pension Pasture -> Transform Deoxys!
 const DEOXYS_CYCLE = ['deoxys', 'deoxys-attack', 'deoxys-defense', 'deoxys-speed'];
-document.getElementById('btn-deoxys-meteorite')?.addEventListener('click', async () => {
+const meteorBtn = document.getElementById('btn-deoxys-meteorite');
+meteorBtn?.addEventListener('click', async () => {
   const deoxysList = (snap?.pets || []).filter((p) => DEOXYS_CYCLE.includes(p.speciesId));
   if (deoxysList.length === 0) {
-    showToast('Tu examines une étrange météorite écrasée dans le pré… Cela devrait intéresser un Pokémon en particulier…');
+    showInlineClueBubble(meteorBtn, 'Cela devrait intéresser un Pokémon en particulier…');
     return;
   }
   const deo = deoxysList.find((p) => p.onDesk) || deoxysList.find((p) => p.inTeam) || deoxysList[0];
@@ -4227,14 +4579,12 @@ document.getElementById('btn-deoxys-meteorite')?.addEventListener('click', async
   const nextForm = DEOXYS_CYCLE[(curIdx + 1) % DEOXYS_CYCLE.length];
   const res = await window.pocketDesk.changePetForm(deo.uid, nextForm);
   if (res.ok && res.to) {
-    const typeNames = (res.to.types || [res.to.type]).map((t) => snap?.typeMeta?.[t]?.label || t);
     showRevealModal({
       badge: 'MÉTÉORITE • CHANGEMENT DE FORME',
       title: res.to.name,
       species: res.to,
       shiny: deo.shiny,
-      desc: `La météorite vibre intensément ! Deoxys adopte sa forme ${res.to.name} !`,
-      metaTags: typeNames
+      desc: `La météorite vibre intensément ! Deoxys adopte sa forme ${res.to.name} !`
     });
   } else if (!res.ok) {
     showToast(res.error);
@@ -4284,7 +4634,11 @@ function startPoffinCookingMinigame() {
 
   const potEl = document.getElementById('poffin-pot-hit');
   const dirEl = document.getElementById('poffin-dir-badge');
+  const cookHudEl = document.getElementById('poffin-cook-hud');
+  const knobsEl = document.getElementById('stove-knobs-row');
   potEl?.classList.add('cooking');
+  cookHudEl?.classList.remove('hidden');
+  knobsEl?.classList.add('hidden');
   document.getElementById('btn-poffin-start').disabled = true;
   document.getElementById('poffin-kitchen-status').innerHTML =
     'Spamme <strong>Clic Gauche (↻ Horaire)</strong> ou <strong>Clic Droit (↺ Anti-horaire)</strong> sur la marmite selon le sens indiqué !';
@@ -4352,6 +4706,8 @@ function startPoffinCookingMinigame() {
     if (elapsed >= poffinCook.durationMs) {
       poffinCook.active = false;
       potEl?.classList.remove('cooking');
+      cookHudEl?.classList.add('hidden');
+      knobsEl?.classList.remove('hidden');
       if (fxEl) fxEl.textContent = '';
       if (timEl) timEl.textContent = 'Prêt';
 

@@ -151,11 +151,19 @@ const SPECIAL_FORM_GROUPS = [
 // Berry Orchard (6 plots)
 const ORCHARD_PLOT_COUNT = 6;
 const ORCHARD_GROWTH_MS = {
-  common:   15 * 60 * 1000, // 15 min
-  uncommon: 25 * 60 * 1000, // 25 min
-  rare:     40 * 60 * 1000  // 40 min
+  common:   2 * 60 * 60 * 1000, // 2h
+  uncommon: 2 * 60 * 60 * 1000, // 2h
+  rare:     2 * 60 * 60 * 1000  // 2h
 };
 const AUTO_POFFIN_INPUTS_PER_BATCH = 40;
+
+// Gen 8 Galar Chimera Fossil Combinations (Top half + Bottom half)
+const GALAR_FOSSIL_COMBOS = {
+  'fossilized-bird+fossilized-drake': 'dracozolt',
+  'fossilized-bird+fossilized-dino':  'arctozolt',
+  'fossilized-fish+fossilized-drake': 'dracovish',
+  'fossilized-fish+fossilized-dino':  'arctovish'
+};
 
 const DAILY_SHOP_REROLL_COST = 400;
 const DAILY_SHOP_SIZE = 6;
@@ -522,6 +530,7 @@ class GameEngine {
     this.megaStones = [];
     this.formItems = [];
     this.poffins = [];
+    this.fossils = [];
     this.megas = [];
     this.megaMap = new Map();
     this.megasByBase = new Map();
@@ -584,7 +593,8 @@ class GameEngine {
       this.megaStones = (itemsRaw.megaStones || []).map(resolveItem);
       this.formItems = (itemsRaw.formItems || []).map(resolveItem);
       this.poffins = (itemsRaw.poffins || []).map(resolveItem);
-      this.itemMap = new Map([...this.trainingItems, ...this.evolutionItems, ...this.berries, ...this.megaStones, ...this.formItems, ...this.poffins].map((it) => [it.id, it]));
+      this.fossils = (itemsRaw.fossils || []).map(resolveItem);
+      this.itemMap = new Map([...this.trainingItems, ...this.evolutionItems, ...this.berries, ...this.megaStones, ...this.formItems, ...this.poffins, ...this.fossils].map((it) => [it.id, it]));
     } catch (err) {
       console.error('Failed to read items.json:', err);
       this.trainingItems = [];
@@ -593,6 +603,7 @@ class GameEngine {
       this.megaStones = [];
       this.formItems = [];
       this.poffins = [];
+      this.fossils = [];
       this.itemMap = new Map();
     }
 
@@ -751,6 +762,14 @@ class GameEngine {
         coinBoost: 0
       },
       incubators: [],
+      fossilReviver: {
+        status: 'idle',
+        fossil1Id: null,
+        fossil2Id: null,
+        targetSpeciesId: null,
+        progress: 0,
+        requiredSteps: 0
+      },
       daycare: [],
       gymUids: [],
       bedUids: [],
@@ -816,6 +835,9 @@ class GameEngine {
           casinoStats: { ...def.casinoStats, ...(parsed.casinoStats || {}) },
           pickupTracker: { ...def.pickupTracker, ...(parsed.pickupTracker || {}) },
           incubators: Array.isArray(parsed.incubators) ? parsed.incubators : [],
+          fossilReviver: parsed.fossilReviver && typeof parsed.fossilReviver === 'object'
+            ? { ...def.fossilReviver, ...parsed.fossilReviver }
+            : def.fossilReviver,
           recentHatches: Array.isArray(parsed.recentHatches) ? parsed.recentHatches : [],
           dailyShop: parsed.dailyShop || null,
           dailyItemsShop: parsed.dailyItemsShop || null
@@ -1363,6 +1385,15 @@ class GameEngine {
       }
     }
 
+    // Advance Fossil Revival Machine on every click/keystroke (tick-by-click!)
+    const fr = this.state.fossilReviver;
+    let fossilJustFinished = false;
+    if (fr && fr.status === 'reviving' && fr.progress < fr.requiredSteps) {
+      fr.progress = Math.min(fr.requiredSteps, fr.progress + power);
+      changed = true;
+      if (fr.progress >= fr.requiredSteps) fossilJustFinished = true;
+    }
+
     if (this.state.settings.autoHatchEggs && readyUids.length > 0) {
       for (const uid of readyUids) {
         this.hatchEgg(uid, { auto: true });
@@ -1387,8 +1418,8 @@ class GameEngine {
       this.advanceAutoPoffinOnInput();
     }
 
-    // Throttle UI broadcast slightly during rapid typing/clicking (every 4 actions or when egg hits ready)
-    if (changed && (totalActions % 4 === 0 || readyUids.length > 0)) {
+    // Throttle UI broadcast slightly during rapid typing/clicking (every 4 actions or when egg/fossil hits ready)
+    if (changed && (totalActions % 4 === 0 || readyUids.length > 0 || fossilJustFinished)) {
       this.scheduleSave();
       this.emitState();
     } else if (!changed && totalActions % 6 === 0) {
@@ -1505,6 +1536,152 @@ class GameEngine {
 
     const payload = { pet, species, title: this.resolvePetTitle(pet), isNewDex, auto: isAuto, inDaycare: sendToDaycare };
     this.onEvent('hatched', payload);
+    return { ok: true, ...payload };
+  }
+
+  // --- Fossil Revival Machine (11 Classic Fossils + 4 Galar 2-Half Chimera Fossils, Tick-by-Click!) ---
+  ensureFossilReviver() {
+    if (!this.state.fossilReviver || typeof this.state.fossilReviver !== 'object') {
+      this.state.fossilReviver = {
+        status: 'idle',
+        fossil1Id: null,
+        fossil2Id: null,
+        targetSpeciesId: null,
+        progress: 0,
+        requiredSteps: 0
+      };
+    }
+    return this.state.fossilReviver;
+  }
+
+  resolveGalarFossilCombo(idA, idB) {
+    return GALAR_FOSSIL_COMBOS[`${idA}+${idB}`] || GALAR_FOSSIL_COMBOS[`${idB}+${idA}`] || null;
+  }
+
+  pickRandomFossil() {
+    if (!this.fossils || this.fossils.length === 0) return null;
+    return this.fossils[Math.floor(Math.random() * this.fossils.length)];
+  }
+
+  insertFossil(fossilId) {
+    const fr = this.ensureFossilReviver();
+    const fossil = this.itemMap.get(fossilId);
+    if (!fossil || fossil.category !== 'fossil') {
+      return { ok: false, error: 'Fossile invalide.' };
+    }
+    if ((this.state.itemInventory?.[fossilId] || 0) < 1) {
+      return { ok: false, error: `Tu n’as plus de ${fossil.name} dans ton Sac.` };
+    }
+    if (fr.status === 'reviving') {
+      return { ok: false, error: 'La Machine à Fossiles est déjà en cours de régénération !' };
+    }
+
+    if (fr.status === 'awaiting_pair') {
+      const first = this.itemMap.get(fr.fossil1Id);
+      const neededPart = first?.galarPart === 'top' ? 'bottom' : 'top';
+      if (!fossil.galarPart || fossil.galarPart !== neededPart) {
+        const expectedText = neededPart === 'bottom'
+          ? 'un demi-fossile de Galar Bas (Fossile Dragon ou Fossile Aileron)'
+          : 'un demi-fossile de Galar Haut (Fossile Oiseau ou Fossile Poisson)';
+        return { ok: false, error: `Il faut insérer ${expectedText} pour compléter l’assemblage !` };
+      }
+      const comboTarget = this.resolveGalarFossilCombo(fr.fossil1Id, fossil.id);
+      if (!comboTarget || !this.creatureMap.has(comboTarget)) {
+        return { ok: false, error: 'Combinaison de fossiles introuvable.' };
+      }
+      this.state.itemInventory[fossilId] -= 1;
+      fr.status = 'reviving';
+      fr.fossil2Id = fossil.id;
+      fr.targetSpeciesId = comboTarget;
+      fr.progress = 0;
+      fr.requiredSteps = fossil.steps || 2800;
+      this.scheduleSave();
+      this.emitState();
+      return { ok: true, status: 'reviving', targetSpeciesId: comboTarget };
+    }
+
+    // Machine is idle
+    this.state.itemInventory[fossilId] -= 1;
+    if (fossil.galarPart) {
+      fr.status = 'awaiting_pair';
+      fr.fossil1Id = fossil.id;
+      fr.fossil2Id = null;
+      fr.targetSpeciesId = null;
+      fr.progress = 0;
+      fr.requiredSteps = fossil.steps || 2800;
+      this.scheduleSave();
+      this.emitState();
+      return { ok: true, status: 'awaiting_pair', needsPart: fossil.galarPart === 'top' ? 'bottom' : 'top' };
+    }
+
+    fr.status = 'reviving';
+    fr.fossil1Id = fossil.id;
+    fr.fossil2Id = null;
+    fr.targetSpeciesId = fossil.targetSpeciesId;
+    fr.progress = 0;
+    fr.requiredSteps = fossil.steps || 1600;
+    this.scheduleSave();
+    this.emitState();
+    return { ok: true, status: 'reviving', targetSpeciesId: fossil.targetSpeciesId };
+  }
+
+  cancelPendingFossil() {
+    const fr = this.ensureFossilReviver();
+    if (fr.status !== 'awaiting_pair' || !fr.fossil1Id) {
+      return { ok: false, error: 'Aucun fossile en attente à retirer.' };
+    }
+    this.state.itemInventory[fr.fossil1Id] = (this.state.itemInventory[fr.fossil1Id] || 0) + 1;
+    fr.status = 'idle';
+    fr.fossil1Id = null;
+    fr.fossil2Id = null;
+    fr.targetSpeciesId = null;
+    fr.progress = 0;
+    fr.requiredSteps = 0;
+    this.scheduleSave();
+    this.emitState();
+    return { ok: true };
+  }
+
+  claimRevivedFossil() {
+    const fr = this.ensureFossilReviver();
+    if (fr.status !== 'reviving' || !fr.targetSpeciesId) {
+      return { ok: false, error: 'Aucune résurrection en cours.' };
+    }
+    if (fr.progress < fr.requiredSteps) {
+      return { ok: false, error: 'L’analyse ADN n’est pas encore terminée !' };
+    }
+    const species = this.creatureMap.get(fr.targetSpeciesId);
+    if (!species) return { ok: false, error: 'Espèce fossile introuvable.' };
+
+    const isGalarChimera = Boolean(fr.fossil2Id);
+    const shiny = Math.random() < this.getShinyChance();
+    const isNewDex = !this.state.dex[species.id]?.discovered;
+    const currentDeskCount = this.state.pets.filter((p) => p.onDesk).length;
+    const currentTeamCount = this.state.pets.filter((p) => p.inTeam).length;
+
+    const pet = this.createPetInstance(
+      species.id,
+      shiny,
+      currentDeskCount === 0,
+      currentTeamCount < 6
+    );
+    this.state.pets.push(pet);
+    this.state.totalHatched += 1;
+    this.recordDex(species.id, shiny);
+
+    fr.status = 'idle';
+    fr.fossil1Id = null;
+    fr.fossil2Id = null;
+    fr.targetSpeciesId = null;
+    fr.progress = 0;
+    fr.requiredSteps = 0;
+
+    this.syncTeamIntoBattle();
+    this.scheduleSave();
+    this.emitState();
+
+    const payload = { pet, species, title: this.resolvePetTitle(pet), isNewDex, isGalarChimera };
+    this.onEvent('fossil-revived', payload);
     return { ok: true, ...payload };
   }
 
@@ -2124,9 +2301,7 @@ class GameEngine {
     if (now < plot.growsAt) return { ok: false, error: 'Cet arbuste n’est pas encore mûr !' };
 
     const berry = this.itemMap.get(plot.berryId);
-    const yieldQty = plot.watered
-      ? (4 + Math.floor(Math.random() * 3)) // 4 to 6 berries!
-      : (3 + Math.floor(Math.random() * 2)); // 3 to 4 berries!
+    const yieldQty = plot.watered ? 4 : 3; // 3 à 4 Baies max (4 garanti si arrosé)
 
     this.state.itemInventory[plot.berryId] = (this.state.itemInventory[plot.berryId] || 0) + yieldQty;
     const harvestedId = plot.berryId;
@@ -2705,6 +2880,12 @@ class GameEngine {
         if (special && !used.has(special.id)) {
           used.add(special.id);
           item = special;
+        }
+      } else if (i === 4 && this.fossils.length > 0 && Math.random() < 0.48) {
+        const f = this.pickRandomFossil();
+        if (f && !used.has(f.id)) {
+          used.add(f.id);
+          item = f;
         }
       } else if (stoneTarget > 0) {
         item = pickOne(stones);
@@ -3421,12 +3602,18 @@ class GameEngine {
       dropParts.push(`+1 ${EGG_CATALOG[droppedEgg].name}`);
     }
 
-    // Bosses also have a 35% chance to drop a random Evolution Item or Exp Candy!
+    // Bosses also have a chance to drop a Mega Stone, Fossil, or Evolution Item!
     if (isBoss && stage >= 10 && this.megaStones.length > 0 && Math.random() < 0.08) {
       const ms = this.pickRandomPrizedMegaStone(true);
       if (ms) {
         this.state.itemInventory[ms.id] = (this.state.itemInventory[ms.id] || 0) + 1;
         dropParts.push(`+1 ${ms.name} (Méga-Gemme !)`);
+      }
+    } else if (isBoss && this.fossils.length > 0 && Math.random() < 0.18) {
+      const f = this.pickRandomFossil();
+      if (f) {
+        this.state.itemInventory[f.id] = (this.state.itemInventory[f.id] || 0) + 1;
+        dropParts.push(`+1 ${f.name} (Fossile !)`);
       }
     } else if (isBoss && Math.random() < 0.35 && this.evolutionItems.length > 0) {
       const it = this.evolutionItems[Math.floor(Math.random() * this.evolutionItems.length)];
@@ -3486,6 +3673,11 @@ class GameEngine {
     if (this.megaStones.length > 0 && r < megaStoneChance) {
       const ms = this.pickRandomPrizedMegaStone(true);
       if (ms) return ms;
+    }
+    const fossilChance = megaStoneChance + Math.min(0.16, 0.11 + rareBonus * 0.08);
+    if (this.fossils.length > 0 && r < fossilChance) {
+      const f = this.pickRandomFossil();
+      if (f) return f;
     }
     const shift = Math.min(0.12, rareBonus * 0.35);
     if (r < Math.max(0.22, 0.34 - shift)) return this.pickRandomBerry(rareBonus) || pick('sitrus-berry') || this.trainingItems[0];
@@ -3976,7 +4168,15 @@ class GameEngine {
     for (let i = 0; i < CASINO_PRIZES_SIZE; i++) {
       if (result[i]) continue;
       if (i < 2) result[i] = pickEgg();
-      else if (i === 3 && this.megaStones.length > 0 && Math.random() < 0.60) {
+      else if (i === 2 && this.fossils.length > 0 && Math.random() < 0.42) {
+        const f = this.pickRandomFossil();
+        if (f && !usedKeys.has(`item:${f.id}`)) {
+          usedKeys.add(`item:${f.id}`);
+          result[i] = { kind: 'item', targetId: f.id, name: f.name, cost: f.galarPart ? 240 : 320, description: f.description, stock: 1, reserved: false };
+        } else {
+          result[i] = pickItem();
+        }
+      } else if (i === 3 && this.megaStones.length > 0 && Math.random() < 0.60) {
         const ms = this.pickRandomPrizedMegaStone(true);
         if (ms && !usedKeys.has(`item:${ms.id}`)) {
           usedKeys.add(`item:${ms.id}`);
@@ -4276,6 +4476,25 @@ class GameEngine {
       berries: this.berries,
       poffins: this.poffins,
       formItems: this.formItems,
+      fossils: this.fossils,
+      fossilReviver: (() => {
+        const fr = this.ensureFossilReviver();
+        const f1 = fr.fossil1Id ? this.itemMap.get(fr.fossil1Id) : null;
+        const f2 = fr.fossil2Id ? this.itemMap.get(fr.fossil2Id) : null;
+        const target = fr.targetSpeciesId ? this.creatureMap.get(fr.targetSpeciesId) : null;
+        const pct = fr.status === 'reviving' && fr.requiredSteps > 0
+          ? Math.min(100, Math.floor((fr.progress / fr.requiredSteps) * 100))
+          : 0;
+        return {
+          ...fr,
+          fossil1: f1,
+          fossil2: f2,
+          targetSpecies: target,
+          needsPart: fr.status === 'awaiting_pair' && f1?.galarPart ? (f1.galarPart === 'top' ? 'bottom' : 'top') : null,
+          pct,
+          ready: fr.status === 'reviving' && fr.requiredSteps > 0 && fr.progress >= fr.requiredSteps
+        };
+      })(),
       orchard: this.ensureOrchard().map((pl) => {
         const b = pl.berryId ? this.itemMap.get(pl.berryId) : null;
         const now = Date.now();

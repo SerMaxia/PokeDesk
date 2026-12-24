@@ -225,6 +225,9 @@ function registerIpc() {
 
   ipcMain.handle('game:startIncubating', (_e, eggType) => engine.startIncubating(eggType));
   ipcMain.handle('game:hatchEgg', (_e, eggUid) => engine.hatchEgg(eggUid));
+  ipcMain.handle('game:insertFossil', (_e, fossilId) => engine.insertFossil(fossilId));
+  ipcMain.handle('game:cancelPendingFossil', () => engine.cancelPendingFossil());
+  ipcMain.handle('game:claimRevivedFossil', () => engine.claimRevivedFossil());
 
   // Daycare (Pension)
   ipcMain.handle('game:claimDaycarePet', (_e, petUid, alsoOnDesk) => engine.claimDaycarePet(petUid, alsoOnDesk));

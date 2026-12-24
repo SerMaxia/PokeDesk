@@ -5,9 +5,12 @@ contextBridge.exposeInMainWorld('pocketDesk', {
   openHub: (tab) => ipcRenderer.invoke('ui:openHub', tab),
   setOverlayIgnoreMouse: (ignore) => ipcRenderer.send('overlay:setIgnoreMouse', ignore),
 
-  // Hatching & eggs
+  // Hatching, eggs & Fossil Revival Machine
   startIncubating: (eggType) => ipcRenderer.invoke('game:startIncubating', eggType),
   hatchEgg: (eggUid) => ipcRenderer.invoke('game:hatchEgg', eggUid),
+  insertFossil: (fossilId) => ipcRenderer.invoke('game:insertFossil', fossilId),
+  cancelPendingFossil: () => ipcRenderer.invoke('game:cancelPendingFossil'),
+  claimRevivedFossil: () => ipcRenderer.invoke('game:claimRevivedFossil'),
 
   // Daycare (Pension)
   claimDaycarePet: (petUid, alsoOnDesk) => ipcRenderer.invoke('game:claimDaycarePet', petUid, alsoOnDesk),

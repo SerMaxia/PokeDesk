@@ -5013,7 +5013,9 @@
       "shinySprite": "omanyte_shiny.gif",
       "weightHg": 75,
       "genus": "Pokémon Spirale",
-      "footprint": "0138.png"
+      "footprint": "0138.png",
+      "excludeFromEggPool": true,
+      "fossilOnly": true
     },
     {
       "id": "omastar",
@@ -5043,7 +5045,9 @@
       "shinySprite": "omastar_shiny.gif",
       "weightHg": 350,
       "genus": "Pokémon Spirale",
-      "footprint": "0139.png"
+      "footprint": "0139.png",
+      "excludeFromEggPool": true,
+      "fossilOnly": true
     },
     {
       "id": "kabuto",
@@ -5083,7 +5087,9 @@
       "shinySprite": "kabuto_shiny.gif",
       "weightHg": 115,
       "genus": "Pokémon Carapace",
-      "footprint": "0140.png"
+      "footprint": "0140.png",
+      "excludeFromEggPool": true,
+      "fossilOnly": true
     },
     {
       "id": "kabutops",
@@ -5113,7 +5119,9 @@
       "shinySprite": "kabutops_shiny.gif",
       "weightHg": 405,
       "genus": "Pokémon Carapace",
-      "footprint": "0141.png"
+      "footprint": "0141.png",
+      "excludeFromEggPool": true,
+      "fossilOnly": true
     },
     {
       "id": "aerodactyl",
@@ -5143,7 +5151,9 @@
       "shinySprite": "aerodactyl_shiny.gif",
       "weightHg": 590,
       "genus": "Pokémon Fossile",
-      "footprint": "0142.png"
+      "footprint": "0142.png",
+      "excludeFromEggPool": true,
+      "fossilOnly": true
     },
     {
       "id": "snorlax",
@@ -12232,7 +12242,9 @@
       "shinySprite": "lileep_shiny.gif",
       "weightHg": 238,
       "genus": "Pokémon Lis d’Eau",
-      "footprint": "0345.png"
+      "footprint": "0345.png",
+      "excludeFromEggPool": true,
+      "fossilOnly": true
     },
     {
       "id": "cradily",
@@ -12262,7 +12274,9 @@
       "shinySprite": "cradily_shiny.gif",
       "weightHg": 604,
       "genus": "Pokémon Bernacle",
-      "footprint": "0346.png"
+      "footprint": "0346.png",
+      "excludeFromEggPool": true,
+      "fossilOnly": true
     },
     {
       "id": "anorith",
@@ -12302,7 +12316,9 @@
       "shinySprite": "anorith_shiny.gif",
       "weightHg": 125,
       "genus": "Pokémon Crustage",
-      "footprint": "0347.png"
+      "footprint": "0347.png",
+      "excludeFromEggPool": true,
+      "fossilOnly": true
     },
     {
       "id": "armaldo",
@@ -12332,7 +12348,9 @@
       "shinySprite": "armaldo_shiny.gif",
       "weightHg": 682,
       "genus": "Pokémon Blindage",
-      "footprint": "0348.png"
+      "footprint": "0348.png",
+      "excludeFromEggPool": true,
+      "fossilOnly": true
     },
     {
       "id": "feebas",
@@ -14383,7 +14401,9 @@
       "shinySprite": "cranidos_shiny.gif",
       "weightHg": 315,
       "genus": "Pokémon Coud’Boule",
-      "footprint": "0408.png"
+      "footprint": "0408.png",
+      "excludeFromEggPool": true,
+      "fossilOnly": true
     },
     {
       "id": "rampardos",
@@ -14412,7 +14432,9 @@
       "shinySprite": "rampardos_shiny.gif",
       "weightHg": 1025,
       "genus": "Pokémon Coud’Boule",
-      "footprint": "0409.png"
+      "footprint": "0409.png",
+      "excludeFromEggPool": true,
+      "fossilOnly": true
     },
     {
       "id": "shieldon",
@@ -14452,7 +14474,9 @@
       "shinySprite": "shieldon_shiny.gif",
       "weightHg": 570,
       "genus": "Pokémon Bouclier",
-      "footprint": "0410.png"
+      "footprint": "0410.png",
+      "excludeFromEggPool": true,
+      "fossilOnly": true
     },
     {
       "id": "bastiodon",
@@ -14482,7 +14506,9 @@
       "shinySprite": "bastiodon_shiny.gif",
       "weightHg": 1495,
       "genus": "Pokémon Bouclier",
-      "footprint": "0411.png"
+      "footprint": "0411.png",
+      "excludeFromEggPool": true,
+      "fossilOnly": true
     },
     {
       "id": "burmy",
@@ -19654,7 +19680,9 @@
       "shinySprite": "tirtouga_shiny.gif",
       "weightHg": 165,
       "genus": "Pokémon Tortantique",
-      "footprint": null
+      "footprint": null,
+      "excludeFromEggPool": true,
+      "fossilOnly": true
     },
     {
       "id": "carracosta",
@@ -19684,7 +19712,9 @@
       "shinySprite": "carracosta_shiny.gif",
       "weightHg": 810,
       "genus": "Pokémon Tortantique",
-      "footprint": "0565.png"
+      "footprint": "0565.png",
+      "excludeFromEggPool": true,
+      "fossilOnly": true
     },
     {
       "id": "archen",
@@ -19724,7 +19754,9 @@
       "shinySprite": "archen_shiny.gif",
       "weightHg": 95,
       "genus": "Pokémon Oisancien",
-      "footprint": "0566.png"
+      "footprint": "0566.png",
+      "excludeFromEggPool": true,
+      "fossilOnly": true
     },
     {
       "id": "archeops",
@@ -19754,7 +19786,9 @@
       "shinySprite": "archeops_shiny.gif",
       "weightHg": 320,
       "genus": "Pokémon Oisancien",
-      "footprint": "0567.png"
+      "footprint": "0567.png",
+      "excludeFromEggPool": true,
+      "fossilOnly": true
     },
     {
       "id": "trubbish",
@@ -24197,7 +24231,9 @@
       "shinySprite": "tyrunt_shiny.gif",
       "weightHg": 260,
       "genus": "Pokémon Prince",
-      "footprint": null
+      "footprint": null,
+      "excludeFromEggPool": true,
+      "fossilOnly": true
     },
     {
       "id": "tyrantrum",
@@ -24227,7 +24263,9 @@
       "shinySprite": "tyrantrum_shiny.gif",
       "weightHg": 2700,
       "genus": "Pokémon Tyran",
-      "footprint": null
+      "footprint": null,
+      "excludeFromEggPool": true,
+      "fossilOnly": true
     },
     {
       "id": "amaura",
@@ -24267,7 +24305,9 @@
       "shinySprite": "amaura_shiny.gif",
       "weightHg": 252,
       "genus": "Pokémon Toundra",
-      "footprint": null
+      "footprint": null,
+      "excludeFromEggPool": true,
+      "fossilOnly": true
     },
     {
       "id": "aurorus",
@@ -24297,7 +24337,9 @@
       "shinySprite": "aurorus_shiny.png",
       "weightHg": 2250,
       "genus": "Pokémon Toundra",
-      "footprint": null
+      "footprint": null,
+      "excludeFromEggPool": true,
+      "fossilOnly": true
     },
     {
       "id": "sylveon",
@@ -30387,7 +30429,9 @@
       "shinySprite": "dracozolt_shiny.gif",
       "weightHg": 1900,
       "genus": "Pokémon Fossile",
-      "footprint": null
+      "footprint": null,
+      "excludeFromEggPool": true,
+      "fossilOnly": true
     },
     {
       "id": "arctozolt",
@@ -30417,7 +30461,9 @@
       "shinySprite": "arctozolt_shiny.png",
       "weightHg": 1500,
       "genus": "Pokémon Fossile",
-      "footprint": null
+      "footprint": null,
+      "excludeFromEggPool": true,
+      "fossilOnly": true
     },
     {
       "id": "dracovish",
@@ -30447,7 +30493,9 @@
       "shinySprite": "dracovish_shiny.gif",
       "weightHg": 2150,
       "genus": "Pokémon Fossile",
-      "footprint": null
+      "footprint": null,
+      "excludeFromEggPool": true,
+      "fossilOnly": true
     },
     {
       "id": "arctovish",
@@ -30477,7 +30525,9 @@
       "shinySprite": "arctovish_shiny.gif",
       "weightHg": 1750,
       "genus": "Pokémon Fossile",
-      "footprint": null
+      "footprint": null,
+      "excludeFromEggPool": true,
+      "fossilOnly": true
     },
     {
       "id": "duraludon",

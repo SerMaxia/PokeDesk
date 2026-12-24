@@ -2865,5 +2865,187 @@
       "description": "Poffin doré d’exception cuisiné à la Poffinerie ! Recharge 100 % Énergie et +75 Bonheur (toutes saveurs adorées !).",
       "sprite": "poffin-rich.png"
     }
+  ],
+  "fossils": [
+    {
+      "id": "helix-fossil",
+      "name": "Fossile Nautile",
+      "category": "fossil",
+      "gen": 1,
+      "galarPart": null,
+      "targetSpeciesId": "omanyte",
+      "steps": 1600,
+      "cost": 1200,
+      "sprite": "helix-fossil.png",
+      "description": "Fossile d’un Pokémon marin préhistorique en spirale. Régénère Amonita dans la Machine ADN."
+    },
+    {
+      "id": "dome-fossil",
+      "name": "Fossile Dôme",
+      "category": "fossil",
+      "gen": 1,
+      "galarPart": null,
+      "targetSpeciesId": "kabuto",
+      "steps": 1600,
+      "cost": 1200,
+      "sprite": "dome-fossil.png",
+      "description": "Carapace fossilisée d’un ancien arthropode marin. Régénère Kabuto dans la Machine ADN."
+    },
+    {
+      "id": "old-amber",
+      "name": "Vieil Ambre",
+      "category": "fossil",
+      "gen": 1,
+      "galarPart": null,
+      "targetSpeciesId": "aerodactyl",
+      "steps": 2400,
+      "cost": 1800,
+      "sprite": "old-amber.png",
+      "description": "Résine dorée renfermant de l’ADN préhistorique intact. Régénère Ptéra dans la Machine ADN."
+    },
+    {
+      "id": "root-fossil",
+      "name": "Fossile Racine",
+      "category": "fossil",
+      "gen": 3,
+      "galarPart": null,
+      "targetSpeciesId": "lileep",
+      "steps": 1600,
+      "cost": 1200,
+      "sprite": "root-fossil.png",
+      "description": "Fossile d’une ancienne plante aquatique des fonds marins. Régénère Lilia dans la Machine ADN."
+    },
+    {
+      "id": "claw-fossil",
+      "name": "Fossile Griffe",
+      "category": "fossil",
+      "gen": 3,
+      "galarPart": null,
+      "targetSpeciesId": "anorith",
+      "steps": 1600,
+      "cost": 1200,
+      "sprite": "claw-fossil.png",
+      "description": "Griffe acérée d’un prédateur marin millénaire. Régénère Anorith dans la Machine ADN."
+    },
+    {
+      "id": "skull-fossil",
+      "name": "Fossile Crâne",
+      "category": "fossil",
+      "gen": 4,
+      "galarPart": null,
+      "targetSpeciesId": "cranidos",
+      "steps": 1600,
+      "cost": 1200,
+      "sprite": "skull-fossil.png",
+      "description": "Crâne épais d’un dinosaure préhistorique. Régénère Kranidos dans la Machine ADN."
+    },
+    {
+      "id": "armor-fossil",
+      "name": "Fossile Armure",
+      "category": "fossil",
+      "gen": 4,
+      "galarPart": null,
+      "targetSpeciesId": "shieldon",
+      "steps": 1600,
+      "cost": 1200,
+      "sprite": "armor-fossil.png",
+      "description": "Bouclier frontal fossilisé très résistant. Régénère Dinoclier dans la Machine ADN."
+    },
+    {
+      "id": "cover-fossil",
+      "name": "Fossile Plaque",
+      "category": "fossil",
+      "gen": 5,
+      "galarPart": null,
+      "targetSpeciesId": "tirtouga",
+      "steps": 1600,
+      "cost": 1200,
+      "sprite": "cover-fossil.png",
+      "description": "Carapace fossilisée d’une tortue antique. Régénère Carapagos dans la Machine ADN."
+    },
+    {
+      "id": "plume-fossil",
+      "name": "Fossile Plume",
+      "category": "fossil",
+      "gen": 5,
+      "galarPart": null,
+      "targetSpeciesId": "archen",
+      "steps": 1600,
+      "cost": 1200,
+      "sprite": "plume-fossil.png",
+      "description": "Plume pétrifiée de l’ancêtre des oiseaux. Régénère Arkéapti dans la Machine ADN."
+    },
+    {
+      "id": "jaw-fossil",
+      "name": "Fossile Mâchoire",
+      "category": "fossil",
+      "gen": 6,
+      "galarPart": null,
+      "targetSpeciesId": "tyrunt",
+      "steps": 1800,
+      "cost": 1350,
+      "sprite": "jaw-fossil.png",
+      "description": "Puissante mâchoire fossilisée d’un tyran antique. Régénère Ptyranidur dans la Machine ADN."
+    },
+    {
+      "id": "sail-fossil",
+      "name": "Fossile Nageoire",
+      "category": "fossil",
+      "gen": 6,
+      "galarPart": null,
+      "targetSpeciesId": "amaura",
+      "steps": 1800,
+      "cost": 1350,
+      "sprite": "sail-fossil.png",
+      "description": "Voile cristalline fossilisée des terres glacées. Régénère Amagara dans la Machine ADN."
+    },
+    {
+      "id": "fossilized-bird",
+      "name": "Fossile Oiseau",
+      "category": "fossil",
+      "gen": 8,
+      "galarPart": "top",
+      "targetSpeciesId": null,
+      "steps": 2800,
+      "cost": 950,
+      "sprite": "fossilized-bird.png",
+      "description": "Demi-fossile de Galar (Moitié Haute • Électrik). À combiner avec un Fossile Dragon ou Aileron !"
+    },
+    {
+      "id": "fossilized-fish",
+      "name": "Fossile Poisson",
+      "category": "fossil",
+      "gen": 8,
+      "galarPart": "top",
+      "targetSpeciesId": null,
+      "steps": 2800,
+      "cost": 950,
+      "sprite": "fossilized-fish.png",
+      "description": "Demi-fossile de Galar (Moitié Haute • Eau). À combiner avec un Fossile Dragon ou Aileron !"
+    },
+    {
+      "id": "fossilized-drake",
+      "name": "Fossile Dragon",
+      "category": "fossil",
+      "gen": 8,
+      "galarPart": "bottom",
+      "targetSpeciesId": null,
+      "steps": 2800,
+      "cost": 950,
+      "sprite": "fossilized-drake.png",
+      "description": "Demi-fossile de Galar (Moitié Basse • Dragon). À combiner avec un Fossile Oiseau ou Poisson !"
+    },
+    {
+      "id": "fossilized-dino",
+      "name": "Fossile Aileron",
+      "category": "fossil",
+      "gen": 8,
+      "galarPart": "bottom",
+      "targetSpeciesId": null,
+      "steps": 2800,
+      "cost": 950,
+      "sprite": "fossilized-dino.png",
+      "description": "Demi-fossile de Galar (Moitié Basse • Glace). À combiner avec un Fossile Oiseau ou Poisson !"
+    }
   ]
 }
