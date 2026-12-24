@@ -117,8 +117,24 @@ const REGION_VOYAGE_META = {
   galar: { id: 'galar', name: 'Galar', color: '#db2777', desc: 'Terres Sauvages de Galar' },
   hisui: { id: 'hisui', name: 'Hisui', color: '#0284c7', desc: 'Anciennes plaines de Hisui' }
 };
-const VOYAGE_DURATION_MS = 10 * 60 * 1000; // 10 minutes
-const VOYAGE_COST = 250;
+const VOYAGE_DURATION_MS = 10 * 60 * 1000; // base 10 minutes (scales with distance!)
+const VOYAGE_COST = 250; // base 250 ₽ (0 ₽ instant if already in region, 150-400 ₽ by distance!)
+
+// Unified Pokémon World Map Regions (coordinates match sprites/ui/pokemon-world-map.jpg)
+const HISUI_EXCLUSIVE_IDS = new Set(['wyrdeer', 'kleavor', 'ursaluna', 'basculegion', 'sneasler', 'overqwil', 'enamorus']);
+const WORLD_REGIONS = [
+  { id: 'sinnoh', name: 'Sinnoh (Hisui)', evoRegionId: 'hisui', evoRegionName: 'Hisui', gen: 4, regionalForm: 'hisui', x: 12.5, y: 14.0, color: '#2563eb', tagline: 'Mont Couronné, Voilaroc & terres anciennes de Hisui', showcase: ['gible', 'riolu', 'growlithe-hisui', 'zorua-hisui'] },
+  { id: 'johto',  name: 'Johto',          gen: 2, regionalForm: null,     x: 19.5, y: 63.5, color: '#d97706', tagline: 'Tours ancestrales, traditions & Zarbi', showcase: ['cyndaquil', 'totodile', 'larvitar', 'togepi'] },
+  { id: 'kanto',  name: 'Kanto',          gen: 1, regionalForm: null,     x: 41.0, y: 63.0, color: '#dc2626', tagline: 'Berceau des Dresseurs & Bourg Palette', showcase: ['pikachu', 'charmander', 'eevee', 'dratini'] },
+  { id: 'hoenn',  name: 'Hoenn',          gen: 3, regionalForm: null,     x: 12.5, y: 87.0, color: '#059669', tagline: 'Archipel tropical & grandes routes maritimes', showcase: ['mudkip', 'ralts', 'beldum', 'rayquaza'] },
+  { id: 'unova',  name: 'Unys',           gen: 5, regionalForm: null,     x: 63.0, y: 37.0, color: '#4f46e5', tagline: 'Métropole de Volucité & grands ponts', showcase: ['snivy', 'zorua', 'axew', 'litwick'] },
+  { id: 'alola',  name: 'Alola',          gen: 7, regionalForm: 'alola',  x: 62.5, y: 74.5, color: '#f59e0b', tagline: 'Archipel ensoleillé — Formes & évolutions d’Alola !', showcase: ['vulpix-alola', 'raichu-alola', 'mimikyu', 'rowlet'] },
+  { id: 'galar',  name: 'Galar',          gen: 8, regionalForm: 'galar',  x: 83.5, y: 27.5, color: '#db2777', tagline: 'Terres Sauvages — Formes & évolutions de Galar !', showcase: ['ponyta-galar', 'zigzagoon-galar', 'corsola-galar', 'dreepy'] },
+  { id: 'kalos',  name: 'Kalos',          gen: 6, regionalForm: null,     x: 88.0, y: 62.0, color: '#7c3aed', tagline: 'Illumis, Méga-Évolution & région de la beauté', showcase: ['froakie', 'honedge', 'goomy', 'sylveon'] },
+  { id: 'paldea', name: 'Paldea',         gen: 9, regionalForm: 'paldea', x: 87.5, y: 87.0, color: '#ea580c', tagline: 'Cratère géant & formes régionales de Paldea !', showcase: ['wooper-paldea', 'tinkatink', 'ceruledge', 'fuecoco'] }
+];
+const WORLD_REGION_MAP = new Map(WORLD_REGIONS.map((r) => [r.id, r]));
+const REGION_SPAWN_BIAS = 0.55; // 55% chance to pull from current region's native + regional-form pool!
 
 // Energy & Rest Beds tuning
 const ENERGY_TICK_INTERVAL_MS = 30 * 1000; // every 30s
@@ -731,6 +747,7 @@ class GameEngine {
       totalBattlesWon: 0,
       currentStage: 1,
       maxStage: 1,
+      currentRegion: 'sinnoh',
       autoBattleEnabled: true,
       settings: {
         showOverlayHud: true,
@@ -838,6 +855,7 @@ class GameEngine {
           fossilReviver: parsed.fossilReviver && typeof parsed.fossilReviver === 'object'
             ? { ...def.fossilReviver, ...parsed.fossilReviver }
             : def.fossilReviver,
+          currentRegion: WORLD_REGION_MAP.has(parsed.currentRegion) ? parsed.currentRegion : def.currentRegion,
           recentHatches: Array.isArray(parsed.recentHatches) ? parsed.recentHatches : [],
           dailyShop: parsed.dailyShop || null,
           dailyItemsShop: parsed.dailyItemsShop || null
@@ -1476,7 +1494,101 @@ class GameEngine {
     if (pool.length === 0) {
       pool = eligible.length > 0 ? eligible : this.creatures;
     }
+
+    // Current World Region spawn bias (+55% chance to favor native Pokémon & regional forms!)
+    const curRegion = this.getCurrentRegion();
+    if (curRegion && Math.random() < REGION_SPAWN_BIAS) {
+      const nativePool = pool.filter((c) => this.isCreatureNativeToRegion(c, curRegion.id));
+      if (nativePool.length > 0) {
+        // Give regional forms of this region an extra boost inside the regional pool!
+        const weighted = [];
+        for (const c of nativePool) {
+          weighted.push(c);
+          if (curRegion.regionalForm && c.regionalForm === curRegion.regionalForm) {
+            weighted.push(c, c);
+          }
+        }
+        return weighted[Math.floor(Math.random() * weighted.length)];
+      }
+    }
+
     return pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  // --- World Map Travel, Region Spawn Bias & Distance-Based Evolution Voyages ---
+  normalizeWorldRegionId(regionId) {
+    if (regionId === 'hisui') return 'sinnoh';
+    return WORLD_REGION_MAP.has(regionId) ? regionId : 'sinnoh';
+  }
+
+  getCurrentRegion() {
+    const id = this.normalizeWorldRegionId(this.state?.currentRegion);
+    return WORLD_REGION_MAP.get(id) || WORLD_REGION_MAP.get('sinnoh');
+  }
+
+  getRegionDistance(fromId, toId) {
+    const a = WORLD_REGION_MAP.get(this.normalizeWorldRegionId(fromId));
+    const b = WORLD_REGION_MAP.get(this.normalizeWorldRegionId(toId));
+    if (!a || !b || a.id === b.id) return 0;
+    return Math.hypot(a.x - b.x, a.y - b.y);
+  }
+
+  getPlayerTravelCost(targetRegionId) {
+    const cur = this.getCurrentRegion();
+    const normTarget = this.normalizeWorldRegionId(targetRegionId);
+    if (!WORLD_REGION_MAP.has(normTarget) || cur.id === normTarget) return 0;
+    const dist = this.getRegionDistance(cur.id, normTarget);
+    const raw = 180 + dist * 9.5;
+    return Math.max(250, Math.min(1100, Math.round(raw / 50) * 50));
+  }
+
+  getRegionalVoyageTerms(targetRegionId) {
+    const cur = this.getCurrentRegion();
+    const mapRegionId = this.normalizeWorldRegionId(targetRegionId);
+    if (cur.id === mapRegionId) {
+      return { cost: 0, durationMs: 0, durationMin: 0, isLocal: true, tierLabel: 'Sur place (Gratuit & immédiat !)' };
+    }
+    const dist = this.getRegionDistance(cur.id, mapRegionId);
+    if (dist < 28) {
+      return { cost: 150, durationMs: 6 * 60 * 1000, durationMin: 6, isLocal: false, tierLabel: 'Proche' };
+    }
+    if (dist < 62) {
+      return { cost: 250, durationMs: 10 * 60 * 1000, durationMin: 10, isLocal: false, tierLabel: 'Standard' };
+    }
+    return { cost: 400, durationMs: 14 * 60 * 1000, durationMin: 14, isLocal: false, tierLabel: 'Long courrier' };
+  }
+
+  isCreatureNativeToRegion(creature, regionId) {
+    const normId = this.normalizeWorldRegionId(regionId);
+    const reg = WORLD_REGION_MAP.get(normId);
+    if (!reg || !creature) return false;
+    if (reg.regionalForm && creature.regionalForm === reg.regionalForm) return true;
+    if (normId === 'sinnoh') {
+      return HISUI_EXCLUSIVE_IDS.has(creature.id) || (creature.generation === 4 && !creature.regionalForm);
+    }
+    if (normId === 'galar') {
+      return creature.generation === 8 && !creature.regionalForm && !HISUI_EXCLUSIVE_IDS.has(creature.id);
+    }
+    return creature.generation === reg.gen && !creature.regionalForm;
+  }
+
+  travelToRegion(targetRegionId) {
+    const target = WORLD_REGION_MAP.get(targetRegionId);
+    if (!target) return { ok: false, error: 'Région inconnue.' };
+    const cur = this.getCurrentRegion();
+    if (cur.id === target.id) return { ok: false, error: `Tu es déjà à ${target.name} !` };
+
+    const cost = this.getPlayerTravelCost(target.id);
+    if (this.state.coins < cost) {
+      return { ok: false, error: `${cost.toLocaleString('fr-FR')} ₽ requis pour embarquer vers ${target.name}.` };
+    }
+
+    this.state.coins -= cost;
+    this.state.currentRegion = target.id;
+    this.scheduleSave();
+    this.emitState();
+    this.onEvent('traveled-region', { from: cur, to: target, cost });
+    return { ok: true, from: cur, to: target, cost };
   }
 
   hatchEgg(eggUid, opts = {}) {
@@ -2464,12 +2576,32 @@ class GameEngine {
       return { ok: false, error: check.reasons[0] };
     }
 
-    if (this.state.coins < VOYAGE_COST) {
-      return { ok: false, error: `${VOYAGE_COST} ₽ requis pour le billet de voyage vers ${REGION_VOYAGE_META[evoEntry.region]?.name || evoEntry.region}.` };
+    const terms = this.getRegionalVoyageTerms(evoEntry.region);
+    const regionLabel = REGION_VOYAGE_META[evoEntry.region]?.name || evoEntry.region;
+
+    // If the player is ALREADY in that region: FREE (0 ₽) & instant local evolution!
+    if (terms.isLocal) {
+      const targetSpecies = this.creatureMap.get(evoEntry.to);
+      if (!targetSpecies) return { ok: false, error: 'Forme régionale introuvable.' };
+      if (evoEntry.item) {
+        this.state.itemInventory[evoEntry.item] = Math.max(0, (this.state.itemInventory[evoEntry.item] || 0) - 1);
+      }
+      pet.speciesId = targetSpecies.id;
+      this.addHappiness(pet, 16);
+      this.recordDex(targetSpecies.id, pet.shiny);
+      this.syncTeamIntoBattle();
+      this.scheduleSave();
+      this.emitState();
+      this.onEvent('evolved', { pet, from: species, to: targetSpecies, fromVoyage: evoEntry.region, localEvolution: true });
+      return { ok: true, pet, to: targetSpecies, localEvolution: true };
     }
 
-    // Deduct ticket & required evolution stone up front
-    this.state.coins -= VOYAGE_COST;
+    if (this.state.coins < terms.cost) {
+      return { ok: false, error: `${terms.cost} ₽ requis pour le billet de voyage vers ${regionLabel} (depuis ${this.getCurrentRegion().name}).` };
+    }
+
+    // Deduct dynamic ticket & required evolution stone up front
+    this.state.coins -= terms.cost;
     if (evoEntry.item) {
       this.state.itemInventory[evoEntry.item] = Math.max(0, (this.state.itemInventory[evoEntry.item] || 0) - 1);
     }
@@ -2485,12 +2617,13 @@ class GameEngine {
       targetSpeciesId: evoEntry.to,
       region: evoEntry.region,
       startedAt: now,
-      arrivesAt: now + VOYAGE_DURATION_MS
+      arrivesAt: now + terms.durationMs,
+      costPaid: terms.cost
     };
     this.state.voyages.push(voyage);
     this.scheduleSave();
     this.emitState();
-    return { ok: true, voyage };
+    return { ok: true, voyage, terms };
   }
 
   claimRegionalVoyage(petUid) {
@@ -4515,6 +4648,38 @@ class GameEngine {
       regionVoyageMeta: REGION_VOYAGE_META,
       voyageCost: VOYAGE_COST,
       voyageDurationMin: Math.round(VOYAGE_DURATION_MS / 60000),
+      voyageTermsByRegion: {
+        alola: this.getRegionalVoyageTerms('alola'),
+        galar: this.getRegionalVoyageTerms('galar'),
+        hisui: this.getRegionalVoyageTerms('hisui')
+      },
+      worldMap: {
+        currentRegionId: this.getCurrentRegion().id,
+        currentRegion: this.getCurrentRegion(),
+        spawnBiasPct: Math.round(REGION_SPAWN_BIAS * 100),
+        regions: WORLD_REGIONS.map((r) => {
+          const travelCost = this.getPlayerTravelCost(r.id);
+          const nativeCount = this.creatures.filter((c) => !c.excludeFromEggPool && this.isCreatureNativeToRegion(c, r.id)).length;
+          const regionalFormsCount = r.regionalForm
+            ? this.creatures.filter((c) => c.regionalForm === r.regionalForm).length
+            : 0;
+          const showcaseSprites = (r.showcase || [])
+            .map((id) => this.creatureMap.get(id))
+            .filter(Boolean)
+            .map((c) => ({ id: c.id, name: c.name, spriteUrl: c.spriteUrl }));
+          const evoRegionKey = r.evoRegionId || r.id;
+          const evoTerms = REGION_VOYAGE_META[evoRegionKey] ? this.getRegionalVoyageTerms(evoRegionKey) : null;
+          return {
+            ...r,
+            isCurrent: r.id === this.getCurrentRegion().id,
+            travelCost,
+            nativeCount,
+            regionalFormsCount,
+            showcaseSprites,
+            evoTerms
+          };
+        })
+      },
       megaStones: this.megaStones,
       megaStatus: {
         active: activeMega ? {

@@ -23,6 +23,7 @@ contextBridge.exposeInMainWorld('pocketDesk', {
   feedBerry: (petUid, berryId, autoBuy) => ipcRenderer.invoke('game:feedBerry', petUid, berryId, autoBuy),
   startRegionalVoyage: (petUid, targetSpeciesId) => ipcRenderer.invoke('game:startRegionalVoyage', petUid, targetSpeciesId),
   claimRegionalVoyage: (petUid) => ipcRenderer.invoke('game:claimRegionalVoyage', petUid),
+  travelToRegion: (regionId) => ipcRenderer.invoke('game:travelToRegion', regionId),
   fuseLegendaryPet: (hostUid, partnerUid) => ipcRenderer.invoke('game:fuseLegendaryPet', hostUid, partnerUid),
   unfuseLegendaryPet: (hostUid) => ipcRenderer.invoke('game:unfuseLegendaryPet', hostUid),
   changePetForm: (petUid, targetSpeciesId) => ipcRenderer.invoke('game:changePetForm', petUid, targetSpeciesId),

@@ -27,6 +27,9 @@ let lastShopKey = '';
 let lastBagKey = '';
 let lastCasinoKey = '';
 let lastPoffinKey = '';
+let selectedWorldRegionId = null;
+let hoveredWorldRegionId = null;
+let lastWorldKey = '';
 let lastIncubatorLayoutKey = '';
 let poffinBowl = [];
 const poffinCook = {
@@ -265,6 +268,120 @@ document.getElementById('btn-close-modal').addEventListener('click', () => {
   document.getElementById('modal-overlay').classList.add('hidden');
 });
 
+// --- Reusable Confirmation Modal for Irreversible Actions (Releases, Branching Evos, Galar Pairing) ---
+let confirmResolver = null;
+function closeConfirmModal(answer) {
+  document.getElementById('confirm-overlay')?.classList.add('hidden');
+  if (confirmResolver) {
+    const fn = confirmResolver;
+    confirmResolver = null;
+    fn(Boolean(answer));
+  }
+}
+
+document.getElementById('btn-confirm-cancel')?.addEventListener('click', () => closeConfirmModal(false));
+document.getElementById('btn-confirm-ok')?.addEventListener('click', () => closeConfirmModal(true));
+document.getElementById('confirm-overlay')?.addEventListener('click', (e) => {
+  if (e.target.id === 'confirm-overlay') closeConfirmModal(false);
+});
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && confirmResolver) closeConfirmModal(false);
+});
+
+function confirmAction({
+  badge = 'ACTION DÉFINITIVE',
+  title = 'Confirmer cette action ?',
+  message = '',
+  warning = '',
+  spriteUrl = null,
+  confirmLabel = 'Confirmer',
+  danger = true
+}) {
+  return new Promise((resolve) => {
+    if (confirmResolver) closeConfirmModal(false);
+    confirmResolver = resolve;
+
+    const badgeEl = document.getElementById('confirm-badge');
+    const spriteWrap = document.getElementById('confirm-sprite-wrap');
+    const spriteImg = document.getElementById('confirm-sprite');
+    const titleEl = document.getElementById('confirm-title');
+    const msgEl = document.getElementById('confirm-message');
+    const warnEl = document.getElementById('confirm-warning');
+    const okBtn = document.getElementById('btn-confirm-ok');
+
+    badgeEl.textContent = badge;
+    badgeEl.className = `modal-badge ${danger ? 'confirm-badge-danger' : 'confirm-badge-info'}`;
+    titleEl.textContent = title;
+    msgEl.textContent = message;
+
+    if (spriteUrl) {
+      spriteImg.src = spriteUrl;
+      spriteWrap.classList.remove('hidden');
+    } else {
+      spriteImg.src = '';
+      spriteWrap.classList.add('hidden');
+    }
+
+    if (warning) {
+      warnEl.textContent = warning;
+      warnEl.classList.remove('hidden');
+    } else {
+      warnEl.textContent = '';
+      warnEl.classList.add('hidden');
+    }
+
+    okBtn.textContent = confirmLabel;
+    okBtn.className = danger ? 'btn-danger' : 'btn-accent';
+
+    document.getElementById('confirm-overlay').classList.remove('hidden');
+  });
+}
+
+function getVoyageTerms(regionId) {
+  const t = snap?.voyageTermsByRegion?.[regionId];
+  if (t) return t;
+  return { cost: snap?.voyageCost || 250, durationMin: snap?.voyageDurationMin || 10, isLocal: false };
+}
+
+async function confirmEvolutionIfBranching(petUid, targetSpeciesId) {
+  const pet = (snap?.pets || []).find((p) => p.uid === petUid);
+  if (!pet) return true;
+  const evos = pet.evolutionsChecked || [];
+  const chosen = evos.find((e) => e.to === targetSpeciesId) || evos[0];
+  if (!chosen) return true;
+  const isBranching = evos.length > 1;
+  const isVoyage = Boolean(chosen.region);
+  if (!isBranching && !isVoyage) return true;
+
+  const targetSp = (snap?.creatures || []).find((c) => c.id === chosen.to);
+  const petName = pet.nickname || pet.species?.name || 'Ce Pokémon';
+  const targetName = targetSp?.name || chosen.to;
+  const rName = chosen.region ? (snap?.regionVoyageMeta?.[chosen.region]?.name || chosen.region) : null;
+  const vTerms = chosen.region ? getVoyageTerms(chosen.region) : null;
+  const itemObj = chosen.item ? [...(snap?.evolutionItems || [])].find((it) => it.id === chosen.item) : null;
+
+  const costNotes = [];
+  if (itemObj) costNotes.push(`consomme 1 ${itemObj.name}`);
+  if (rName && vTerms) {
+    if (vTerms.isLocal) costNotes.push(`sur place à ${rName} : 0 ₽ & immédiat`);
+    else costNotes.push(`billet de ${vTerms.cost} ₽ (${vTerms.durationMin} min vers ${rName})`);
+  }
+
+  return confirmAction({
+    badge: rName ? (vTerms?.isLocal ? `ÉVOLUTION LOCALE • ${rName.toUpperCase()}` : `VOYAGE ${rName.toUpperCase()}`) : 'CHOIX D’ÉVOLUTION',
+    title: `${petName} → ${targetName}`,
+    message: rName
+      ? (vTerms?.isLocal
+        ? `Tu es déjà à ${rName} ! Faire évoluer immédiatement ${petName} en ${targetName} (0 ₽) ?`
+        : `Envoyer ${petName} en voyage vers ${rName} pour évoluer définitivement en ${targetName} ?`)
+      : `Faire évoluer définitivement ${petName} en ${targetName} ? (Ce Pokémon a plusieurs évolutions possibles.)`,
+    warning: costNotes.length > 0 ? `Action irréversible (${costNotes.join(' + ')}).` : 'Cette évolution est définitive.',
+    spriteUrl: targetSp ? (pet.shiny ? (targetSp.shinySpriteUrl || targetSp.spriteUrl) : targetSp.spriteUrl) : null,
+    confirmLabel: rName ? (vTerms?.isLocal ? 'Évoluer sur place (0 ₽)' : `Partir (${vTerms.cost} ₽)`) : 'Faire évoluer',
+    danger: false
+  });
+}
+
 function formatMegaRemaining(ms) {
   const sec = Math.max(0, Math.floor((ms || 0) / 1000));
   const h = Math.floor(sec / 3600);
@@ -281,6 +398,10 @@ function renderSidebar() {
   document.getElementById('stat-inputs').textContent = (s.totalClicks + s.totalKeys).toLocaleString('fr-FR');
   document.getElementById('stat-hatched').textContent = s.totalHatched;
   document.getElementById('stat-stage').textContent = s.maxStage;
+  const regEl = document.getElementById('stat-region');
+  if (regEl && snap.worldMap?.currentRegion) {
+    regEl.textContent = snap.worldMap.currentRegion.name;
+  }
 
   if (snap.timeInfo) {
     document.getElementById('time-pill').textContent = `${snap.timeInfo.label} (${String(snap.timeInfo.hour).padStart(2, '0')}h)`;
@@ -697,7 +818,20 @@ function renderIncubator() {
 
       fossilEl.querySelectorAll('[data-insert-fossil]').forEach((btn) => {
         btn.addEventListener('click', async () => {
-          const res = await window.pocketDesk.insertFossil(btn.dataset.insertFossil);
+          const fId = btn.dataset.insertFossil;
+          if (fr.status === 'awaiting_pair') {
+            const f2 = (snap.fossils || []).find((x) => x.id === fId);
+            const ok = await confirmAction({
+              badge: 'ASSEMBLAGE GALAR (2/2)',
+              title: `Combiner ${fr.fossil1?.name || 'Fossile'} + ${f2?.name || 'Fossile'} ?`,
+              message: 'Les 2 demi-fossiles de Galar seront définitivement assemblés pour lancer la régénération de cette chimère.',
+              spriteUrl: f2?.spriteUrl || null,
+              confirmLabel: 'Combiner & Lancer',
+              danger: false
+            });
+            if (!ok) return;
+          }
+          const res = await window.pocketDesk.insertFossil(fId);
           if (!res.ok) showToast(res.error);
           else if (res.status === 'awaiting_pair') {
             showToast(res.needsPart === 'bottom'
@@ -1328,7 +1462,25 @@ function renderDaycare(force = false) {
     else showToast(res.error);
   }));
   cardsEl.querySelectorAll('[data-dc-release]').forEach((b) => b.addEventListener('click', async () => {
-    const res = await window.pocketDesk.releaseDaycarePet(b.dataset.dcRelease);
+    const uid = b.dataset.dcRelease;
+    const pet = (snap?.daycare || []).find((p) => p.uid === uid);
+    const pName = pet ? (pet.nickname || pet.species?.name || 'ce Pokémon') : 'ce Pokémon';
+    const warns = [];
+    if (pet?.shiny) warns.push('SHINY');
+    if (pet?.title) warns.push(`Titré (${pet.title.label})`);
+    if (pet?.isNewDex) warns.push('Nouveau Pokédex');
+    if (['legendary', 'mythic'].includes(pet?.species?.rarity)) warns.push(snap?.rarityMeta?.[pet.species.rarity]?.label || 'Rare');
+    const ok = await confirmAction({
+      badge: 'RELÂCHER (PENSION)',
+      title: `Relâcher ${pName} ?`,
+      message: `Ce Pokémon quittera définitivement la Pension${pet?.sellValue ? ` (+${pet.sellValue} ₽)` : ''}.`,
+      warning: warns.length > 0 ? `Attention : ${warns.join(' • ')} ! Cette action est irréversible.` : 'Cette action est définitive et irréversible.',
+      spriteUrl: pet?.species ? (pet.shiny ? (pet.species.shinySpriteUrl || pet.species.spriteUrl) : pet.species.spriteUrl) : null,
+      confirmLabel: 'Relâcher définitivement',
+      danger: true
+    });
+    if (!ok) return;
+    const res = await window.pocketDesk.releaseDaycarePet(uid);
     if (res.ok) showToast(`Relâché : +${res.reward} ₽`);
     else showToast(res.error);
   }));
@@ -1404,7 +1556,10 @@ function renderPetSummary(pet) {
     }
     if (ev.region) {
       const rMeta = snap.regionVoyageMeta?.[ev.region] || { name: ev.region, color: '#0284c7' };
-      chips.push(`<span class="region-badge" style="background:${rMeta.color};">Voyage ${rMeta.name} • ${snap.voyageDurationMin || 10} min • ${snap.voyageCost || 250} ₽</span>`);
+      const vt = getVoyageTerms(ev.region);
+      chips.push(vt.isLocal
+        ? `<span class="region-badge" style="background:#16a34a;">Sur place (${rMeta.name}) • 0 ₽ !</span>`
+        : `<span class="region-badge" style="background:${rMeta.color};">Voyage ${rMeta.name} • ${vt.durationMin} min • ${vt.cost} ₽</span>`);
     }
 
     const branchPicker = evos.length > 1
@@ -1417,7 +1572,8 @@ function renderPetSummary(pet) {
       : '';
 
     const missingItem = ev.item && (snap.state.itemInventory?.[ev.item] || 0) < 1;
-    const actionLabel = ev.region ? `Voyager (${snap.voyageCost || 250} ₽)` : 'Évoluer';
+    const vtBtn = ev.region ? getVoyageTerms(ev.region) : null;
+    const actionLabel = ev.region ? (vtBtn?.isLocal ? 'Évoluer (0 ₽)' : `Voyager (${vtBtn.cost} ₽)`) : 'Évoluer';
 
     evoHtml = `
       ${branchPicker}
@@ -1741,6 +1897,22 @@ function renderPetSummary(pet) {
     window.pocketDesk.toggleLock(pet.uid);
   });
   pane.querySelector('[data-sum-release]')?.addEventListener('click', async () => {
+    const pName = pet.nickname || sp?.name || 'ce Pokémon';
+    const warns = [];
+    if (pet.shiny) warns.push('SHINY');
+    if (pet.title) warns.push(`Titré (${pet.title.label})`);
+    if (['legendary', 'mythic'].includes(sp?.rarity)) warns.push(snap?.rarityMeta?.[sp.rarity]?.label || 'Légendaire');
+    if (pet.level >= 20) warns.push(`Niveau ${pet.level}`);
+    const ok = await confirmAction({
+      badge: 'RELÂCHER DÉFINITIVEMENT',
+      title: `Relâcher ${pName} (Niv. ${pet.level}) ?`,
+      message: `${pName} sera définitivement libéré dans la nature en échange de +${pet.sellValue} ₽.`,
+      warning: warns.length > 0 ? `Attention : ${warns.join(' • ')} ! Impossible d’annuler ensuite.` : 'Cette action est définitive et irréversible.',
+      spriteUrl: sp ? (pet.shiny ? (sp.shinySpriteUrl || sp.spriteUrl) : sp.spriteUrl) : null,
+      confirmLabel: `Relâcher (+${pet.sellValue} ₽)`,
+      danger: true
+    });
+    if (!ok) return;
     const res = await window.pocketDesk.releasePet(pet.uid);
     if (res.ok) {
       selectedPetUid = null;
@@ -1757,11 +1929,14 @@ function renderPetSummary(pet) {
   });
   pane.querySelectorAll('[data-sum-evo]').forEach((btn) => {
     btn.addEventListener('click', async () => {
+      const ok = await confirmEvolutionIfBranching(btn.dataset.sumEvo, btn.dataset.sumEvoTo);
+      if (!ok) return;
       const res = await window.pocketDesk.evolvePet(btn.dataset.sumEvo, btn.dataset.sumEvoTo);
       if (!res.ok) showToast(res.error);
       else if (res.voyage) {
         const rName = snap.regionVoyageMeta?.[res.voyage.region]?.name || res.voyage.region;
-        showToast(`Bon voyage vers ${rName} ! Retour dans ${snap.voyageDurationMin || 10} min.`);
+        const mins = res.terms?.durationMin || getVoyageTerms(res.voyage.region).durationMin;
+        showToast(`Bon voyage vers ${rName} ! Retour dans ${mins} min.`);
       }
     });
   });
@@ -2247,10 +2422,13 @@ function renderBagDetail(entry) {
               const targetSp = creatureById.get(evo.to);
               const reason = !evo.canEvolve && evo.reasons?.length ? evo.reasons[0] : '';
               const rMeta = evo.region ? (snap.regionVoyageMeta?.[evo.region] || { name: evo.region, color: '#0284c7' }) : null;
+              const vt = evo.region ? getVoyageTerms(evo.region) : null;
               const readyText = rMeta
-                ? `Pierre + Voyage ${rMeta.name} (${snap.voyageDurationMin || 10} min • ${snap.voyageCost || 250} ₽)`
+                ? (vt?.isLocal
+                  ? `Pierre + sur place à ${rMeta.name} (0 ₽ & immédiat !)`
+                  : `Pierre + Voyage ${rMeta.name} (${vt.durationMin} min • ${vt.cost} ₽)`)
                 : 'Prêt à évoluer !';
-              const btnText = rMeta ? `Voyager (${snap.voyageCost || 250} ₽)` : 'Évoluer';
+              const btnText = rMeta ? (vt?.isLocal ? 'Évoluer (0 ₽)' : `Voyager (${vt.cost} ₽)`) : 'Évoluer';
               return `
                 <div class="bag-compat-row ${evo.canEvolve ? 'ready' : ''}">
                   ${getSpriteTag(pet.species, pet.shiny)}
@@ -2562,17 +2740,34 @@ function renderBagDetail(entry) {
 
   pane.querySelectorAll('[data-bag-evolve]').forEach((btn) => {
     btn.addEventListener('click', async () => {
+      const ok = await confirmEvolutionIfBranching(btn.dataset.bagEvolve, btn.dataset.bagEvolveTo);
+      if (!ok) return;
       const res = await window.pocketDesk.evolvePet(btn.dataset.bagEvolve, btn.dataset.bagEvolveTo);
       if (!res.ok) showToast(res.error);
       else if (res.voyage) {
         const rName = snap.regionVoyageMeta?.[res.voyage.region]?.name || res.voyage.region;
-        showToast(`Bon voyage vers ${rName} ! Retour dans ${snap.voyageDurationMin || 10} min.`);
+        const mins = res.terms?.durationMin || getVoyageTerms(res.voyage.region).durationMin;
+        showToast(`Bon voyage vers ${rName} ! Retour dans ${mins} min.`);
       }
     });
   });
 
   document.getElementById('btn-bag-insert-fossil')?.addEventListener('click', async (e) => {
-    const res = await window.pocketDesk.insertFossil(e.currentTarget.dataset.bagFossil);
+    const fId = e.currentTarget.dataset.bagFossil;
+    const fr = snap?.fossilReviver || { status: 'idle' };
+    if (fr.status === 'awaiting_pair') {
+      const f2 = (snap?.fossils || []).find((x) => x.id === fId);
+      const ok = await confirmAction({
+        badge: 'ASSEMBLAGE GALAR (2/2)',
+        title: `Combiner ${fr.fossil1?.name || 'Fossile'} + ${f2?.name || 'Fossile'} ?`,
+        message: 'Les 2 demi-fossiles de Galar seront définitivement assemblés pour lancer la régénération de cette chimère.',
+        spriteUrl: f2?.spriteUrl || null,
+        confirmLabel: 'Combiner & Lancer',
+        danger: false
+      });
+      if (!ok) return;
+    }
+    const res = await window.pocketDesk.insertFossil(fId);
     if (!res.ok) showToast(res.error);
     else {
       switchTab('incubator');
@@ -2893,7 +3088,10 @@ function renderEvolutions(force = false) {
     }
     if (evo.region) {
       const rMeta = snap.regionVoyageMeta?.[evo.region] || { name: evo.region, color: '#0284c7' };
-      chips.push(`<span class="region-badge" style="background:${rMeta.color};">Voyage ${rMeta.name} • ${snap.voyageDurationMin || 10} min • ${snap.voyageCost || 250} ₽</span>`);
+      const vt = getVoyageTerms(evo.region);
+      chips.push(vt.isLocal
+        ? `<span class="region-badge" style="background:#16a34a;">Sur place (${rMeta.name}) • 0 ₽ !</span>`
+        : `<span class="region-badge" style="background:${rMeta.color};">Voyage ${rMeta.name} • ${vt.durationMin} min • ${vt.cost} ₽</span>`);
     }
 
     const branchSelect = evos.length > 1
@@ -2906,7 +3104,8 @@ function renderEvolutions(force = false) {
       : '';
 
     const missingItem = evo.item && (snap.state.itemInventory?.[evo.item] || 0) < 1;
-    const actionLabel = evo.region ? `Voyager (${snap.voyageCost || 250} ₽)` : 'Évoluer';
+    const vtBtn = evo.region ? getVoyageTerms(evo.region) : null;
+    const actionLabel = evo.region ? (vtBtn?.isLocal ? 'Évoluer (0 ₽)' : `Voyager (${vtBtn.cost} ₽)`) : 'Évoluer';
 
     return `
       <div class="evo-card ${evo.canEvolve ? 'ready' : ''}">
@@ -2940,6 +3139,8 @@ function renderEvolutions(force = false) {
   });
 
   evoEl.querySelectorAll('[data-evolve]').forEach((b) => b.addEventListener('click', async () => {
+    const ok = await confirmEvolutionIfBranching(b.dataset.evolve, b.dataset.evolveTarget);
+    if (!ok) return;
     const res = await window.pocketDesk.evolvePet(b.dataset.evolve, b.dataset.evolveTarget);
     if (!res.ok) showToast(res.error);
     else if (res.voyage) {
@@ -3720,6 +3921,7 @@ function renderActiveTab() {
   else if (activeTab === 'shop') renderShop();
   else if (activeTab === 'casino') renderCasino();
   else if (activeTab === 'poffinerie') renderPoffinerie();
+  else if (activeTab === 'world') renderWorldMap();
   else if (activeTab === 'dex') renderDex();
   else if (activeTab === 'sprites') renderSettings();
 }
@@ -3830,6 +4032,33 @@ document.getElementById('btn-claim-all-daycare').addEventListener('click', async
   else showToast(res.error);
 });
 document.getElementById('btn-release-dups-daycare').addEventListener('click', async () => {
+  const list = snap?.daycare || [];
+  if (list.length === 0) { showToast('La Pension est vide.'); return; }
+  const owned = new Set((snap?.pets || []).map((p) => p.speciesId));
+  let count = 0;
+  let totalCoins = 0;
+  for (const p of list) {
+    const isValuable = p.shiny || p.isNewDex || Boolean(p.title) || ['legendary', 'mythic'].includes(p.species?.rarity);
+    if (!isValuable && owned.has(p.speciesId)) {
+      count += 1;
+      totalCoins += (p.sellValue || 0);
+    } else {
+      owned.add(p.speciesId);
+    }
+  }
+  if (count === 0) {
+    showToast('Aucun doublon commun/rare à relâcher (Shiny, Titrés, Nouveaux et Légendaires sont protégés).');
+    return;
+  }
+  const ok = await confirmAction({
+    badge: 'RELÂCHE EN MASSE',
+    title: `Relâcher ${count} doublon${count > 1 ? 's' : ''} de la Pension ?`,
+    message: `Tu recevras +${totalCoins.toLocaleString('fr-FR')} ₽. Les Shiny, Titrés, Nouveaux Pokédex et Légendaires/Fabuleux restent protégés.`,
+    warning: 'Cette action est définitive et irréversible.',
+    confirmLabel: `Relâcher (${count})`,
+    danger: true
+  });
+  if (!ok) return;
   const res = await window.pocketDesk.releaseDaycareDuplicates();
   if (res.ok) showToast(`${res.released} doublon(s) relâché(s) : +${res.totalCoins} ₽`);
   else showToast(res.error);
@@ -4055,13 +4284,17 @@ function playEvolutionCeremony(payload) {
 
   badgeEl.textContent = payload.fromFusion
     ? 'FUSION LÉGENDAIRE'
-    : (regionName ? `VOYAGE ${regionName.toUpperCase()} • ÉVOLUTION` : 'ÉVOLUTION');
+    : (regionName
+      ? (payload.localEvolution ? `ÉVOLUTION LOCALE • ${regionName.toUpperCase()}` : `VOYAGE ${regionName.toUpperCase()} • ÉVOLUTION`)
+      : 'ÉVOLUTION');
 
   const petLabel = payload.pet?.nickname || fromSp.name;
   textEl.textContent = payload.fromFusion
     ? `L’énergie résonne… ${fromSp.name} entame sa fusion !`
     : (regionName
-      ? `De retour de ${regionName} ! Quoi ? ${petLabel} évolue !`
+      ? (payload.localEvolution
+        ? `À ${regionName} ! Quoi ? ${petLabel} évolue !`
+        : `De retour de ${regionName} ! Quoi ? ${petLabel} évolue !`)
       : `Quoi ? ${petLabel} évolue !`);
 
   footerEl.classList.add('hidden');
@@ -4150,7 +4383,9 @@ function playEvolutionCeremony(payload) {
     textEl.innerHTML = payload.fromFusion
       ? `Fusion réussie ! <strong>${toSp.name}</strong> s’éveille !`
       : (regionName
-        ? `Félicitations ! De retour de ${regionName}, <strong>${petLabel}</strong> a évolué en <strong>${toSp.name}</strong> !`
+        ? (payload.localEvolution
+          ? `Félicitations ! À ${regionName}, <strong>${petLabel}</strong> a évolué en <strong>${toSp.name}</strong> !`
+          : `Félicitations ! De retour de ${regionName}, <strong>${petLabel}</strong> a évolué en <strong>${toSp.name}</strong> !`)
         : `Félicitations ! Votre <strong>${petLabel}</strong> a évolué en <strong>${toSp.name}</strong> !`);
   };
 
@@ -4998,6 +5233,309 @@ document.getElementById('btn-dorm-buy-bed')?.addEventListener('click', () => {
   switchTab('shop');
   switchBreederSubtab('eggs');
 });
+
+// ==========================================================================
+// WORLD MAP TAB — TRAVEL BETWEEN REGIONS & REGIONAL SPAWN BIAS
+// ==========================================================================
+document.getElementById('stat-region-row')?.addEventListener('click', () => {
+  switchTab('world');
+});
+
+// Territory highlight zones matching each region's landmass on sprites/ui/pokemon-world-map.jpg
+const WORLD_REGION_ZONES = {
+  sinnoh: { x: 1.5,  y: 1.0,  w: 23.0, h: 24.5, rx: 3.0 },
+  johto:  { x: 7.0,  y: 52.5, w: 24.0, h: 22.0, rx: 3.0 },
+  kanto:  { x: 31.5, y: 51.0, w: 18.5, h: 24.0, rx: 3.0 },
+  hoenn:  { x: 1.5,  y: 76.0, w: 23.5, h: 23.0, rx: 3.0 },
+  unova:  { x: 50.5, y: 24.0, w: 24.5, h: 26.0, rx: 3.0 },
+  alola:  { x: 53.5, y: 51.0, w: 19.5, h: 47.0, rx: 3.5 },
+  galar:  { x: 75.5, y: 2.0,  w: 17.5, h: 48.0, rx: 3.5 },
+  kalos:  { x: 76.0, y: 50.5, w: 23.0, h: 23.5, rx: 3.0 },
+  paldea: { x: 76.0, y: 74.5, w: 23.0, h: 24.5, rx: 3.0 }
+};
+
+function updateWorldMapHighlights() {
+  const wm = snap?.worldMap;
+  if (!wm) return;
+
+  const cur = wm.regions.find((r) => r.id === wm.currentRegionId) || wm.regions[0];
+  const sel = wm.regions.find((r) => r.id === selectedWorldRegionId) || cur;
+  const hov = hoveredWorldRegionId ? wm.regions.find((r) => r.id === hoveredWorldRegionId) : null;
+
+  // Active travel target shown on the map: hovered region (if different from current), else clicked target
+  const target = (hov && hov.id !== cur.id)
+    ? hov
+    : (sel.id !== cur.id ? sel : null);
+  const hasTarget = Boolean(target);
+
+  // 1. Live Trip Status Bar above the map
+  const tripBar = document.getElementById('world-trip-bar');
+  if (tripBar) {
+    if (target) {
+      const isHoverPreview = Boolean(hov && hov.id === target.id && sel.id !== target.id);
+      tripBar.innerHTML = `
+        <span class="wtb-node wtb-cur">Position : ${cur.name}</span>
+        <span class="wtb-arrow">⛵ ${target.travelCost.toLocaleString('fr-FR')} ₽</span>
+        <span class="wtb-node wtb-target">${isHoverPreview ? 'Aperçu' : 'Cible'} : ${target.name}</span>
+      `;
+    } else {
+      tripBar.innerHTML = `
+        <span class="wtb-node wtb-cur">Position actuelle : ${cur.name}</span>
+        <span class="wtb-hint">Survole une région pour voir le trajet • Clique pour préparer ton embarquement</span>
+      `;
+    }
+  }
+
+  // 2. Highlight territories on the SVG zone layer
+  document.querySelectorAll('#world-zones-svg .world-zone').forEach((el) => {
+    const rid = el.dataset.worldZone;
+    const isCur = rid === cur.id;
+    const isTarget = Boolean(target && rid === target.id);
+    const isHover = Boolean(hov && rid === hov.id);
+    el.classList.toggle('is-current', isCur);
+    el.classList.toggle('is-target', isTarget);
+    el.classList.toggle('is-hover', isHover);
+    el.classList.toggle('is-dimmed', hasTarget && !isCur && !isTarget);
+  });
+
+  // 3. Highlight map labels / pins & update dynamic badges
+  document.querySelectorAll('#world-map-pins .world-pin').forEach((btn) => {
+    const rid = btn.dataset.worldRegion;
+    const r = wm.regions.find((x) => x.id === rid);
+    const isCur = rid === cur.id;
+    const isTarget = Boolean(target && rid === target.id);
+    const isHover = Boolean(hov && rid === hov.id);
+
+    btn.classList.toggle('current', isCur);
+    btn.classList.toggle('target', isTarget);
+    btn.classList.toggle('is-hover', isHover);
+    btn.classList.toggle('is-dimmed', hasTarget && !isCur && !isTarget);
+
+    let badge = btn.querySelector('.world-pin-badge');
+    if (isCur) {
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'world-pin-badge';
+        btn.appendChild(badge);
+      }
+      badge.className = 'world-pin-badge badge-cur';
+      badge.textContent = 'TU ES ICI';
+    } else if (isTarget && r) {
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'world-pin-badge';
+        btn.appendChild(badge);
+      }
+      badge.className = 'world-pin-badge badge-target';
+      badge.textContent = `${r.travelCost.toLocaleString('fr-FR')} ₽`;
+    } else if (badge) {
+      badge.remove();
+    }
+  });
+
+  // 4. Route arc + pulsing radar rings + midpoint fare pill
+  const svgEl = document.getElementById('world-route-svg');
+  const fareEl = document.getElementById('world-route-fare');
+  if (svgEl) {
+    let svgHtml = `<circle class="world-radar-cur" cx="${cur.x}" cy="${cur.y}" r="3.4" />`;
+    if (target) {
+      const dx = target.x - cur.x;
+      const dy = target.y - cur.y;
+      const dist = Math.hypot(dx, dy);
+      const mx = (cur.x + target.x) / 2;
+      const my = Math.max(5, Math.min(cur.y, target.y) - Math.min(15, dist * 0.24));
+      const d = `M ${cur.x} ${cur.y} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${target.x} ${target.y}`;
+      svgHtml += `
+        <path class="world-route-glow" d="${d}" />
+        <path class="world-route-line" d="${d}" />
+        <circle class="world-radar-target" cx="${target.x}" cy="${target.y}" r="3.4" />
+      `;
+      if (fareEl) {
+        // Quadratic Bezier midpoint at t=0.5: 0.25*P0 + 0.5*P1 + 0.25*P2
+        const fx = 0.25 * cur.x + 0.5 * mx + 0.25 * target.x;
+        const fy = 0.25 * cur.y + 0.5 * my + 0.25 * target.y;
+        fareEl.style.left = `${fx.toFixed(1)}%`;
+        fareEl.style.top = `${fy.toFixed(1)}%`;
+        fareEl.textContent = `⛵ ${target.travelCost.toLocaleString('fr-FR')} ₽`;
+        fareEl.classList.remove('hidden');
+      }
+    } else if (fareEl) {
+      fareEl.classList.add('hidden');
+    }
+    svgEl.innerHTML = svgHtml;
+  }
+}
+
+async function embarkToWorldRegion(regionId) {
+  const wm = snap?.worldMap;
+  if (!wm || regionId === wm.currentRegionId) return;
+  const res = await window.pocketDesk.travelToRegion(regionId);
+  if (res.ok) {
+    hoveredWorldRegionId = null;
+    selectedWorldRegionId = res.to.id;
+    showToast(`Bienvenue à ${res.to.name} ! (+${wm.spawnBiasPct} % d’apparition pour les Pokémon de ${res.to.name})`);
+    renderWorldMap(true);
+  } else {
+    showToast(res.error);
+  }
+}
+
+function renderWorldMap(force = false) {
+  const wm = snap?.worldMap;
+  if (!wm) return;
+
+  if (!selectedWorldRegionId || !wm.regions.some((r) => r.id === selectedWorldRegionId)) {
+    selectedWorldRegionId = wm.currentRegionId;
+  }
+
+  const sig = `${wm.currentRegionId}:${selectedWorldRegionId}:${snap.state.coins}`;
+  if (!force && sig === lastWorldKey) return;
+  lastWorldKey = sig;
+
+  const cur = wm.regions.find((r) => r.id === wm.currentRegionId) || wm.regions[0];
+  const sel = wm.regions.find((r) => r.id === selectedWorldRegionId) || cur;
+
+  const pill = document.getElementById('world-current-pill');
+  if (pill) pill.textContent = `Position : ${cur.name} (+${wm.spawnBiasPct} % apparition)`;
+
+  // Render interactive territory highlight zones over each region
+  const zonesSvg = document.getElementById('world-zones-svg');
+  if (zonesSvg) {
+    zonesSvg.innerHTML = wm.regions.map((r) => {
+      const z = WORLD_REGION_ZONES[r.id];
+      if (!z) return '';
+      return `<rect class="world-zone" data-world-zone="${r.id}" x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="${z.rx}" ry="${z.rx}"><title>${r.name} — ${r.tagline}</title></rect>`;
+    }).join('');
+
+    zonesSvg.querySelectorAll('[data-world-zone]').forEach((rect) => {
+      const rid = rect.dataset.worldZone;
+      rect.addEventListener('mouseenter', () => {
+        hoveredWorldRegionId = rid;
+        updateWorldMapHighlights();
+      });
+      rect.addEventListener('mouseleave', () => {
+        if (hoveredWorldRegionId === rid) hoveredWorldRegionId = null;
+        updateWorldMapHighlights();
+      });
+      rect.addEventListener('click', () => {
+        selectedWorldRegionId = rid;
+        renderWorldMap(true);
+      });
+      rect.addEventListener('dblclick', () => {
+        if (rid !== wm.currentRegionId) embarkToWorldRegion(rid);
+      });
+    });
+  }
+
+  // Render bold cartographic region name labels / pins on the unified map
+  const pinsEl = document.getElementById('world-map-pins');
+  if (pinsEl) {
+    pinsEl.innerHTML = wm.regions.map((r) => `
+      <button class="world-pin" data-world-region="${r.id}" style="left:${r.x}%; top:${r.y}%;" title="${r.name} — ${r.tagline}${r.isCurrent ? ' (Position actuelle)' : ` (${r.travelCost.toLocaleString('fr-FR')} ₽)`}">
+        ${r.isCurrent
+          ? '<img class="world-pin-ferry pixel" src="../sprites/ui/voyage-ferry.png" alt="" />'
+          : `<span class="world-pin-dot" style="background:${r.color};"></span>`
+        }
+        <span>${r.name}</span>
+        ${r.regionalForm ? '<span class="world-pin-regstar" title="Formes régionales">★</span>' : ''}
+      </button>
+    `).join('');
+
+    pinsEl.querySelectorAll('[data-world-region]').forEach((btn) => {
+      const rid = btn.dataset.worldRegion;
+      btn.addEventListener('mouseenter', () => {
+        hoveredWorldRegionId = rid;
+        updateWorldMapHighlights();
+      });
+      btn.addEventListener('mouseleave', () => {
+        if (hoveredWorldRegionId === rid) hoveredWorldRegionId = null;
+        updateWorldMapHighlights();
+      });
+      btn.addEventListener('click', () => {
+        selectedWorldRegionId = rid;
+        renderWorldMap(true);
+      });
+      btn.addEventListener('dblclick', () => {
+        if (rid !== wm.currentRegionId) embarkToWorldRegion(rid);
+      });
+    });
+  }
+
+  // Apply current + target/hover highlights immediately
+  updateWorldMapHighlights();
+
+  // Render Region Inspection & Travel Ticket Panel
+  const detailEl = document.getElementById('world-region-detail');
+  if (detailEl) {
+    const canAfford = snap.state.coins >= sel.travelCost;
+    const regFormNote = sel.regionalFormsCount > 0
+      ? `<br/><strong>+${sel.regionalFormsCount} formes régionales</strong> fortement favorisées !`
+      : '';
+    const evoLabel = sel.evoRegionName || sel.name;
+    const evoNote = sel.evoTerms
+      ? `<div class="world-perk-box evo-perk">
+           <strong>Évolutions de ${evoLabel} :</strong><br/>
+           ${sel.isCurrent
+             ? `Tu es sur place ! Les évolutions régionales de ${evoLabel} sont <strong>GRATUITES (0 ₽) et immédiates</strong>.`
+             : `Depuis ${cur.name} : billet d’évolution à <strong>${sel.evoTerms.cost} ₽ (${sel.evoTerms.durationMin} min)</strong> — ou <strong>0 ₽</strong> si tu t’y installes !`
+           }
+         </div>`
+      : `<div class="world-perk-box evo-perk">
+           <strong>Tarifs des voyages d’évolution depuis ${cur.name} :</strong><br/>
+           Alola : <strong>${getVoyageTerms('alola').isLocal ? '0 ₽ (sur place)' : `${getVoyageTerms('alola').cost} ₽`}</strong> •
+           Galar : <strong>${getVoyageTerms('galar').isLocal ? '0 ₽ (sur place)' : `${getVoyageTerms('galar').cost} ₽`}</strong> •
+           Hisui : <strong>${getVoyageTerms('hisui').isLocal ? '0 ₽ (sur place)' : `${getVoyageTerms('hisui').cost} ₽`}</strong>
+         </div>`;
+
+    detailEl.innerHTML = `
+      <div class="world-detail-head" style="background:linear-gradient(135deg, ${sel.color} 0%, #0f172a 135%);">
+        <div>
+          <h3>${sel.name}</h3>
+          <div style="font-size:11px; opacity:0.9;">Génération ${sel.gen}${sel.regionalForm ? ' • ★ Formes régionales' : ''}</div>
+        </div>
+        ${sel.isCurrent
+          ? '<span class="rarity-tag" style="background:#dc2626;color:#ffffff;border:1.5px solid #ffffff;">TU ES ICI</span>'
+          : '<span class="rarity-tag" style="background:#facc15;color:#291500;border:1.5px solid #ffffff;">DESTINATION</span>'
+        }
+      </div>
+      <div class="world-detail-body">
+        <div class="muted small" style="font-weight:700; color:#334155;">${sel.tagline}</div>
+        <div class="world-perk-box">
+          <strong>Bonus de région (+${wm.spawnBiasPct} %)</strong><br/>
+          Favorise les <strong>${sel.nativeCount} Pokémon</strong> natifs de ${sel.name} dans les Œufs et chez l’Éleveur.${regFormNote}
+        </div>
+        ${evoNote}
+        <div>
+          <div class="muted small" style="font-weight:800; margin-bottom:4px;">ESPÈCES EMBLÉMATIQUES</div>
+          <div class="world-showcase-row">
+            ${(sel.showcaseSprites || []).map((sp) => `
+              <div class="world-showcase-item">
+                <img class="pixel" src="${sp.spriteUrl || ''}" alt="${sp.name}" />
+                <span>${sp.name.replace(/ d’Alola| de Galar| de Hisui| de Paldea/, '')}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="world-travel-footer">
+          ${sel.isCurrent
+            ? `<div class="muted small" style="text-align:center; font-weight:800; color:#15803d;">Tu te trouves actuellement à ${sel.name} !<br/><span style="font-weight:600; color:#475569;">Clique sur une autre région de la carte pour préparer un voyage.</span></div>`
+            : `<div class="world-cost-row">
+                 <span>Traversée ${cur.name} → ${sel.name}</span>
+                 <span style="color:#0284c7;">${sel.travelCost.toLocaleString('fr-FR')} ₽</span>
+               </div>
+               <button class="${canAfford ? 'btn-accent' : 'btn-primary'}" id="btn-world-travel" style="width:100%;" ${canAfford ? '' : 'disabled'}>
+                 ⛵ Embarquer vers ${sel.name} (${sel.travelCost.toLocaleString('fr-FR')} ₽)
+               </button>`
+          }
+        </div>
+      </div>
+    `;
+
+    document.getElementById('btn-world-travel')?.addEventListener('click', () => {
+      embarkToWorldRegion(sel.id);
+    });
+  }
+}
 
 window.pocketDesk.onSwitchTab((tab) => switchTab(tab));
 

@@ -240,6 +240,7 @@ function registerIpc() {
   ipcMain.handle('game:feedBerry', (_e, petUid, berryId, autoBuy) => engine.feedBerry(petUid, berryId, autoBuy));
   ipcMain.handle('game:startRegionalVoyage', (_e, petUid, targetSpeciesId) => engine.startRegionalVoyage(petUid, targetSpeciesId));
   ipcMain.handle('game:claimRegionalVoyage', (_e, petUid) => engine.claimRegionalVoyage(petUid));
+  ipcMain.handle('game:travelToRegion', (_e, regionId) => engine.travelToRegion(regionId));
   ipcMain.handle('game:fuseLegendaryPet', (_e, hostUid, partnerUid) => engine.fuseLegendaryPet(hostUid, partnerUid));
   ipcMain.handle('game:unfuseLegendaryPet', (_e, hostUid) => engine.unfuseLegendaryPet(hostUid));
   ipcMain.handle('game:changePetForm', (_e, petUid, targetSpeciesId) => engine.changePetForm(petUid, targetSpeciesId));

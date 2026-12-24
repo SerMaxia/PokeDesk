@@ -97,6 +97,12 @@
             <span>Casino</span>
           </span>
         </button>
+        <button class="nav-btn" data-tab="world">
+          <span class="nav-left">
+            <img class="nav-icon pixel" src="../sprites/ui/voyage-ferry.png" alt="" />
+            <span>Voyage</span>
+          </span>
+        </button>
         <button class="nav-btn" data-tab="dex">
           <span class="nav-left">
             <img class="nav-icon pixel" src="../sprites/items/town-map.png" alt="" />
@@ -118,6 +124,9 @@
         <div class="stat-row"><span>Pas (Clics/Touches)</span><strong id="stat-inputs">0</strong></div>
         <div class="stat-row"><span>Éclosions</span><strong id="stat-hatched">0</strong></div>
         <div class="stat-row"><span>Route Max</span><strong id="stat-stage">1</strong></div>
+        <div class="stat-row stat-row-link" id="stat-region-row" title="Ouvrir la Carte du Monde">
+          <span>Région</span><strong id="stat-region">Sinnoh</strong>
+        </div>
       </div>
 
       <button id="btn-quit-app" class="btn-quit">Quitter PokéDesk</button>
@@ -1183,6 +1192,39 @@
         </div>
       </section>
 
+      <!-- TAB: WORLD MAP (CARTE DU MONDE & VOYAGES RÉGIONAUX) -->
+      <section id="tab-world" class="tab-panel">
+        <div class="ds-banner banner-world">
+          <div>
+            <h2>Carte du Monde Pokémon</h2>
+            <p class="banner-sub">Voyage d’une région à l’autre pour favoriser l’apparition de ses Pokémon (+55 % dans les Œufs & chez l’Éleveur) et réduire le coût des voyages d’évolution !</p>
+          </div>
+          <div class="header-badges">
+            <span class="ds-chip" id="world-current-pill">Position : Sinnoh (Hisui)</span>
+          </div>
+        </div>
+
+        <div class="world-map-layout">
+          <div class="world-map-card">
+            <div class="world-trip-bar" id="world-trip-bar"></div>
+            <div class="world-map-viewport" id="world-map-viewport">
+              <img class="world-map-img" src="../sprites/ui/pokemon-world-map.jpg" alt="Carte du Monde Pokémon" draggable="false" />
+              <svg class="world-zones-svg" id="world-zones-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+              <svg class="world-route-svg" id="world-route-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <div class="world-route-fare hidden" id="world-route-fare"></div>
+              <div id="world-map-pins" class="world-map-pins"></div>
+            </div>
+            <div class="world-map-legend">
+              <span><span class="wm-dot wm-dot-cur"></span> Région actuelle</span>
+              <span><span class="wm-dot wm-dot-target"></span> Destination visée / survolée</span>
+              <span class="muted">Survole une région pour prévisualiser le trajet • Clique pour sélectionner</span>
+            </div>
+          </div>
+
+          <div id="world-region-detail" class="world-region-detail"></div>
+        </div>
+      </section>
+
       <!-- TAB: POKÉDEX -->
       <section id="tab-dex" class="tab-panel">
         <div class="ds-banner banner-red">
@@ -1326,6 +1368,23 @@
           <div class="evo-reveal-meta" id="evo-reveal-meta"></div>
           <button id="btn-close-evo" class="btn-accent evo-continue-btn">Continuer</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION MODAL (IRREVERSIBLE ACTIONS SAFETY) -->
+  <div id="confirm-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card confirm-modal-card">
+      <div id="confirm-badge" class="modal-badge confirm-badge-danger">ACTION DÉFINITIVE</div>
+      <div id="confirm-sprite-wrap" class="confirm-sprite-wrap hidden">
+        <img id="confirm-sprite" class="pixel" alt="" />
+      </div>
+      <h2 id="confirm-title">Confirmer cette action ?</h2>
+      <p id="confirm-message" class="muted"></p>
+      <div id="confirm-warning" class="confirm-warning-box hidden"></div>
+      <div class="confirm-actions-row">
+        <button id="btn-confirm-cancel" class="btn-secondary">Annuler</button>
+        <button id="btn-confirm-ok" class="btn-danger">Confirmer</button>
       </div>
     </div>
   </div>
