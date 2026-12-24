@@ -324,7 +324,7 @@ function computeProportionalHeightPx(species, scale) {
 function applyActorScale(actor, pet, scale) {
   const sp = pet.species || {};
   const style = sp.spriteStyle || 'gen5ani';
-  const isStatic = style === 'gen5' || (actor.img.src && actor.img.src.endsWith('.png'));
+  const isStatic = style === 'gen5' || /\.png(\?|$)/i.test(actor.img.src || '');
   actor.el.classList.toggle('is-static', Boolean(isStatic));
 
   const natW = actor.img.naturalWidth || 56;

@@ -24,7 +24,7 @@ const pastureActors = new Map();
 const gymActors = new Map();
 let pastureLoopStarted = false;
 
-const POKEBALL_ICON = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png';
+const POKEBALL_ICON = '../sprites/items/poke-ball.png';
 
 // --- Helpers ---
 function showToast(msg) {

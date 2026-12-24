@@ -120,7 +120,7 @@ const UPGRADE_CATALOG = {
   expShare: {
     id: 'expShare',
     name: 'Multi Exp',
-    icon: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/exp-share.png',
+    iconFile: 'exp-share.png',
     description: 'Partage l’XP des clics/touches et combats à toute ton équipe (Leader : 75 %, Équipe : 50–60 %)',
     maxLevel: 1,
     baseCost: 800,
@@ -129,7 +129,7 @@ const UPGRADE_CATALOG = {
   hatchPower: {
     id: 'hatchPower',
     name: 'Charme Ovale',
-    icon: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/oval-charm.png',
+    iconFile: 'oval-charm.png',
     description: '+1 pas d’œuf par clic ou touche clavier',
     maxLevel: 6,
     baseCost: 260,
@@ -138,7 +138,7 @@ const UPGRADE_CATALOG = {
   shinyCharm: {
     id: 'shinyCharm',
     name: 'Charme Chroma',
-    icon: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/shiny-charm.png',
+    iconFile: 'shiny-charm.png',
     description: '+2 % de chance de Shiny (base 5 %)',
     maxLevel: 10,
     baseCost: 250,
@@ -147,7 +147,7 @@ const UPGRADE_CATALOG = {
   incubatorSlots: {
     id: 'incubatorSlots',
     name: 'Couveuse Supplémentaire',
-    icon: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/lucky-egg.png',
+    iconFile: 'lucky-egg.png',
     description: '+1 œuf en incubation simultanée',
     maxLevel: 2,
     baseCost: 500,
@@ -156,7 +156,7 @@ const UPGRADE_CATALOG = {
   deskSlots: {
     id: 'deskSlots',
     name: 'Laisse de Promenade +1',
-    icon: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/luxury-ball.png',
+    iconFile: 'luxury-ball.png',
     description: '+1 Pokémon au-delà des 6 de base sur le bureau (jusqu’à 10)',
     maxLevel: 4,
     baseCost: 200,
@@ -165,7 +165,7 @@ const UPGRADE_CATALOG = {
   coinBoost: {
     id: 'coinBoost',
     name: 'Pièce Rune',
-    icon: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/amulet-coin.png',
+    iconFile: 'amulet-coin.png',
     description: '+20 % de Pokédollars gagnés en combat',
     maxLevel: 10,
     baseCost: 180,
@@ -258,8 +258,12 @@ class GameEngine {
 
     try {
       const itemsRaw = JSON.parse(fs.readFileSync(this.itemsPath, 'utf8'));
-      this.trainingItems = itemsRaw.trainingItems || [];
-      this.evolutionItems = itemsRaw.evolutionItems || [];
+      const resolveItem = (it) => ({
+        ...it,
+        spriteUrl: this.resolveSpriteFile('items', it.id, it.sprite) || it.spriteUrl || null
+      });
+      this.trainingItems = (itemsRaw.trainingItems || []).map(resolveItem);
+      this.evolutionItems = (itemsRaw.evolutionItems || []).map(resolveItem);
       this.itemMap = new Map([...this.trainingItems, ...this.evolutionItems].map((it) => [it.id, it]));
     } catch (err) {
       console.error('Failed to read items.json:', err);
@@ -272,9 +276,9 @@ class GameEngine {
       const localNormal = this.resolveSpriteFile('pets', c.id, c.sprite);
       const localShiny = this.resolveSpriteFile('pets', `${c.id}_shiny`, c.shinySprite);
 
-      const spriteUrl = localNormal || c.remoteSprite || null;
-      const shinySpriteUrl = localShiny || c.remoteShinySprite || spriteUrl;
-      const hasDedicatedShiny = Boolean(localShiny || (c.remoteShinySprite && c.remoteShinySprite !== c.remoteSprite));
+      const spriteUrl = localNormal || null;
+      const shinySpriteUrl = localShiny || spriteUrl;
+      const hasDedicatedShiny = Boolean(localShiny);
 
       const rawTypes = Array.isArray(c.types) && c.types.length > 0 ? c.types : [c.type || 'normal'];
       const types = rawTypes.map((t) => (TYPE_META[t] ? t : 'normal'));
@@ -1834,6 +1838,7 @@ class GameEngine {
 
     const upgradesWithMeta = Object.values(UPGRADE_CATALOG).map((u) => ({
       ...u,
+      icon: this.resolveSpriteFile('items', u.id, u.iconFile) || null,
       level: this.state.upgrades[u.id] || 0,
       cost: this.getUpgradeCost(u.id)
     }));
