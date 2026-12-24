@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 56">
+  <defs>
+    <linearGradient id="bigR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="50%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="repTxt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dcfce7"/>
+      <stop offset="55%" stop-color="#4ade80"/>
+      <stop offset="100%" stop-color="#16a34a"/>
+    </linearGradient>
+  </defs>
+  <!-- Big iconic blue R in the background (matching real DPPt Veilstone REPLAY symbol!) -->
+  <path d="M22 6 H48 C58 6, 63 11, 63 19 C63 25, 59 29, 53 31 L64 50 H48 L39 34 H35 V50 H22 Z M35 16 V25 H46 C49 25, 51 23, 51 20.5 C51 18, 49 16, 46 16 Z"
+        fill="url(#bigR)" stroke="#0f172a" stroke-width="3.6" stroke-linejoin="round"/>
+  <!-- Crisp white-and-green REPLAY lettering stamped across the front -->
+  <text x="42" y="34" text-anchor="middle" font-family="Bahnschrift,Trebuchet MS,sans-serif" font-size="18.5" font-weight="900" letter-spacing="0.4"
+        fill="#14532d" stroke="#0f172a" stroke-width="5" paint-order="stroke" stroke-linejoin="round">REPLAY</text>
+  <text x="42" y="34" text-anchor="middle" font-family="Bahnschrift,Trebuchet MS,sans-serif" font-size="18.5" font-weight="900" letter-spacing="0.4"
+        fill="url(#repTxt)" stroke="#ffffff" stroke-width="1.4" paint-order="stroke" stroke-linejoin="round">REPLAY</text>
+</svg>

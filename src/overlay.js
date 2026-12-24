@@ -21,6 +21,33 @@ const actors = new Map();
 let ignoringMouse = true;
 let activeDrag = null;
 
+// Real Pokédex weight physics profile (from 0.1 kg feather to 999.9 kg colossus!)
+function getWeightPhysics(species) {
+  const kg = Math.max(0.1, (typeof species?.weightHg === 'number' ? species.weightHg : 100) / 10);
+  // Logarithmic normalized heaviness: 0.1kg -> 0.0, 1kg -> 0.25, 10kg -> 0.5, 100kg -> 0.75, 999.9kg -> 1.0
+  const w = Math.max(0, Math.min(1, (Math.log10(kg) + 1) / 4));
+  return {
+    kg,
+    w,
+    // Snappy tracking for light pets, weighty elastic lag for heavy Pokémon
+    followRate: Math.max(4.5, 30 - Math.pow(w, 1.55) * 25.5),
+    // Heavy Pokémon (> 45 kg) steadily slip downward under their own weight while held aloft
+    dragSlipPxPerSec: kg > 45 ? Math.min(240, Math.pow((kg - 45) / 955, 0.68) * 240) : 0,
+    // Light Pokémon soar far/high; colossi barely leave the ground
+    throwMultX: Math.max(0.26, 1.24 - w * 0.98),
+    throwMultY: Math.max(0.22, 1.22 - w * 1.0),
+    // Feathers float gently; colossi plummet fast
+    gravityMult: 0.54 + Math.pow(w, 1.35) * 1.28,
+    // Light pets bounce cheerfully; heavy titans land with a solid thud
+    bounceRestitution: Math.max(0.14, 0.54 - w * 0.38),
+    // Dust cloud scale & density on floor impact
+    dustScale: 0.56 + Math.pow(w, 1.2) * 1.38,
+    extraDustWave: kg >= 110,
+    seismicShock: kg >= 220,
+    liftTremblePx: kg >= 140 ? Math.min(2.6, ((kg - 140) / 860) * 2.6) : 0
+  };
+}
+
 function setIgnore(ignore) {
   if (ignoringMouse === ignore) return;
   ignoringMouse = ignore;
@@ -78,8 +105,8 @@ const CLOUD_SHAPES = [
   </svg>`
 ];
 
-function spawnImpactDust(cx, bottomY, edge = 'floor', speed = 500) {
-  const k = Math.max(0.75, Math.min(1.42, speed / 520));
+function spawnImpactDust(cx, bottomY, edge = 'floor', speed = 500, dustScale = 1.0, extraWave = false) {
+  const k = Math.max(0.6, Math.min(2.1, (speed / 520) * dustScale));
   let clusters;
 
   if (edge === 'left') {
@@ -103,7 +130,7 @@ function spawnImpactDust(cx, bottomY, edge = 'floor', speed = 500) {
       { ox: 0,   oy: -5, dx: 0,   dy: 24, w: 22, shape: 2, rot: 6 }
     ];
   } else {
-    // floor bounce: 2 lush side billowing clouds + 2 lighter curling puffs
+    // floor bounce: billowing clouds scaled by weight
     clusters = [
       { ox: -12, oy: 4, dx: -34, dy: -12, w: 30, shape: 0, rot: -16 },
       { ox: 12,  oy: 4, dx: 34,  dy: -12, w: 30, shape: 0, rot: 16 },
@@ -111,12 +138,20 @@ function spawnImpactDust(cx, bottomY, edge = 'floor', speed = 500) {
       { ox: 6,   oy: 6, dx: 18,  dy: -24, w: 23, shape: 1, rot: 10 },
       { ox: 0,   oy: 3, dx: 0,   dy: -15, w: 19, shape: 2, rot: 4 }
     ];
+    if (extraWave) {
+      clusters.push(
+        { ox: -22, oy: 3, dx: -56, dy: -8,  w: 34, shape: 0, rot: -24 },
+        { ox: 22,  oy: 3, dx: 56,  dy: -8,  w: 34, shape: 0, rot: 24 },
+        { ox: -16, oy: 7, dx: -40, dy: -26, w: 26, shape: 1, rot: -18 },
+        { ox: 16,  oy: 7, dx: 40,  dy: -26, w: 26, shape: 1, rot: 18 }
+      );
+    }
   }
 
   for (const cl of clusters) {
     const el = document.createElement('div');
     el.className = 'land-dust-cloud';
-    const w = Math.max(15, Math.round(cl.w * (0.85 + k * 0.25)));
+    const w = Math.max(12, Math.round(cl.w * (0.78 + k * 0.28)));
     const h = Math.round(w * 0.76);
     const jitterX = (Math.random() - 0.5) * 6;
     const jitterY = (Math.random() - 0.5) * 5;
@@ -158,11 +193,18 @@ function releaseActiveDrag(e = null) {
   actor.wrap.style.transform = '';
   actor.dragTilt = 0;
 
-  const hasAirOrThrow = actor.y > 2 || Math.abs(actor.dragVx) > 90 || actor.dragVy > 90;
+  const phys = actor.phys || getWeightPhysics(null);
+  const scaledVx = actor.dragVx * phys.throwMultX;
+  const scaledVy = actor.dragVy * phys.throwMultY;
+  const hasAirOrThrow = actor.y > 2 || Math.abs(scaledVx) > 85 || scaledVy > 85;
+  const draggedDist = actor.dragDistance || 0;
   if (hasAirOrThrow) {
     actor.state = 'falling';
-    actor.vx = Math.max(-MAX_THROW_SPEED, Math.min(MAX_THROW_SPEED, actor.dragVx));
-    actor.vy = Math.max(-MAX_THROW_SPEED, Math.min(MAX_THROW_SPEED, actor.dragVy));
+    actor.vx = Math.max(-MAX_THROW_SPEED, Math.min(MAX_THROW_SPEED, scaledVx));
+    actor.vy = Math.max(-MAX_THROW_SPEED, Math.min(MAX_THROW_SPEED, scaledVy));
+    actor.wasThrown = true;
+    actor.flightDistance = 0;
+    actor.flightWallBounces = 0;
     if (Math.abs(actor.vx) > 20) {
       actor.facingLeft = actor.vx < 0;
     }
@@ -172,10 +214,15 @@ function releaseActiveDrag(e = null) {
     actor.vy = 0;
     actor.state = 'idle';
     actor.timer = 1.4 + Math.random() * 2.2;
+    if (actor.titleId === 'joueur' && draggedDist >= 180) {
+      triggerDeskPlayReward(actor, 'drag', draggedDist, 0);
+    }
   }
 
   actor.dragVx = 0;
   actor.dragVy = 0;
+  actor.dragSlipOffset = 0;
+  actor.dragDistance = 0;
   positionActor(actor);
   applyActorClasses(actor);
 
@@ -191,40 +238,18 @@ function releaseActiveDrag(e = null) {
 window.addEventListener('mousemove', (e) => {
   if (activeDrag) {
     setIgnore(false);
-    const now = performance.now();
-    const dt = Math.max(0.008, (now - activeDrag.lastDragTime) / 1000);
-    const { w, h } = getActorDimensions(activeDrag);
-
-    const maxX = Math.max(8, window.innerWidth - w - 4);
-    const maxY = Math.max(0, window.innerHeight - h - GROUND_BOTTOM_PX - 12);
-
-    const newX = Math.max(4, Math.min(maxX, e.clientX - activeDrag.dragOffsetX));
-    const newY = Math.max(0, Math.min(maxY, (window.innerHeight - e.clientY) - activeDrag.dragOffsetY - GROUND_BOTTOM_PX));
-
-    const instVx = (newX - activeDrag.x) / dt;
-    const instVy = (newY - activeDrag.y) / dt;
-    // Exponential moving average so flicking feels weighty & crisp like Cat Companion
-    activeDrag.dragVx = activeDrag.dragVx * 0.55 + instVx * 0.45;
-    activeDrag.dragVy = activeDrag.dragVy * 0.55 + instVy * 0.45;
-
-    if (Math.abs(newX - activeDrag.x) > 1.5) {
-      activeDrag.facingLeft = newX < activeDrag.x;
-      activeDrag.el.classList.toggle('facing-right', !activeDrag.facingLeft);
+    activeDrag.pointerX = e.clientX;
+    activeDrag.pointerY = e.clientY;
+    // Pulling upward gently counteracts accumulated heavy slip so you can heave a titan back up
+    if (typeof activeDrag.lastPointerY === 'number' && e.clientY < activeDrag.lastPointerY && activeDrag.dragSlipOffset > 0) {
+      const pullUp = activeDrag.lastPointerY - e.clientY;
+      activeDrag.dragSlipOffset = Math.max(0, activeDrag.dragSlipOffset - pullUp * 0.55);
     }
-
-    activeDrag.x = newX;
-    activeDrag.y = newY;
-    activeDrag.lastDragTime = now;
+    activeDrag.lastPointerY = e.clientY;
+    activeDrag.lastDragTime = performance.now();
     if (Math.hypot(e.clientX - activeDrag.downX, e.clientY - activeDrag.downY) > 6) {
       activeDrag.movedDuringDrag = true;
     }
-
-    // Gentle pendulum sway while carried by the cursor
-    const targetTilt = Math.max(-22, Math.min(22, -activeDrag.dragVx * 0.022));
-    activeDrag.dragTilt = activeDrag.dragTilt * 0.72 + targetTilt * 0.28;
-    activeDrag.wrap.style.transform = `rotate(${activeDrag.dragTilt.toFixed(1)}deg) scale(1.04)`;
-
-    positionActor(activeDrag);
     return;
   }
 
@@ -271,6 +296,18 @@ function spawnPopText(parentEl, text) {
   pop.textContent = text;
   parentEl.appendChild(pop);
   setTimeout(() => pop.remove(), 920);
+}
+
+async function triggerDeskPlayReward(actor, kind, distancePx, bounces = 0) {
+  if (!actor || (actor.titleId !== 'acrobatique' && actor.titleId !== 'joueur')) return;
+  try {
+    const res = await window.pocketDesk.deskPlayEvent(actor.uid, kind, Math.round(distancePx), bounces);
+    if (res?.ok && res.rewarded) {
+      spawnPopText(actor.wrap, `${res.tag || ''} +${res.xpGained} XP  +${res.happinessGained} ♥`.trim());
+    }
+  } catch {
+    // ignore transient IPC error
+  }
 }
 
 function getPetSpriteInfo(pet) {
@@ -378,7 +415,8 @@ function syncActors(snapshot) {
   deskPets.forEach((pet, index) => {
     const spriteInfo = getPetSpriteInfo(pet);
     const gSym = pet.gender === 'M' ? ' ♂' : (pet.gender === 'F' ? ' ♀' : '');
-    const displayName = `${pet.shiny ? '[SHINY] ' : ''}${pet.nickname || pet.species?.name || 'Pokémon'}${gSym} N.${pet.level}`;
+    const titleStr = pet.title ? ` ${pet.title.label}` : '';
+    const displayName = `${pet.shiny ? '[SHINY] ' : ''}${pet.nickname || pet.species?.name || 'Pokémon'}${titleStr}${gSym} N.${pet.level}`;
 
     let actor = actors.get(pet.uid);
     if (!actor) {
@@ -420,6 +458,16 @@ function syncActors(snapshot) {
         dragVx: 0,
         dragVy: 0,
         dragTilt: 0,
+        pointerX: startX,
+        pointerY: window.innerHeight - GROUND_BOTTOM_PX,
+        lastPointerY: window.innerHeight - GROUND_BOTTOM_PX,
+        dragSlipOffset: 0,
+        dragDistance: 0,
+        wasThrown: false,
+        flightDistance: 0,
+        flightWallBounces: 0,
+        titleId: pet.title?.id || null,
+        phys: getWeightPhysics(pet.species),
         lastDragTime: performance.now(),
         downX: 0,
         downY: 0,
@@ -442,6 +490,14 @@ function syncActors(snapshot) {
         actor.dragVx = 0;
         actor.dragVy = 0;
         actor.dragTilt = 0;
+        actor.dragSlipOffset = 0;
+        actor.dragDistance = 0;
+        actor.wasThrown = false;
+        actor.flightDistance = 0;
+        actor.flightWallBounces = 0;
+        actor.pointerX = e.clientX;
+        actor.pointerY = e.clientY;
+        actor.lastPointerY = e.clientY;
         actor.downX = e.clientX;
         actor.downY = e.clientY;
         actor.movedDuringDrag = false;
@@ -462,7 +518,8 @@ function syncActors(snapshot) {
         applyActorClasses(actor);
         const res = await window.pocketDesk.petCreature(pet.uid);
         if (res?.ok && !res.cooldown) {
-          spawnPopText(actor.wrap, `+${res.xpGained || 3} XP  +Bonheur`);
+          const happyTxt = res.happinessGained > 6 ? `+${res.happinessGained} ♥` : '+Bonheur';
+          spawnPopText(actor.wrap, `+${res.xpGained || 3} XP  ${happyTxt}`);
         } else {
           spawnPopText(actor.wrap, '+Bonheur');
         }
@@ -488,10 +545,19 @@ function syncActors(snapshot) {
     }
 
     actor.tag.textContent = displayName;
+    actor.titleId = pet.title?.id || null;
+    actor.energy = typeof pet.energy === 'number' ? pet.energy : 100;
+    if (actor.energy >= 15 && actor.state === 'sleeping') {
+      actor.state = 'idle';
+      actor.timer = 1.5;
+      applyActorClasses(actor);
+    }
+    actor.phys = getWeightPhysics(pet.species);
     if (actor.img.src !== spriteInfo.url) {
       actor.img.src = spriteInfo.url;
     }
     actor.isShiny = Boolean(pet.shiny);
+    actor.el.classList.toggle('mega-active', Boolean(pet.isMegaActive));
     actor.el.classList.toggle('shiny', Boolean(pet.shiny && !spriteInfo.shinyFallback));
     actor.el.classList.toggle('shiny-fallback', Boolean(pet.shiny && spriteInfo.shinyFallback));
 
@@ -508,13 +574,14 @@ function applyActorClasses(actor) {
   actor.el.classList.toggle('sleeping', actor.state === 'sleeping');
   actor.el.classList.toggle('facing-right', !actor.facingLeft);
 
-  if (actor.state === 'sleeping' && !actor.zzzEl) {
+  const showZzz = actor.state === 'sleeping' && (actor.energy ?? 100) < 15;
+  if (showZzz && !actor.zzzEl) {
     const z = document.createElement('div');
     z.className = 'zzz-pop';
     z.textContent = 'Zzz';
     actor.wrap.appendChild(z);
     actor.zzzEl = z;
-  } else if (actor.state !== 'sleeping' && actor.zzzEl) {
+  } else if (!showZzz && actor.zzzEl) {
     actor.zzzEl.remove();
     actor.zzzEl = null;
   }
@@ -589,14 +656,50 @@ function loop(now) {
   const { minX, maxX } = getRoamingBounds();
 
   for (const actor of actors.values()) {
+    const phys = actor.phys || getWeightPhysics(null);
     if (actor.dragging) {
-      // Gently relax tilt back to 0 when holding still in mid-air
-      if (performance.now() - actor.lastDragTime > 45 && Math.abs(actor.dragTilt) > 0.2) {
-        actor.dragTilt *= Math.pow(0.02, dt);
-        actor.dragVx *= Math.pow(0.02, dt);
-        actor.dragVy *= Math.pow(0.02, dt);
-        actor.wrap.style.transform = `rotate(${actor.dragTilt.toFixed(1)}deg) scale(1.04)`;
+      const { w, h } = getActorDimensions(actor);
+      const maxX = Math.max(8, window.innerWidth - w - 4);
+      const maxY = Math.max(0, window.innerHeight - h - GROUND_BOTTOM_PX - 12);
+
+      // Heavy Pokémon (> 45 kg) slowly slip downward toward the taskbar when held aloft!
+      if (actor.y > 1 && phys.dragSlipPxPerSec > 0) {
+        actor.dragSlipOffset = Math.min(maxY, (actor.dragSlipOffset || 0) + phys.dragSlipPxPerSec * dt);
       }
+
+      const rawTargetX = Math.max(4, Math.min(maxX, actor.pointerX - actor.dragOffsetX));
+      const rawTargetY = Math.max(0, Math.min(maxY, (window.innerHeight - actor.pointerY) - actor.dragOffsetY - GROUND_BOTTOM_PX - (actor.dragSlipOffset || 0)));
+
+      // Weighty elastic follow (feathers snap instantly; titans drag with noticeable heft!)
+      const alpha = 1 - Math.exp(-phys.followRate * dt);
+      const nextX = actor.x + (rawTargetX - actor.x) * alpha;
+      const nextY = actor.y + (rawTargetY - actor.y) * alpha;
+
+      const safeDt = Math.max(0.008, dt);
+      const instVx = (nextX - actor.x) / safeDt;
+      const instVy = (nextY - actor.y) / safeDt;
+      actor.dragVx = actor.dragVx * 0.58 + instVx * 0.42;
+      actor.dragVy = actor.dragVy * 0.58 + instVy * 0.42;
+
+      if (Math.abs(nextX - actor.x) > 0.8) {
+        actor.facingLeft = nextX < actor.x;
+        actor.el.classList.toggle('facing-right', !actor.facingLeft);
+      }
+
+      actor.dragDistance = (actor.dragDistance || 0) + Math.hypot(nextX - actor.x, nextY - actor.y);
+      actor.x = nextX;
+      actor.y = nextY;
+
+      // Pendulum sway + subtle strain tremble when lifting a heavy colossus!
+      const targetTilt = Math.max(-20, Math.min(20, -actor.dragVx * (0.022 - phys.w * 0.01)));
+      actor.dragTilt = actor.dragTilt * 0.78 + targetTilt * 0.22;
+      const tremble = (phys.liftTremblePx > 0 && actor.y > 14)
+        ? (Math.sin(now * 0.055) * phys.liftTremblePx)
+        : 0;
+      const liftScale = 1.04 - phys.w * 0.03;
+      actor.wrap.style.transform = `translateX(${tremble.toFixed(1)}px) rotate(${actor.dragTilt.toFixed(1)}deg) scale(${liftScale.toFixed(2)})`;
+
+      positionActor(actor);
       continue;
     }
 
@@ -614,38 +717,45 @@ function loop(now) {
       }
     }
 
-    // --- Gravity, Air Arc, Wall Bounce & Taskbar Floor Bounce ---
+    // --- Weight-Scaled Gravity, Air Arc, Wall Bounce & Seismic Floor Impact ---
     if (actor.state === 'falling') {
       const { w, h } = getActorDimensions(actor);
       const wallMinX = 4;
       const wallMaxX = Math.max(40, window.innerWidth - w - 4);
       const ceilY = Math.max(0, window.innerHeight - h - GROUND_BOTTOM_PX - 8);
 
-      actor.vy -= GRAVITY * dt;
-      actor.vx *= Math.pow(0.84, dt);
+      const prevX = actor.x;
+      const prevY = actor.y;
+      actor.vy -= GRAVITY * phys.gravityMult * dt;
+      actor.vx *= Math.pow(0.84 - phys.w * 0.06, dt);
       actor.x += actor.vx * dt;
       actor.y += actor.vy * dt;
+      if (actor.wasThrown) {
+        actor.flightDistance = (actor.flightDistance || 0) + Math.hypot(actor.x - prevX, actor.y - prevY);
+      }
 
       // Side screen walls bounce
       if (actor.x < wallMinX) {
         const hitSpd = Math.abs(actor.vx);
         actor.x = wallMinX;
-        actor.vx = hitSpd * WALL_RESTITUTION;
+        actor.vx = hitSpd * Math.max(0.28, WALL_RESTITUTION - phys.w * 0.22);
         actor.facingLeft = false;
         actor.el.classList.toggle('facing-right', true);
         if (hitSpd > 75) {
-          spawnImpactDust(6, GROUND_BOTTOM_PX + actor.y + h * 0.45, 'left', hitSpd);
-          triggerLandingSquash(actor, hitSpd > 520);
+          if (actor.wasThrown) actor.flightWallBounces = (actor.flightWallBounces || 0) + 1;
+          spawnImpactDust(6, GROUND_BOTTOM_PX + actor.y + h * 0.45, 'left', hitSpd, phys.dustScale, false);
+          triggerLandingSquash(actor, hitSpd > 480);
         }
       } else if (actor.x > wallMaxX) {
         const hitSpd = Math.abs(actor.vx);
         actor.x = wallMaxX;
-        actor.vx = -hitSpd * WALL_RESTITUTION;
+        actor.vx = -hitSpd * Math.max(0.28, WALL_RESTITUTION - phys.w * 0.22);
         actor.facingLeft = true;
         actor.el.classList.toggle('facing-right', false);
         if (hitSpd > 75) {
-          spawnImpactDust(window.innerWidth - 6, GROUND_BOTTOM_PX + actor.y + h * 0.45, 'right', hitSpd);
-          triggerLandingSquash(actor, hitSpd > 520);
+          if (actor.wasThrown) actor.flightWallBounces = (actor.flightWallBounces || 0) + 1;
+          spawnImpactDust(window.innerWidth - 6, GROUND_BOTTOM_PX + actor.y + h * 0.45, 'right', hitSpd, phys.dustScale, false);
+          triggerLandingSquash(actor, hitSpd > 480);
         }
       }
 
@@ -655,28 +765,55 @@ function loop(now) {
         actor.y = ceilY;
         actor.vy = -hitSpd * 0.35;
         if (hitSpd > 75) {
-          spawnImpactDust(actor.x + w * 0.5, window.innerHeight - 6, 'ceiling', hitSpd);
-          triggerLandingSquash(actor, hitSpd > 520);
+          if (actor.wasThrown) actor.flightWallBounces = (actor.flightWallBounces || 0) + 1;
+          spawnImpactDust(actor.x + w * 0.5, window.innerHeight - 6, 'ceiling', hitSpd, phys.dustScale, false);
+          triggerLandingSquash(actor, hitSpd > 480);
         }
       }
 
-      // Taskbar floor impact & bounce! (Dust on every bounce contact, NOT the final settle)
+      // Taskbar floor impact, weight-scaled dust plume & seismic shockwave for colossi!
       if (actor.y <= 0) {
         actor.y = 0;
         const impact = Math.abs(actor.vy);
-        if (impact > MIN_BOUNCE_SPEED) {
-          actor.vy = impact * BOUNCE_RESTITUTION;
-          actor.vx *= 0.68;
-          spawnImpactDust(actor.x + w * 0.5, GROUND_BOTTOM_PX + 2, 'floor', impact);
-          triggerLandingSquash(actor, impact > 560);
+        const minBounce = MIN_BOUNCE_SPEED * (0.85 + phys.w * 0.45);
+        if (impact > minBounce) {
+          actor.vy = impact * phys.bounceRestitution;
+          actor.vx *= (0.72 - phys.w * 0.24);
+          spawnImpactDust(actor.x + w * 0.5, GROUND_BOTTOM_PX + 2, 'floor', impact, phys.dustScale, phys.extraDustWave && impact > 280);
+          triggerLandingSquash(actor, impact > 460 || phys.w > 0.72);
+
+          // Colossi (> 220 kg) send a mini shockwave that startles nearby grounded Pokémon!
+          if (phys.seismicShock && impact > 260) {
+            for (const other of actors.values()) {
+              if (other.uid !== actor.uid && !other.dragging && other.y <= 2 && other.state !== 'falling') {
+                other.state = 'hopping';
+                other.vx = 0;
+                other.timer = 0.48;
+                applyActorClasses(other);
+              }
+            }
+          }
         } else {
+          if (phys.extraDustWave && impact > 115) {
+            spawnImpactDust(actor.x + w * 0.5, GROUND_BOTTOM_PX + 2, 'floor', Math.max(220, impact), phys.dustScale * 0.85, false);
+          }
           actor.vy = 0;
-          actor.vx *= 0.45;
-          if (impact > 95) triggerLandingSquash(actor, false);
+          actor.vx *= 0.4;
+          if (impact > 90) triggerLandingSquash(actor, phys.w > 0.75);
           if (Math.abs(actor.vx) < 28) {
             actor.vx = 0;
             actor.state = 'idle';
             actor.timer = 1.2 + Math.random() * 2.0;
+            if (actor.wasThrown) {
+              const totalFlight = actor.flightDistance || 0;
+              const totalBounces = actor.flightWallBounces || 0;
+              actor.wasThrown = false;
+              actor.flightDistance = 0;
+              actor.flightWallBounces = 0;
+              if (totalFlight >= 180 && (actor.titleId === 'acrobatique' || actor.titleId === 'joueur')) {
+                triggerDeskPlayReward(actor, 'throw', totalFlight, totalBounces);
+              }
+            }
             applyActorClasses(actor);
           }
         }
@@ -704,26 +841,40 @@ function loop(now) {
     }
 
     if (actor.timer <= 0) {
+      const isExhausted = (actor.energy ?? 100) < 15;
       const r = Math.random();
-      if (r < 0.48) {
+      if (isExhausted) {
+        if (r < 0.72) {
+          actor.state = 'sleeping';
+          actor.vx = 0;
+          actor.timer = 4.0 + Math.random() * 4.5;
+        } else if (r < 0.90) {
+          actor.state = 'idle';
+          actor.vx = 0;
+          actor.timer = 2.0 + Math.random() * 2.5;
+        } else {
+          actor.state = 'walking';
+          const speed = 12 + Math.random() * 8;
+          const dir = Math.random() < 0.5 ? -1 : 1;
+          actor.vx = speed * dir;
+          actor.facingLeft = dir < 0;
+          actor.timer = 1.5 + Math.random() * 1.8;
+        }
+      } else if (r < 0.54) {
         actor.state = 'walking';
         const speed = 30 + Math.random() * 26;
         const dir = Math.random() < 0.5 ? -1 : 1;
         actor.vx = speed * dir;
         actor.facingLeft = dir < 0;
         actor.timer = 2.0 + Math.random() * 3.5;
-      } else if (r < 0.80) {
+      } else if (r < 0.86) {
         actor.state = 'idle';
         actor.vx = 0;
         actor.timer = 2.0 + Math.random() * 3.0;
-      } else if (r < 0.92) {
+      } else {
         actor.state = 'hopping';
         actor.vx = 0;
         actor.timer = 0.6;
-      } else {
-        actor.state = 'sleeping';
-        actor.vx = 0;
-        actor.timer = 4.0 + Math.random() * 4.0;
       }
       applyActorClasses(actor);
     }
@@ -732,10 +883,55 @@ function loop(now) {
   requestAnimationFrame(loop);
 }
 
+function spawnPickupBubble(actor, item) {
+  const old = actor.wrap.querySelector('.pickup-bubble');
+  if (old) old.remove();
+
+  const bubble = document.createElement('div');
+  bubble.className = 'pickup-bubble';
+  bubble.innerHTML = `
+    <div class="pickup-bubble-inner">
+      <img src="${item.spriteUrl || ''}" alt="${item.name || ''}" />
+      <span class="pickup-bubble-text">+1 ${item.name || 'Objet'}</span>
+    </div>
+    <div class="pickup-bubble-tail"></div>
+  `;
+  actor.wrap.appendChild(bubble);
+
+  if (!actor.dragging && actor.state !== 'falling') {
+    actor.state = 'hopping';
+    actor.vx = 0;
+    actor.timer = 1.65;
+    applyActorClasses(actor);
+  }
+  actor.el.classList.remove('pickup-joy');
+  void actor.el.offsetWidth;
+  actor.el.classList.add('pickup-joy');
+  clearTimeout(actor.pickupJoyTimer);
+  actor.pickupJoyTimer = setTimeout(() => {
+    actor.el.classList.remove('pickup-joy');
+  }, 1650);
+
+  setTimeout(() => bubble.remove(), 4600);
+}
+
 window.pocketDesk.getState().then(handleSnapshot);
 window.pocketDesk.onStateUpdate(handleSnapshot);
 window.pocketDesk.onGameEvent(({ type, payload }) => {
-  if (type === 'hatched' && payload?.auto && payload?.species) {
+  if (type === 'pickup' && payload?.petUid && payload?.item) {
+    const actor = actors.get(payload.petUid);
+    if (actor) {
+      spawnPickupBubble(actor, payload.item);
+    }
+  } else if (type === 'auto-notice' && payload?.message) {
+    const old = cornerHud.querySelector('.hatch-banner');
+    if (old) old.remove();
+    const banner = document.createElement('div');
+    banner.className = 'hatch-banner';
+    banner.innerHTML = `<span>${payload.message}</span>`;
+    cornerHud.appendChild(banner);
+    setTimeout(() => banner.remove(), 4500);
+  } else if (type === 'hatched' && payload?.auto && payload?.species) {
     const old = cornerHud.querySelector('.hatch-banner');
     if (old) old.remove();
     const sp = payload.species;

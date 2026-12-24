@@ -114,6 +114,48 @@ body {
   pointer-events: none;
 }
 
+.brand-gear-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 25px;
+  height: 25px;
+  border-radius: 4px;
+  border: 1.5px solid #5c0a12;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(110, 12, 22, 0.42) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 1px 2px rgba(0, 0, 0, 0.35);
+  color: #fff1f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 4;
+  transition: transform 0.2s ease, background 0.12s ease, border-color 0.12s ease;
+}
+
+.brand-gear-btn svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.28s ease;
+}
+
+.brand-gear-btn:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(130, 14, 26, 0.55) 100%);
+  border-color: #fde047;
+  color: #fef08a;
+}
+
+.brand-gear-btn:hover svg {
+  transform: rotate(45deg);
+}
+
+.brand-gear-btn.active {
+  background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+  border-color: #451a03;
+  color: #291500;
+  box-shadow: 0 0 8px rgba(253, 224, 71, 0.55);
+}
+
 /* Classic Pokédex blue camera lens with metallic ring */
 .dex-lens {
   width: 34px;
@@ -244,6 +286,17 @@ body {
   background: #47e07f;
   border-color: #0e4f27;
   color: #052612;
+}
+
+.nav-badge.badge-tan {
+  background: #f2d29b;
+  border-color: #6b3b14;
+  color: #3a1d06;
+}
+
+.bag-nav-svg {
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45));
 }
 
 /* Recessed Hardware LCD Status Well */
@@ -596,40 +649,582 @@ select, .search-input {
 
 .auto-hatch-toggle { display: flex; align-items: center; gap: 8px; font-size: 12.5px; cursor: pointer; }
 
-.incubator-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 10px;
+.incubator-bay {
+  background:
+    linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(180deg, #1e2736 0%, #151c27 100%);
+  background-size: 20px 20px, 20px 20px, 100% 100%;
+  border: 3px solid #0e141d;
+  border-radius: 8px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -3px 10px rgba(0, 0, 0, 0.45),
+    0 4px 0 rgba(15, 23, 42, 0.25);
+  padding: 12px;
 }
 
+.incubator-bay-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #cbd5e1;
+  text-transform: uppercase;
+}
+
+.bay-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+}
+
+.incubator-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(238px, 1fr));
+  gap: 12px;
+}
+
+/* Pokémon GO × PokéRogue 3D Perspective Glass Dome Incubator */
 .incubator-card {
-  background: var(--card-bg);
-  border: 2px solid var(--frame-dark);
-  box-shadow: inset 0 0 0 2px #ffffff, 3px 3px 0 rgba(26, 32, 40, 0.14);
-  padding: 13px;
+  --pod-glow: #38bdf8;
+  --pod-glow-soft: rgba(56, 189, 248, 0.28);
+  --pod-core: #0ea5e9;
+
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 7px;
+  padding: 10px 12px 12px;
+  border-radius: 20px 20px 18px 18px;
+  border: 2px solid rgba(100, 116, 139, 0.3);
+  background:
+    radial-gradient(ellipse 140px 90px at 50% 42%, var(--pod-glow-soft) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(38, 50, 68, 0.72) 0%, rgba(20, 27, 39, 0.92) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 5px 14px rgba(0, 0, 0, 0.32);
+  overflow: hidden;
   text-align: center;
 }
 
+.incubator-card.rarity-common {
+  --pod-glow: #34d399;
+  --pod-glow-soft: rgba(52, 211, 153, 0.3);
+  --pod-core: #10b981;
+}
+.incubator-card.rarity-rare {
+  --pod-glow: #38bdf8;
+  --pod-glow-soft: rgba(56, 189, 248, 0.34);
+  --pod-core: #0284c7;
+}
+.incubator-card.rarity-epic {
+  --pod-glow: #c084fc;
+  --pod-glow-soft: rgba(192, 132, 252, 0.36);
+  --pod-core: #9333ea;
+}
+.incubator-card.rarity-legendary {
+  --pod-glow: #fbbf24;
+  --pod-glow-soft: rgba(251, 191, 36, 0.4);
+  --pod-core: #d97706;
+}
+.incubator-card.rarity-mythic {
+  --pod-glow: #f472b6;
+  --pod-glow-soft: rgba(244, 114, 182, 0.42);
+  --pod-core: #db2777;
+}
+
 .incubator-card.ready {
-  border-color: #b45309;
-  background: #fffbeb;
+  --pod-glow: #fde047;
+  --pod-glow-soft: rgba(253, 224, 71, 0.48);
+  --pod-core: #eab308;
+  border-color: rgba(250, 204, 21, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 251, 215, 0.3),
+    0 0 22px rgba(250, 204, 21, 0.28),
+    0 5px 14px rgba(0, 0, 0, 0.4);
 }
 
 .incubator-card.empty {
-  border-style: dashed;
-  border-color: var(--frame-mid);
-  box-shadow: none;
-  color: var(--muted);
-  justify-content: center;
-  min-height: 168px;
+  --pod-glow: #64748b;
+  --pod-glow-soft: rgba(100, 116, 139, 0.1);
+  --pod-core: #475569;
+  opacity: 0.86;
 }
 
-.egg-sprite { width: 54px; height: 54px; object-fit: contain; }
-.incubator-card.ready .egg-sprite { animation: wobble 0.65s ease-in-out infinite; }
+.inc-top-meta {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.inc-unit-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #e2e8f0;
+  font-family: 'Consolas', monospace;
+}
+
+.inc-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pod-glow);
+  border: 1px solid rgba(0, 0, 0, 0.65);
+  box-shadow: 0 0 7px var(--pod-glow);
+  animation: incLedPulse 1.8s ease-in-out infinite;
+}
+
+.inc-led.led-standby {
+  background: #64748b;
+  box-shadow: none;
+  animation: none;
+}
+
+.inc-standby-chip {
+  padding: 1px 6px;
+  border-radius: 2px;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid #475569;
+  color: #94a3b8;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+}
+
+/* 3D Perspective Bombonne Glass Canister + Concentric Elliptical Base Assembly */
+.inc-dome-assembly {
+  position: relative;
+  width: 164px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 2px auto 6px;
+}
+
+/* Curved Metallic Top Finial Crown perched seamlessly atop the canister dome */
+.inc-dome-crown {
+  position: relative;
+  z-index: 6;
+  width: 58px;
+  height: 14px;
+  margin-bottom: -6px;
+  border-radius: 30px 30px 14px 14px / 13px 13px 5px 5px;
+  border: 2px solid #0b111a;
+  background: linear-gradient(90deg, #3a475c 0%, #8698b3 28%, #52627a 58%, #263142 100%);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.45),
+    0 2px 4px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.inc-crown-vent {
+  width: 9px;
+  height: 3px;
+  border-radius: 2px;
+  background: #0f172a;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.inc-crown-led {
+  width: 11px;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--pod-glow);
+  box-shadow: 0 0 8px var(--pod-glow);
+}
+
+.crown-standby .inc-crown-led {
+  background: #475569;
+  box-shadow: none;
+}
+
+/* Pokémon GO-style Glass Canister (142x148: rounded dome top + sleek tubular walls, flush into 146x34 bezel) */
+.inc-dome-glass {
+  position: relative;
+  z-index: 4;
+  width: 142px;
+  height: 148px;
+  border-radius: 71px 71px 71px 71px / 62px 62px 16px 16px;
+  border: 2px solid rgba(190, 225, 255, 0.36);
+  border-bottom-color: rgba(235, 248, 255, 0.56);
+  background:
+    radial-gradient(ellipse 64px 58px at 50% 68%, var(--pod-glow-soft) 0%, transparent 74%),
+    radial-gradient(ellipse 96% 65% at 32% 20%, rgba(255, 255, 255, 0.19) 0%, transparent 55%),
+    linear-gradient(
+      90deg,
+      rgba(220, 244, 255, 0.25) 0%,
+      rgba(18, 42, 64, 0.36) 15%,
+      rgba(9, 21, 35, 0.62) 52%,
+      rgba(16, 36, 56, 0.42) 86%,
+      rgba(205, 236, 255, 0.19) 100%
+    );
+  box-shadow:
+    inset 0 6px 14px rgba(255, 255, 255, 0.14),
+    inset 0 -8px 16px var(--pod-glow-soft);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.inc-dome-glass.chamber-empty {
+  border-color: rgba(148, 163, 184, 0.26);
+  background:
+    radial-gradient(ellipse 90% 65% at 32% 20%, rgba(255, 255, 255, 0.12) 0%, transparent 55%),
+    linear-gradient(90deg, rgba(203, 213, 225, 0.14) 0%, rgba(15, 23, 42, 0.48) 18%, rgba(10, 16, 26, 0.72) 52%, rgba(15, 23, 42, 0.48) 86%, rgba(203, 213, 225, 0.1) 100%);
+  box-shadow: inset 0 5px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Smooth tapered 3D specular highlight hugging the dome top and running down the glass tube */
+.inc-dome-glare {
+  position: absolute;
+  top: 7px;
+  left: 9px;
+  width: 46px;
+  height: 108px;
+  border-radius: 56px 12px 12px 20px / 54px 12px 12px 18px;
+  border-left: 4.5px solid rgba(255, 255, 255, 0.4);
+  border-top: 3px solid rgba(255, 255, 255, 0.34);
+  filter: blur(0.8px);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.75) 60%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.75) 60%, rgba(0, 0, 0, 0) 100%);
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* Back-half glass rim resting precisely on the concentric 142x32 seat */
+.inc-dome-back-rim {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 32px;
+  border-radius: 50%;
+  border-top: 1.5px solid rgba(220, 240, 255, 0.24);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.inc-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 3;
+}
+
+.inc-energy-glow {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 96px;
+  height: 82px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--pod-glow-soft) 0%, transparent 72%);
+  filter: blur(5px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Rising incubation energy motes inside the glass canister */
+.inc-motes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.inc-motes .mote {
+  position: absolute;
+  bottom: 20px;
+  border-radius: 50%;
+  background: var(--pod-glow);
+  box-shadow: 0 0 6px var(--pod-glow);
+  opacity: 0;
+  animation: incMoteRise 3.2s linear infinite;
+}
+
+.inc-motes .m1 { width: 4px; height: 4px; left: 24%; animation-delay: 0s; animation-duration: 2.8s; }
+.inc-motes .m2 { width: 5px; height: 5px; left: 38%; animation-delay: 0.9s; animation-duration: 3.4s; }
+.inc-motes .m3 { width: 3px; height: 3px; left: 54%; animation-delay: 1.6s; animation-duration: 2.6s; }
+.inc-motes .m4 { width: 5px; height: 5px; left: 68%; animation-delay: 0.4s; animation-duration: 3.1s; }
+.inc-motes .m5 { width: 4px; height: 4px; left: 76%; animation-delay: 2.1s; animation-duration: 3.6s; }
+
+.inc-egg-stage {
+  position: relative;
+  z-index: 5;
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.egg-sprite {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 7px rgba(0, 0, 0, 0.58)) drop-shadow(0 0 11px var(--pod-glow-soft));
+}
+
+.incubator-card.active-pod .egg-sprite {
+  animation: eggFloat 2.8s ease-in-out infinite;
+}
+
+.incubator-card.ready .egg-sprite {
+  filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 15px rgba(253, 224, 71, 0.95));
+  animation: wobble 0.6s ease-in-out infinite;
+}
+
+.inc-empty-reticle {
+  width: 42px;
+  height: 50px;
+  margin-bottom: 34px;
+  border-radius: 50% 50% 46% 46% / 60% 60% 40% 40%;
+  border: 2px dashed rgba(148, 163, 184, 0.34);
+  z-index: 3;
+}
+
+/* True 3D Elliptical Perspective Cylindrical Base Pedestal (exact concentric seat: margin-top = -(17 + 16) = -33px) */
+.inc-dome-pedestal {
+  position: relative;
+  z-index: 3;
+  width: 146px;
+  margin-top: -33px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Tilted Elliptical Top Cradle Plate (146x34 -> 2px metallic bezel cradling the 142x32 canister rim!) */
+.inc-pedestal-top {
+  position: relative;
+  z-index: 5;
+  width: 146px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #0c121c;
+  background:
+    radial-gradient(ellipse 88% 88% at 50% 50%, #142030 0%, #243348 76%, #5f728d 92%, #344359 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.34),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.58);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Concentric Glowing Elliptical Energy Ring cradling the egg inside the canister */
+.inc-pedestal-ring {
+  width: 102px;
+  height: 19px;
+  border-radius: 50%;
+  border: 2.5px solid var(--pod-glow);
+  background: radial-gradient(ellipse, var(--pod-glow-soft) 0%, rgba(10, 20, 34, 0.65) 75%);
+  box-shadow:
+    0 0 12px var(--pod-glow),
+    inset 0 0 8px var(--pod-glow);
+}
+
+.pedestal-empty .inc-pedestal-ring {
+  border-color: rgba(100, 116, 139, 0.45);
+  background: rgba(15, 23, 42, 0.5);
+  box-shadow: none;
+}
+
+/* Curved 3D Metallic Cylindrical Skirt dropping vertically from the exact equator of .inc-pedestal-top */
+.inc-pedestal-skirt {
+  position: relative;
+  z-index: 4;
+  width: 146px;
+  height: 29px;
+  margin-top: -17px;
+  border-radius: 0 0 73px 73px / 0 0 17px 17px;
+  border: 2px solid #0b1018;
+  border-top: none;
+  background:
+    linear-gradient(
+      90deg,
+      #273244 0%,
+      #596b85 18%,
+      #8499b8 30%,
+      #4a5b74 52%,
+      #2b3648 80%,
+      #18202e 100%
+    );
+  box-shadow:
+    inset 0 -4px 6px rgba(0, 0, 0, 0.48),
+    0 4px 8px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+/* Glowing curved energy collar tracing the exact 73x17 elliptical cylinder rim */
+.inc-pedestal-band {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: 5px;
+  height: 17px;
+  border-radius: 0 0 73px 73px / 0 0 17px 17px;
+  border-bottom: 3px solid var(--pod-glow);
+  box-shadow: 0 2px 8px var(--pod-glow);
+  opacity: 0.92;
+}
+
+.pedestal-empty .inc-pedestal-band {
+  border-bottom-color: #475569;
+  box-shadow: none;
+  opacity: 0.45;
+}
+
+/* Elliptical Perspective Cast Shadow on the Lab Deck */
+.inc-floor-shadow {
+  width: 142px;
+  height: 12px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.62) 0%, var(--pod-glow-soft) 55%, transparent 78%);
+  filter: blur(2px);
+  z-index: 1;
+}
+
+/* Bottom Sculpted Telemetry Console */
+.inc-base {
+  width: 100%;
+  margin-top: 4px;
+  padding: 9px 10px 8px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(15, 23, 38, 0.72) 0%, rgba(10, 15, 25, 0.88) 100%);
+  border: 1.5px solid rgba(100, 116, 139, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #f1f5f9;
+}
+
+.inc-egg-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.inc-pct-readout {
+  font-family: 'Consolas', monospace;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--pod-glow);
+}
+
+.inc-progress-track {
+  width: 100%;
+  height: 9px;
+  border-radius: 99px;
+  background: #0b1019;
+  border: 1.5px solid #334155;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.inc-progress-fill {
+  height: 100%;
+  border-radius: 99px;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.24) 0px,
+      rgba(255, 255, 255, 0.24) 5px,
+      transparent 5px,
+      transparent 10px
+    ),
+    linear-gradient(90deg, var(--pod-core) 0%, var(--pod-glow) 100%);
+  box-shadow: 0 0 8px var(--pod-glow);
+  transition: width 0.25s ease;
+}
+
+.inc-steps-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #94a3b8;
+  font-family: 'Consolas', monospace;
+}
+
+.inc-status-pill {
+  margin-top: 2px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: rgba(30, 41, 59, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.btn-hatch-ready {
+  margin-top: 2px;
+  padding: 7px 12px;
+  border-radius: 7px;
+  border: 2px solid #854d0e;
+  background: linear-gradient(180deg, #fef08a 0%, #facc15 49%, #eab308 50%, #ca8a04 100%);
+  color: #291800;
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 0 12px rgba(250, 204, 21, 0.55);
+  transition: transform 0.08s ease, filter 0.1s ease;
+}
+
+.btn-hatch-ready:hover { filter: brightness(1.06); }
+.btn-hatch-ready:active { transform: translateY(1px); }
+
+@keyframes incLedPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes eggFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes incMoteRise {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  18% { opacity: 0.85; }
+  80% { opacity: 0.55; }
+  100% { transform: translateY(-92px) scale(1.1); opacity: 0; }
+}
 
 /* DS SEGMENTED PROGRESS BARS */
 .progress-track {
@@ -1118,6 +1713,55 @@ select, .search-input {
 .dot-desk { background: #22c55e; }
 .dot-team { background: #dc2626; }
 .dot-evo { background: #f59e0b; }
+.dot-title { background: #8b5cf6; }
+
+.summary-title-ribbon {
+  width: 100%;
+  padding: 5px 8px;
+  border-radius: 3px;
+  border: 1.5px solid var(--tcol, #d97706);
+  background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+  box-shadow: inset 3px 0 0 var(--tcol, #d97706);
+  text-align: left;
+}
+
+.summary-title-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: #1e293b;
+}
+
+.title-ribbon-tag {
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: var(--tcol, #d97706);
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.summary-title-bonus {
+  margin-top: 2px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--tcol, #b45309);
+}
+
+.title-pill-inline {
+  display: inline-block;
+  margin: 2px 0;
+  padding: 1px 6px;
+  border-radius: 2px;
+  background: var(--tcol, #d97706);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+}
 
 .pc-tile-shiny { position: absolute; top: 1px; right: 3px; font-size: 11px; font-weight: 900; color: #d91c34; }
 
@@ -1304,11 +1948,14 @@ select, .search-input {
 @media (max-width: 980px) {
   .training-split,
   .pc-split,
-  .dex-split {
+  .dex-split,
+  .bag-interior,
+  .casino-split {
     grid-template-columns: 1fr;
   }
   .pc-summary-pane,
-  .dex-detail-pane {
+  .dex-detail-pane,
+  .bag-detail-pane {
     position: static;
   }
 }
@@ -1425,6 +2072,113 @@ select, .search-input {
 
 .dex-detail-body { padding: 11px 12px; display: flex; flex-direction: column; gap: 9px; }
 
+.dex-genus-sub {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: rgba(255, 240, 242, 0.9);
+  text-transform: none;
+  letter-spacing: 0.2px;
+  margin-top: 1px;
+}
+
+.dex-gen-pill {
+  padding: 2px 6px;
+  background: rgba(24, 6, 10, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+.dex-specs-row {
+  display: grid;
+  grid-template-columns: 1fr 82px;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.dex-specs-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.dex-metric-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  background: var(--card-inner);
+  border: 1.5px solid #9db0c4;
+  padding: 5px 7px;
+}
+
+.dex-metric {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.dex-metric span {
+  color: var(--muted);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 9.5px;
+}
+
+.dex-metric strong {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.dex-metric strong small {
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 10px;
+}
+
+.dex-footprint-box {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid #5c3a21;
+  background: linear-gradient(180deg, #faf1dc 0%, #ede0c0 100%);
+  box-shadow: inset 0 0 0 1.5px #fffaf0;
+  overflow: hidden;
+}
+
+.dex-fp-label {
+  padding: 2px 4px;
+  background: #6b4226;
+  color: #fef3c7;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-align: center;
+}
+
+.dex-fp-well {
+  flex: 1;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+}
+
+.dex-fp-well img {
+  max-width: 44px;
+  max-height: 44px;
+  object-fit: contain;
+  image-rendering: auto;
+}
+
+.dex-fp-none {
+  font-size: 10px;
+  font-weight: 700;
+  color: #8c7051;
+}
+
 /* Authentic DS Double-Border Dialogue Frame */
 .dex-flavor {
   background: #ffffff;
@@ -1434,6 +2188,1724 @@ select, .search-input {
   font-size: 12px;
   line-height: 1.42;
   color: #253040;
+}
+
+/* ==========================================================================
+   SAC POKÉMON — AUTHENTIC GEN 4/5 TRAINER BAG (LEATHER, CANVAS & BRASS ZIP)
+   ========================================================================== */
+.bag-chassis {
+  --bag-accent: #c82e25;
+  --bag-accent-hi: #e04237;
+  --bag-accent-lo: #8f1812;
+  --bag-accent-soft: #fde8e6;
+
+  position: relative;
+  border-radius: 10px;
+  border: 3px solid #3f1f0d;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(90, 44, 16, 0.08) 0px,
+      rgba(90, 44, 16, 0.08) 2px,
+      transparent 2px,
+      transparent 6px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 232, 196, 0.14) 0px,
+      rgba(255, 232, 196, 0.14) 2px,
+      transparent 2px,
+      transparent 6px
+    ),
+    linear-gradient(180deg, #b6753b 0%, #985a27 48%, #7f461c 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 228, 185, 0.4),
+    inset 0 -3px 0 rgba(48, 22, 7, 0.55),
+    0 5px 0 rgba(36, 17, 6, 0.28),
+    0 10px 22px rgba(26, 16, 8, 0.22);
+  padding: 12px;
+  overflow: hidden;
+}
+
+/* Stitched leather inner frame seam */
+.bag-chassis::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1.5px dashed rgba(252, 227, 186, 0.42);
+  border-radius: 7px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bag-chassis[data-pocket="all"] {
+  --bag-accent: #c82e25;
+  --bag-accent-hi: #df4339;
+  --bag-accent-lo: #8f1812;
+  --bag-accent-soft: #fdeae8;
+}
+.bag-chassis[data-pocket="evo"] {
+  --bag-accent: #c97210;
+  --bag-accent-hi: #e08a24;
+  --bag-accent-lo: #8c4a05;
+  --bag-accent-soft: #fef3dc;
+}
+.bag-chassis[data-pocket="training"] {
+  --bag-accent: #1e874d;
+  --bag-accent-hi: #2da562;
+  --bag-accent-lo: #125c33;
+  --bag-accent-soft: #e3f7ec;
+}
+.bag-chassis[data-pocket="eggs"] {
+  --bag-accent: #226fc4;
+  --bag-accent-hi: #3487de;
+  --bag-accent-lo: #154a8a;
+  --bag-accent-soft: #e4f0fd;
+}
+.bag-chassis[data-pocket="key"] {
+  --bag-accent: #7238b8;
+  --bag-accent-hi: #8a4fd4;
+  --bag-accent-lo: #4b1e82;
+  --bag-accent-soft: #f2e8fd;
+}
+
+/* Top Stitched Canvas & Leather Flap Header */
+.bag-flap-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: 7px 7px 5px 5px;
+  border: 2px solid #3c180a;
+  background:
+    radial-gradient(circle at 12px 12px, #f7d27a 2.2px, #6e450b 3.4px, transparent 4px),
+    radial-gradient(circle at calc(100% - 12px) 12px, #f7d27a 2.2px, #6e450b 3.4px, transparent 4px),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.065) 0px,
+      rgba(255, 255, 255, 0.065) 5px,
+      transparent 5px,
+      transparent 10px
+    ),
+    linear-gradient(180deg, var(--bag-accent-hi) 0%, var(--bag-accent) 52%, var(--bag-accent-lo) 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.25),
+    0 3px 6px rgba(32, 14, 5, 0.35);
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.bag-flap-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 280px;
+}
+
+.bag-emblem-wrap {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.08) 0 2px, transparent 2px 4px),
+    radial-gradient(circle at 50% 42%, #fff5dc 0%, #e6c68e 100%);
+  border: 2px solid #4a240e;
+  box-shadow: inset 0 2px 5px rgba(74, 36, 14, 0.28), 0 2px 0 rgba(0, 0, 0, 0.28);
+}
+
+.bag-hero-svg {
+  width: 56px;
+  height: 56px;
+  filter: drop-shadow(0 2px 2px rgba(40, 16, 6, 0.32));
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bag-chassis.pocket-pop .bag-hero-svg {
+  transform: scale(1.09) rotate(-4deg);
+}
+
+.bag-kicker {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  background: rgba(24, 12, 6, 0.42);
+  border: 1px solid rgba(255, 232, 185, 0.5);
+  color: #fde6b0;
+  margin-bottom: 3px;
+}
+
+.bag-title-block h2 {
+  font-size: 19px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  text-shadow: 1px 2px 0 rgba(0, 0, 0, 0.38);
+}
+
+.bag-sub {
+  font-size: 11.5px;
+  color: rgba(255, 248, 236, 0.92);
+  margin-top: 2px;
+}
+
+.bag-flap-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.bag-pocket-counter {
+  padding: 4px 10px;
+  background: #2b1609;
+  border: 2px solid #f0cb83;
+  color: #fff3d6;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  font-family: 'Consolas', monospace;
+}
+
+.bag-empty-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff7e6;
+  background: rgba(28, 13, 5, 0.38);
+  border: 1px solid rgba(255, 232, 192, 0.4);
+  padding: 3px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+/* Zippered Fabric Pocket Tabs */
+.bag-pockets-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 0 4px;
+}
+
+.bag-pocket-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px 8px;
+  border-radius: 7px 7px 0 0;
+  border: 2px solid #45220e;
+  border-bottom: none;
+  background:
+    repeating-linear-gradient(90deg, rgba(110, 62, 24, 0.07) 0 3px, transparent 3px 6px),
+    linear-gradient(180deg, #ebd6ae 0%, #d9ba85 100%);
+  color: #3d1e0c;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  box-shadow: inset 0 2px 0 rgba(255, 249, 235, 0.7);
+  transition: transform 0.08s ease, filter 0.1s ease;
+}
+
+.bag-pocket-tab:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.bag-pocket-tab.active {
+  background:
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.07) 0 4px, transparent 4px 8px),
+    linear-gradient(180deg, var(--bag-accent-hi) 0%, var(--bag-accent) 100%);
+  color: #ffffff;
+  border-color: #2f1408;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  transform: translateY(1px);
+}
+
+.pocket-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  border: 1.5px solid #2c1408;
+  flex-shrink: 0;
+}
+.pocket-dot.dot-all { background: #ef4444; }
+.pocket-dot.dot-evo { background: #f59e0b; }
+.pocket-dot.dot-training { background: #22c55e; }
+.pocket-dot.dot-eggs { background: #38bdf8; }
+.pocket-dot.dot-key { background: #a855f7; }
+
+.pocket-count {
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: rgba(45, 22, 9, 0.18);
+  font-size: 10px;
+  font-family: 'Consolas', monospace;
+}
+
+.bag-pocket-tab.active .pocket-count {
+  background: rgba(20, 9, 4, 0.35);
+  color: #fef3c7;
+}
+
+/* Authentic Metallic Brass Zipper Track */
+.bag-zipper-bar {
+  position: relative;
+  z-index: 3;
+  height: 12px;
+  border: 2px solid #381b0a;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #523017 0%, #3a1f0d 100%);
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  margin-bottom: 10px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.65), 0 2px 0 rgba(40, 18, 6, 0.35);
+}
+
+.bag-zipper-teeth {
+  width: 100%;
+  height: 6px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #f6d57a 0px,
+      #c9962b 4px,
+      #3a1f0d 4px,
+      #3a1f0d 8px
+    );
+  opacity: 0.92;
+}
+
+.bag-zipper-pull {
+  position: absolute;
+  right: 26px;
+  width: 24px;
+  height: 11px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #fff1b8 0%, #eab646 50%, #a87214 100%);
+  border: 1.5px solid #4a2a04;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.45);
+}
+
+.bag-zipper-pull::after {
+  content: '';
+  position: absolute;
+  right: 3px;
+  top: 2px;
+  width: 6px;
+  height: 4px;
+  border-radius: 1px;
+  background: #4a2a04;
+}
+
+/* Split Interior: Lined Canvas List + Stitched Pocket Detail */
+.bag-interior {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 358px;
+  gap: 12px;
+  align-items: start;
+}
+
+/* Left Pocket: Cream Woven Canvas Lined Notebook */
+.bag-list-pane {
+  border: 3px solid #4a2511;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fbf5e4;
+  box-shadow: inset 0 0 0 2px #e5d2aa, 0 3px 0 rgba(40, 18, 6, 0.35);
+}
+
+.bag-list-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0 4px, transparent 4px 8px),
+    linear-gradient(180deg, #63381c 0%, #4b2812 100%);
+  border-bottom: 2px solid #351a0a;
+}
+
+.bag-search-input {
+  width: 205px;
+  max-width: 62%;
+  padding: 4px 8px;
+  border: 2px solid #2b1408;
+  border-radius: 3px;
+  background: #fffaf0;
+  color: #2c180a;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.bag-search-input:focus {
+  outline: none;
+  border-color: #f5c542;
+}
+
+.bag-list-meta {
+  font-size: 11px;
+  font-weight: 800;
+  color: #f7dfc0;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.bag-items-list {
+  max-height: 452px;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 23px,
+      rgba(166, 130, 76, 0.14) 23px,
+      rgba(166, 130, 76, 0.14) 24px
+    ),
+    linear-gradient(180deg, #fcf7e8 0%, #f5ebd2 100%);
+  box-shadow: inset 0 3px 8px rgba(74, 42, 16, 0.14);
+}
+
+.bag-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px 6px 8px;
+  border: 2px solid #cbb384;
+  border-left: 5px solid #9c7a49;
+  border-radius: 4px;
+  background: rgba(255, 252, 244, 0.88);
+  cursor: pointer;
+  transition: background 0.08s ease, border-color 0.08s ease, transform 0.06s ease;
+}
+
+.bag-row:hover {
+  background: #ffffff;
+  border-color: var(--bag-accent);
+  border-left-color: var(--bag-accent);
+}
+
+.bag-row.selected {
+  background: #fffdf5;
+  border-color: var(--bag-accent);
+  border-left: 6px solid var(--bag-accent);
+  box-shadow: inset 0 0 0 1.5px var(--bag-accent-soft), 0 2px 0 rgba(74, 37, 17, 0.16);
+}
+
+.bag-row.is-zero {
+  opacity: 0.54;
+  background: rgba(242, 232, 208, 0.6);
+}
+
+.bag-row-pointer {
+  width: 11px;
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--bag-accent);
+  text-align: center;
+  flex-shrink: 0;
+  opacity: 0;
+}
+
+.bag-row.selected .bag-row-pointer {
+  opacity: 1;
+}
+
+.bag-row-icon-well {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #eadbb8 100%);
+  border: 1.5px solid #ad8e5d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bag-row-icon-well img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  image-rendering: auto;
+}
+
+.bag-row-icon-well img.is-pixel-icon {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.bag-row-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.bag-row-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: #2b180b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bag-row-sub {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 1px;
+  font-size: 10.5px;
+  color: #705336;
+  font-weight: 700;
+}
+
+.bag-ready-pill {
+  padding: 0 5px;
+  border-radius: 2px;
+  background: #dcfce7;
+  border: 1px solid #16a34a;
+  color: #14532d;
+  font-size: 9.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.bag-row-qty {
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: #ede0c4;
+  border: 1.5px solid #a68551;
+  color: #2f1a0a;
+  font-size: 12px;
+  font-weight: 800;
+  font-family: 'Consolas', monospace;
+  flex-shrink: 0;
+}
+
+.bag-row.selected .bag-row-qty {
+  background: var(--bag-accent);
+  border-color: var(--bag-accent-lo);
+  color: #ffffff;
+}
+
+.bag-empty-state {
+  padding: 36px 16px;
+  text-align: center;
+  color: #6b4e31;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+/* Right Pocket: Stitched Leather Inspection & Use Panel */
+.bag-detail-pane {
+  border: 3px solid #4a2511;
+  border-radius: 6px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fcf6e6 0%, #f1e3c4 100%);
+  box-shadow: inset 0 0 0 2px #fffaf0, 0 3px 0 rgba(40, 18, 6, 0.35);
+  position: sticky;
+  top: 0;
+}
+
+.bag-detail-empty {
+  padding: 46px 18px;
+  text-align: center;
+  color: #705336;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.bag-detail-head {
+  padding: 8px 12px;
+  background:
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.08) 0 4px, transparent 4px 8px),
+    linear-gradient(180deg, var(--bag-accent-hi) 0%, var(--bag-accent) 100%);
+  border-bottom: 2px solid #3c1a0a;
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.bag-detail-head strong {
+  font-size: 13.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+.bag-detail-qty-pill {
+  padding: 2px 7px;
+  background: rgba(24, 10, 4, 0.38);
+  border: 1px solid rgba(255, 240, 200, 0.55);
+  font-size: 11px;
+  font-weight: 800;
+  font-family: 'Consolas', monospace;
+}
+
+/* Woven Sage/Cream Inspection Mat Pedestal (DS Bag Bottom Screen vibe) */
+.bag-detail-stage {
+  position: relative;
+  height: 118px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 12px 12px, #d9a74a 2px, #5e3a0a 3px, transparent 3.5px),
+    radial-gradient(circle at calc(100% - 12px) 12px, #d9a74a 2px, #5e3a0a 3px, transparent 3.5px),
+    radial-gradient(circle at 12px calc(100% - 12px), #d9a74a 2px, #5e3a0a 3px, transparent 3.5px),
+    radial-gradient(circle at calc(100% - 12px) calc(100% - 12px), #d9a74a 2px, #5e3a0a 3px, transparent 3.5px),
+    radial-gradient(ellipse 58px 14px at 50% 94px, rgba(48, 28, 12, 0.22) 0%, transparent 72%),
+    repeating-linear-gradient(45deg, rgba(64, 96, 56, 0.06) 0 4px, transparent 4px 8px),
+    repeating-linear-gradient(-45deg, rgba(64, 96, 56, 0.06) 0 4px, transparent 4px 8px),
+    radial-gradient(circle at 50% 45%, #f4f7e8 0%, #dce6c8 100%);
+  border-bottom: 2px solid #4a2511;
+  box-shadow: inset 0 4px 10px rgba(45, 58, 32, 0.2);
+}
+
+.bag-detail-stage img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  image-rendering: auto;
+  filter: drop-shadow(0 4px 4px rgba(32, 20, 8, 0.28));
+}
+
+.bag-detail-stage img.is-pixel-icon {
+  width: 58px;
+  height: 58px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.bag-detail-cat {
+  position: absolute;
+  bottom: 6px;
+  left: 8px;
+  padding: 1px 6px;
+  background: rgba(45, 22, 9, 0.78);
+  color: #fef3c7;
+  font-size: 9.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.bag-detail-body {
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Authentic DS Double-Frame Item Description Box */
+.bag-desc-box {
+  background: #ffffff;
+  border: 2px solid #4a2511;
+  box-shadow: inset 0 0 0 2px #e6d5b2;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.42;
+  color: #2b180b;
+  font-weight: 600;
+}
+
+.bag-action-section {
+  background: rgba(255, 251, 240, 0.85);
+  border: 2px solid #bda06e;
+  border-radius: 4px;
+  padding: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.bag-action-title {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #5c3317;
+}
+
+.bag-compat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.bag-compat-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 7px;
+  background: #ffffff;
+  border: 1.5px solid #cbb384;
+  border-radius: 3px;
+}
+
+.bag-compat-row.ready {
+  border-color: #16a34a;
+  background: #f0fdf4;
+}
+
+.bag-compat-row img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.bag-compat-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.bag-compat-name {
+  font-size: 12px;
+  font-weight: 800;
+  color: #1e293b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bag-species-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.bag-species-pill {
+  padding: 2px 6px;
+  background: #efe2c4;
+  border: 1px solid #b89864;
+  color: #3d220e;
+  font-size: 10.5px;
+  font-weight: 700;
+  border-radius: 2px;
+}
+
+.bag-target-select {
+  width: 100%;
+  background: #ffffff;
+  border: 2px solid #4a2511;
+  color: #2b180b;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 8px;
+}
+
+/* ==========================================================================
+   UNIVERSAL SHOP RESERVATION LOCK (CADENAS DE RÉSERVATION)
+   ========================================================================== */
+.daily-card.is-reserved,
+.item-card.is-reserved,
+.casino-prize-card.is-reserved {
+  border-color: #b45309 !important;
+  background: linear-gradient(180deg, #fffdf0 0%, #fef3c7 100%) !important;
+  box-shadow: inset 0 0 0 2px #fde68a, 3px 3px 0 rgba(146, 64, 14, 0.22) !important;
+}
+
+.shop-card-actions {
+  display: flex;
+  gap: 5px;
+  align-items: stretch;
+}
+
+.shop-card-actions > button:first-child {
+  flex: 1;
+}
+
+.btn-reserve-lock {
+  width: 34px;
+  flex-shrink: 0;
+  padding: 0;
+  border-radius: 4px;
+  border: 2px solid #6b7d94;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 50%, #dce4ee 100%);
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 #ffffff, 0 2px 0 #6b7d94;
+  transition: transform 0.06s ease, filter 0.08s ease;
+}
+
+.btn-reserve-lock svg {
+  width: 15px;
+  height: 15px;
+}
+
+.btn-reserve-lock:hover:not(:disabled) {
+  border-color: #b45309;
+  color: #b45309;
+}
+
+.btn-reserve-lock.active {
+  border-color: #78350f;
+  background: linear-gradient(180deg, #fde047 0%, #f59e0b 52%, #d97706 100%);
+  color: #2e1500;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 2px 0 #78350f;
+}
+
+.btn-reserve-lock:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.btn-reserve-lock:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.reserved-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 5px;
+  background: #f59e0b;
+  border: 1px solid #78350f;
+  color: #291300;
+  font-size: 9px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* ==========================================================================
+   CASINO DE VOILAROC — TEXTURED RETRO ARCADE CABINET & SINNOH NIGHT STAGE
+   ========================================================================== */
+.voilaroc-marquee {
+  position: relative;
+  border-radius: 5px;
+  border: 3px solid #2c0b1e;
+  background:
+    repeating-linear-gradient(-45deg, rgba(255, 220, 240, 0.06) 0 5px, transparent 5px 10px),
+    linear-gradient(180deg, #8a164d 0%, #5c0d35 50%, #360722 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 200, 230, 0.32),
+    0 4px 0 rgba(36, 8, 24, 0.32);
+  margin-bottom: 12px;
+  overflow: hidden;
+  color: #ffffff;
+}
+
+.voilaroc-bulbs {
+  height: 10px;
+  background:
+    radial-gradient(circle 3.5px at 8px 5px, #fff7c2 0%, #facc15 55%, #854d0e 85%, transparent 100%) 0 0 / 18px 10px repeat-x,
+    linear-gradient(180deg, #3b1322 0%, #1c0711 100%);
+  border-bottom: 1px solid #1c0711;
+  animation: voilarocBulbChase 1s steps(2) infinite;
+}
+
+@keyframes voilarocBulbChase {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 9px 0, 0 0; }
+}
+
+.voilaroc-marquee-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+}
+
+.voilaroc-marquee-content h2 {
+  font-size: 19px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  text-shadow: 2px 2px 0 #260516;
+}
+
+.led-counter-box {
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0 2px, transparent 2px 4px),
+    #0e1015;
+  border: 2px solid #d9a036;
+  border-radius: 3px;
+  padding: 5px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  box-shadow: inset 0 3px 7px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.led-label {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #f4a4c4;
+}
+
+.led-digits {
+  font-family: 'Consolas', monospace;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #fde047;
+  text-shadow: 0 0 6px rgba(250, 204, 21, 0.65);
+}
+
+.casino-split {
+  display: grid;
+  grid-template-columns: 1fr 312px;
+  gap: 14px;
+  align-items: start;
+}
+
+/* Authentic Veilstone Game Corner Orange & Gold Slot Machine Cabinet */
+.voilaroc-cabinet {
+  position: relative;
+  border-radius: 6px;
+  border: 3px solid #2b1100;
+  padding: 6px;
+  background: linear-gradient(180deg, #e5e7eb 0%, #cbd5e1 100%);
+  box-shadow:
+    inset 0 2px 0 #ffffff,
+    0 5px 0 rgba(43, 17, 0, 0.28),
+    0 10px 20px rgba(15, 20, 30, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* TOP CABINET: Vibrant Tangerine-Orange & Burnt-Amber Veilstone Plate */
+.voilaroc-top-screen {
+  border: 3px solid #2b1100;
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 235, 190, 0.08) 0px,
+      rgba(255, 235, 190, 0.08) 3px,
+      transparent 3px,
+      transparent 9px
+    ),
+    linear-gradient(180deg, #ff7a14 0%, #f56200 54%, #d94a00 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 210, 140, 0.65),
+    inset 0 -3px 0 rgba(130, 38, 0, 0.65);
+  overflow: hidden;
+}
+
+/* Authentic Royal-Blue Top Controls Hint Bar */
+.slot-blue-hintbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  background: linear-gradient(180deg, #1d5be0 0%, #1240ad 55%, #0c2e82 100%);
+  border-bottom: 3px solid #2b1100;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  text-shadow: 1px 1px 0 #07194a;
+}
+
+.slot-blue-hintbar strong {
+  color: #fde047;
+}
+
+/* Orange Mechanical Reels Housing + 5 Colored Horizontal Capsule Lamps */
+.slot-reels-housing {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  gap: 6px;
+  align-items: start;
+  padding: 10px 8px 6px;
+}
+
+.payline-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  height: 174px;
+  padding: 6px 0;
+}
+
+/* Authentic Horizontal Colored Capsule Payline Lamps (Yellow / Green / Blue / Green / Yellow) */
+.pl-lamp {
+  position: relative;
+  width: 32px;
+  height: 13px;
+  border-radius: 4px;
+  border: 2px solid #2b1100;
+  background: #3b2210;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 2px 0 rgba(120, 38, 0, 0.65);
+  opacity: 0.45;
+  transition: opacity 0.12s ease, box-shadow 0.12s ease;
+}
+
+.pl-lamp.active { opacity: 1; }
+
+.pl-lamp.lamp-yellow.active {
+  background: linear-gradient(180deg, #fef9c3 0%, #facc15 50%, #ca8a04 100%);
+  box-shadow: inset 0 2px 0 #ffffff, 0 0 8px rgba(250, 204, 21, 0.85);
+}
+
+.pl-lamp.lamp-green.active {
+  background: linear-gradient(180deg, #bbf7d0 0%, #22c55e 50%, #15803d 100%);
+  box-shadow: inset 0 2px 0 #ffffff, 0 0 8px rgba(34, 197, 94, 0.85);
+}
+
+.pl-lamp.lamp-blue.active {
+  background: linear-gradient(180deg, #bfdbfe 0%, #3b82f6 50%, #1d4ed8 100%);
+  box-shadow: inset 0 2px 0 #ffffff, 0 0 8px rgba(59, 130, 246, 0.85);
+}
+
+.pl-lamp.win-hit {
+  border-color: #ffffff;
+  box-shadow: 0 0 14px #ffffff, 0 0 10px #fde047 !important;
+  animation: ledWinFlash 0.25s steps(2) infinite;
+}
+
+.slot-reels-column-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 3 Pure White Mechanical Reels — ZERO center line crossing icons! */
+.slot-reels-window {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  background: #2b1100;
+  border: 3px solid #2b1100;
+  border-radius: 3px 3px 0 0;
+  padding: 4px;
+  box-shadow: 0 2px 0 rgba(255, 195, 110, 0.55);
+}
+
+.slot-reel {
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(3, 56px);
+  border-radius: 1px;
+  border: 1.5px solid #475569;
+  background: linear-gradient(
+    180deg,
+    #94a3b8 0%,
+    #e2e8f0 10%,
+    #ffffff 28%,
+    #ffffff 72%,
+    #e2e8f0 90%,
+    #94a3b8 100%
+  );
+  overflow: hidden;
+  box-shadow:
+    inset 0 12px 10px -8px rgba(15, 23, 42, 0.6),
+    inset 0 -12px 10px -8px rgba(15, 23, 42, 0.6);
+}
+
+.slot-reel.spinning .reel-cell {
+  filter: blur(1.2px);
+  animation: reelBlurTick 0.09s linear infinite;
+}
+
+.slot-reel.locked-snap {
+  animation: reelLockBounce 0.18s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+@keyframes reelBlurTick {
+  0% { transform: translateY(-4px); }
+  100% { transform: translateY(4px); }
+}
+
+@keyframes reelLockBounce {
+  0% { transform: translateY(5px); }
+  55% { transform: translateY(-2px); }
+  100% { transform: translateY(0); }
+}
+
+.reel-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.reel-cell.win-cell {
+  background: radial-gradient(circle, rgba(254, 240, 138, 0.85) 0%, rgba(250, 204, 21, 0.25) 75%);
+  box-shadow: inset 0 0 0 2.5px #e11d1d;
+  animation: winCellPulse 0.4s ease-in-out infinite alternate;
+}
+
+@keyframes winCellPulse {
+  0% { filter: brightness(1); }
+  100% { filter: brightness(1.16); }
+}
+
+/* Legit Crisp Slot Symbols */
+.slot-sym {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.slot-sym img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  image-rendering: auto;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2));
+}
+
+.slot-sym img.is-wide-sym {
+  width: 64px;
+  height: 44px;
+}
+
+.slot-sym img.is-galactic {
+  width: 36px;
+  height: 44px;
+}
+
+.slot-sym img.is-pika {
+  width: 44px;
+  height: 44px;
+  image-rendering: pixelated;
+}
+
+/* 3 Iconic Orange-Gold Beveled Funnel Plates holding the Sky-Blue Y / B / A Buttons */
+.slot-funnel-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-top: -1px;
+}
+
+.slot-funnel-plate {
+  position: relative;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #ff9924 0%, #f06d05 60%, #c94800 100%);
+  border: 2.5px solid #2b1100;
+  border-top: 2px solid #2b1100;
+  clip-path: polygon(0 0, 100% 0, 84% 100%, 16% 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 232, 170, 0.65);
+}
+
+.ds-stop-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2.5px solid #163052;
+  background: radial-gradient(circle at 34% 28%, #bae6fd 0%, #38bdf8 52%, #0284c7 100%);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 1px 1px 0 #0c4a6e;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.65), 0 2px 0 #163052;
+  transition: transform 0.06s ease, filter 0.08s ease;
+}
+
+.ds-stop-btn:hover:not(:disabled) { filter: brightness(1.1); }
+.ds-stop-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+.ds-stop-btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+.ds-stop-btn.hint-glow {
+  border-color: #fde047;
+  background: radial-gradient(circle at 34% 28%, #fef9c3 0%, #facc15 55%, #d97706 100%);
+  color: #3a1a00;
+  text-shadow: none;
+  box-shadow: 0 0 12px #fde047;
+  animation: hintBtnPulse 0.48s ease-in-out infinite alternate;
+}
+
+.ds-stop-btn.hint-danger {
+  border-color: #fecaca;
+  background: radial-gradient(circle at 34% 28%, #fca5a5 0%, #ef4444 55%, #991b1b 100%);
+  box-shadow: 0 0 12px #ef4444;
+}
+
+@keyframes hintBtnPulse {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.12); }
+}
+
+/* Bottom Console of Top Cabinet: CREDIT & PAYOUT LEDs + Launch Trigger */
+.slot-bottom-console {
+  padding: 6px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: linear-gradient(180deg, rgba(168, 52, 0, 0.25) 0%, rgba(120, 32, 0, 0.42) 100%);
+  border-top: 2px solid rgba(43, 17, 0, 0.35);
+}
+
+.slot-leds-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+.slot-mini-led {
+  background: #0b111c;
+  border: 2.5px solid #facc15;
+  border-radius: 5px;
+  padding: 3px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 112px;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.9), 0 2px 0 #2b1100;
+}
+
+.slot-mini-led span {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: #fde047;
+}
+
+.slot-mini-led strong {
+  font-family: 'Consolas', monospace;
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #38bdf8;
+  text-shadow: 0 0 6px rgba(56, 189, 248, 0.8);
+}
+
+.slot-mini-led.led-win strong {
+  color: #60a5fa;
+}
+
+.slot-mini-led.led-win.flashing strong {
+  color: #fde047;
+  text-shadow: 0 0 8px #fde047;
+  animation: ledWinFlash 0.3s steps(2) 6;
+}
+
+@keyframes ledWinFlash {
+  0% { opacity: 1; }
+  100% { opacity: 0.4; }
+}
+
+.slot-action-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 7px;
+}
+
+.slot-auto-btn {
+  padding: 8px 11px;
+  border-radius: 5px;
+  border: 2.5px solid #2b1100;
+  background: linear-gradient(180deg, #334155 0%, #1e293b 50%, #0f172a 100%);
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 3px 0 #2b1100;
+  white-space: nowrap;
+}
+.slot-auto-btn:hover { filter: brightness(1.1); }
+.slot-auto-btn:active { transform: translateY(2px); box-shadow: none; }
+.slot-auto-btn.active {
+  background: linear-gradient(180deg, #4ade80 0%, #16a34a 50%, #15803d 100%);
+  border-color: #052e16;
+  color: #ffffff;
+  text-shadow: 0 1px 1px #052e16;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 0 12px rgba(74, 222, 128, 0.6), 0 3px 0 #052e16;
+}
+
+.slot-spin-btn {
+  padding: 8px 14px;
+  border-radius: 5px;
+  border: 2.5px solid #2b1100;
+  background: linear-gradient(180deg, #fef08a 0%, #facc15 48%, #eab308 52%, #ca8a04 100%);
+  color: #2b1100;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.7px;
+  cursor: pointer;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.72), 0 3px 0 #2b1100;
+}
+
+.slot-spin-btn:hover:not(:disabled) { filter: brightness(1.06); }
+.slot-spin-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+.slot-spin-btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+.slot-spin-btn.is-bonus {
+  background: linear-gradient(180deg, #f9a8d4 0%, #ec4899 48%, #db2777 52%, #9d174d 100%);
+  border-color: #500724;
+  color: #ffffff;
+  text-shadow: 0 1px 0 #500724;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), 0 0 14px rgba(236, 72, 153, 0.65);
+}
+
+.slot-quickstop-btn {
+  padding: 8px 12px;
+  border-radius: 5px;
+  border: 2.5px solid #2b1100;
+  background: linear-gradient(180deg, #475569 0%, #334155 49%, #1e293b 51%, #0f172a 100%);
+  color: #f8fafc;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 3px 0 #2b1100;
+}
+
+.slot-quickstop-btn:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+
+/* BOTTOM DISPLAY: Authentic Veilstone Moonlit Sky, Teal Hills & Golden Rocky Cliff Plateau */
+.voilaroc-bottom-screen {
+  position: relative;
+  height: 196px;
+  border: 3px solid #2b1100;
+  border-radius: 3px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #102a4a 0%, #173a61 52%, #1f4d75 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.55);
+  transition: background 0.35s ease;
+}
+
+.voilaroc-bottom-screen[data-moon="red"] {
+  background: linear-gradient(180deg, #2a0a16 0%, #521325 54%, #6e1a2e 100%);
+}
+
+.voilaroc-bottom-screen[data-moon="white"] {
+  background: linear-gradient(180deg, #12284a 0%, #1f4273 54%, #2c5b94 100%);
+}
+
+.night-stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(#ffffff 1px, transparent 1.3px),
+    radial-gradient(#fde68a 1px, transparent 1.3px);
+  background-size: 68px 50px, 104px 66px;
+  background-position: 12px 14px, 44px 26px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Authentic Centered Moon High in the Veilstone Sky */
+.voilaroc-moon {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle 6px at 34% 38%, rgba(190, 140, 20, 0.25) 0%, transparent 100%),
+    radial-gradient(circle 8px at 64% 62%, rgba(190, 140, 20, 0.2) 0%, transparent 100%),
+    radial-gradient(circle at 40% 34%, #fefce8 0%, #fde68a 58%, #eab308 100%);
+  box-shadow:
+    0 0 0 8px rgba(254, 240, 138, 0.14),
+    0 0 26px rgba(253, 224, 71, 0.72);
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+.voilaroc-bottom-screen[data-moon="white"] .voilaroc-moon {
+  background:
+    radial-gradient(circle 6px at 34% 38%, rgba(100, 116, 139, 0.2) 0%, transparent 100%),
+    radial-gradient(circle at 40% 34%, #ffffff 0%, #e0f2fe 62%, #94a3b8 100%);
+  box-shadow: 0 0 0 8px rgba(224, 242, 254, 0.2), 0 0 28px rgba(224, 242, 254, 0.92);
+}
+
+.voilaroc-bottom-screen[data-moon="red"] .voilaroc-moon {
+  background:
+    radial-gradient(circle 6px at 34% 38%, rgba(127, 29, 29, 0.35) 0%, transparent 100%),
+    radial-gradient(circle at 40% 34%, #fecaca 0%, #ef4444 58%, #991b1b 100%);
+  box-shadow: 0 0 0 8px rgba(239, 68, 68, 0.22), 0 0 28px rgba(239, 68, 68, 0.95);
+  animation: redMoonPulse 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes redMoonPulse {
+  0% { transform: translateX(-50%) scale(1); }
+  100% { transform: translateX(-50%) scale(1.07); }
+}
+
+/* Far Purple-Indigo Sinnoh Mountain Peaks */
+.night-mountains-far {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 58px;
+  height: 44px;
+  background: #5b538a;
+  clip-path: polygon(0 100%, 0 58%, 11% 24%, 23% 54%, 36% 18%, 49% 52%, 64% 16%, 78% 48%, 90% 22%, 100% 48%, 100% 100%);
+  pointer-events: none;
+}
+
+/* Midground Dark Teal-Green Rounded Pine/Bush Hills */
+.night-hills-mid {
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  bottom: 46px;
+  height: 36px;
+  background:
+    radial-gradient(circle 28px at 10% 95%, #2b6e5e 0 80%, #19453b 82%, transparent 86%),
+    radial-gradient(circle 32px at 26% 95%, #34826f 0 80%, #19453b 82%, transparent 86%),
+    radial-gradient(circle 26px at 42% 95%, #245e50 0 80%, #163d34 82%, transparent 86%),
+    radial-gradient(circle 30px at 60% 95%, #2f7866 0 80%, #19453b 82%, transparent 86%),
+    radial-gradient(circle 34px at 78% 95%, #34826f 0 80%, #19453b 82%, transparent 86%),
+    radial-gradient(circle 28px at 93% 95%, #245e50 0 80%, #163d34 82%, transparent 86%);
+  pointer-events: none;
+}
+
+/* Foreground Warm Golden-Ochre Rocky Cliff Plateau (Exact DPPt Clefairy Stage!) */
+.night-golden-cliff {
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: 24px;
+  height: 46px;
+  border-radius: 50% 50% 0 0 / 18px 18px 0 0;
+  border-top: 3px solid #9e6312;
+  background:
+    radial-gradient(ellipse 14px 7px at 18% 58%, #b36e12 0 70%, transparent 74%),
+    radial-gradient(ellipse 18px 8px at 76% 64%, #b36e12 0 70%, transparent 74%),
+    radial-gradient(ellipse 10px 5px at 32% 76%, #9c5c0c 0 70%, transparent 74%),
+    radial-gradient(ellipse 12px 6px at 64% 42%, #c98018 0 70%, transparent 74%),
+    linear-gradient(180deg, #f2be42 0%, #dfa024 45%, #c28014 100%);
+  box-shadow: inset 0 3px 0 rgba(254, 240, 138, 0.55);
+  pointer-events: none;
+}
+
+.night-hud-top {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 8px 0;
+}
+
+/* Crisp DS Double-Bordered Plaque Tags */
+.night-status-pill,
+.night-moon-pill {
+  padding: 2px 7px;
+  border-radius: 2px;
+  background: #141a26;
+  border: 2px solid #cbd5e1;
+  box-shadow: inset 0 0 0 1px #334155, 2px 2px 0 rgba(0, 0, 0, 0.5);
+  color: #f8fafc;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.night-status-pill.is-bonus {
+  background: #be185d;
+  border-color: #fbcfe8;
+  color: #ffffff;
+}
+
+.night-stage-center {
+  position: relative;
+  z-index: 4;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 14px;
+}
+
+.night-actor-img {
+  height: 58px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 3px rgba(92, 52, 8, 0.6));
+}
+
+.night-actor-img.is-ball {
+  height: 30px;
+}
+
+.night-actor-img.ball-roll {
+  animation: ballBounceRoll 0.55s ease-in-out infinite;
+}
+
+.night-actor-img.clefairy-dance {
+  animation: clefairyHop 0.65s ease-in-out infinite;
+}
+
+@keyframes ballBounceRoll {
+  0%, 100% { transform: translateY(0) rotate(-10deg); }
+  50% { transform: translateY(-7px) rotate(12deg); }
+}
+
+@keyframes clefairyHop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.night-speech {
+  margin-bottom: 4px;
+  padding: 4px 10px;
+  border-radius: 3px;
+  background: #fffdf5;
+  border: 2px solid #1e293b;
+  box-shadow: inset 0 0 0 1.5px #cbd5e1, 2px 2px 0 rgba(0, 0, 0, 0.45);
+  color: #1e293b;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.night-speech.is-red-alert {
+  background: #fef2f2;
+  border-color: #dc2626;
+  color: #991b1b;
+}
+
+/* Authentic DS Dialogue Bar at bottom of night stage */
+.night-message-bar {
+  position: relative;
+  z-index: 4;
+  padding: 6px 10px;
+  background: #f8fafc;
+  border-top: 3px solid #2b1100;
+  box-shadow: inset 0 2px 0 #cbd5e1;
+  color: #1a2028;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.night-message-bar.is-win {
+  background: linear-gradient(90deg, #fef3c7 0%, #fde047 50%, #fef3c7 100%);
+  border-top-color: #92400e;
+  box-shadow: inset 0 2px 0 #fffbeb;
+  color: #451a03;
+}
+
+.pt-syms img.pt-wide {
+  width: 34px;
+  height: 22px;
+}
+
+/* Right Side: Caisse & Paytable */
+.casino-side-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.caisse-btn-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.caisse-btn-grid button {
+  padding: 7px 4px;
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.caisse-btn-grid small {
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.paytable-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 7px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  font-size: 11.5px;
+}
+
+.pt-row.pt-jackpot {
+  background: #fffbeb;
+  border-color: #f59e0b;
+}
+
+.pt-syms {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 800;
+}
+
+.pt-syms img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.sym-7-mini {
+  color: #dc2626;
+  font-weight: 900;
+  font-size: 14px;
+  text-shadow: 1px 1px 0 #fde047;
+}
+
+.sym-g-mini {
+  display: inline-block;
+  padding: 0 4px;
+  border-radius: 2px;
+  background: #0f172a;
+  color: #fde047;
+  border: 1px solid #38bdf8;
+  font-size: 11px;
+}
+
+.sym-rep-mini {
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: #0369a1;
+  border: 1px solid #0c4a6e;
+  color: #ffffff;
+  font-size: 9.5px;
+}
+
+.pt-reward {
+  color: #1e293b;
+  font-weight: 700;
+  text-align: right;
+}
+
+.paytable-tip {
+  margin-top: 8px;
+  padding: 7px 8px;
+  background: #fdf2f8;
+  border: 1.5px solid #f472b6;
+  font-size: 11px;
+  line-height: 1.38;
+  color: #500724;
+}
+
+.casino-stats-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+}
+
+.stat-mini-line {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+}
+
+.stat-mini-line strong {
+  color: var(--ink);
+  font-family: 'Consolas', monospace;
+}
+
+/* Comptoir des Lots Grid */
+.casino-prizes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  gap: 10px;
+}
+
+.casino-prize-card {
+  background: var(--card-bg);
+  border: 2px solid var(--frame-dark);
+  box-shadow: inset 0 0 0 2px #ffffff, 2px 2px 0 rgba(26, 32, 40, 0.14);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.casino-prize-card.sold-out {
+  opacity: 0.52;
+}
+
+.casino-prize-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.casino-prize-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 5px;
+  background: var(--card-inner);
+  border: 1.5px solid #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.casino-prize-icon img {
+  max-width: 38px;
+  max-height: 38px;
+  object-fit: contain;
 }
 
 /* SETTINGS */
@@ -1510,3 +3982,1952 @@ select, .search-input {
 @keyframes wobble { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
 @keyframes pastureHop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 @keyframes pastureHeartUp { 0% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -22px); } }
+
+/* === MEGA EVOLUTION & MEGA STONES UI === */
+.sidebar-mega-pill {
+  margin: 0 8px 8px;
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #1e1b4b 0%, #3b0764 52%, #0f172a 100%);
+  border: 2px solid #c084fc;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 10px rgba(192, 132, 252, 0.35);
+  border-radius: 4px;
+}
+.sidebar-mega-pill.hidden { display: none; }
+.sidebar-mega-pill img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 5px rgba(232, 121, 249, 0.7));
+}
+.sidebar-mega-info { min-width: 0; flex: 1; }
+.sidebar-mega-title {
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  color: #f0abfc;
+  font-family: 'Consolas', monospace;
+}
+.sidebar-mega-name {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sidebar-mega-perks {
+  font-size: 9px;
+  font-weight: 700;
+  color: #bae6fd;
+}
+
+.summary-stage.mega-stage-active {
+  background:
+    radial-gradient(circle at center, rgba(217, 70, 239, 0.26) 0%, rgba(56, 189, 248, 0.14) 55%, transparent 75%),
+    linear-gradient(rgba(168, 85, 247, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168, 85, 247, 0.12) 1px, transparent 1px),
+    #f5f3ff;
+  background-size: 100% 100%, 12px 12px, 12px 12px, 100% 100%;
+  border-color: #9333ea;
+}
+
+.summary-mega-box {
+  background: linear-gradient(180deg, #faf5ff 0%, #eff6ff 100%);
+  border: 2px solid #a855f7;
+  padding: 7px 8px;
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.summary-mega-head {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 10.5px;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #6b21a8;
+  letter-spacing: 0.4px;
+}
+.summary-mega-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 6px;
+  background: #ffffff;
+  border: 1.5px solid #d8b4fe;
+}
+.summary-mega-row.is-active {
+  border-color: #9333ea;
+  background: linear-gradient(90deg, #f3e8ff 0%, #e0f2fe 100%);
+}
+.summary-mega-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.summary-mega-left img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.btn-mega-evolve {
+  padding: 5px 9px;
+  border-radius: 3px;
+  border: 2px solid #4c1d95;
+  background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 52%, #06b6d4 100%);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+.btn-mega-evolve:hover:not(:disabled) { filter: brightness(1.1); }
+.btn-mega-evolve:disabled {
+  background: #cbd5e1;
+  border-color: #64748b;
+  color: #475569;
+  text-shadow: none;
+  cursor: not-allowed;
+}
+.btn-mega-evolve.active:disabled {
+  background: linear-gradient(135deg, #7c3aed 0%, #0284c7 100%);
+  border-color: #3b0764;
+  color: #fef08a;
+  opacity: 1;
+}
+
+.mega-stone-badge {
+  display: inline-block;
+  padding: 1px 5px;
+  background: linear-gradient(135deg, #db2777 0%, #7c3aed 55%, #0284c7 100%);
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  border: 1px solid #3b0764;
+}
+.mega-static-warn {
+  display: inline-block;
+  padding: 1px 5px;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #d97706;
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.mega-static-banner {
+  padding: 6px 8px;
+  margin-bottom: 8px;
+  background: #fffbeb;
+  border: 1.5px solid #d97706;
+  color: #92400e;
+  font-size: 11px;
+  font-weight: 700;
+}
+.item-card.is-mega-item,
+.casino-prize-card.is-mega-item {
+  border-color: #9333ea;
+  background: linear-gradient(180deg, #ffffff 0%, #faf5ff 100%);
+}
+.dot-mega {
+  background: linear-gradient(135deg, #ec4899, #8b5cf6, #06b6d4) !important;
+  box-shadow: 0 0 4px rgba(168, 85, 247, 0.8);
+}
+.pocket-dot.dot-megas {
+  background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #06b6d4 100%);
+}
+.fighter-row.is-mega-fighter {
+  border-color: #a855f7;
+  background: linear-gradient(90deg, #faf5ff 0%, #f0f9ff 100%);
+}
+.mega-mini-tag {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 0 4px;
+  background: linear-gradient(135deg, #db2777, #7c3aed, #0284c7);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 900;
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   CASINO VIP DARK VELVET & FESTIVE MARQUEE THEME (SCOPED TO CASINO TAB)
+   ========================================================================== */
+.content.casino-vip-bg {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(168, 22, 86, 0.34) 0%, transparent 58%),
+    repeating-linear-gradient(45deg, rgba(250, 204, 21, 0.035) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(-45deg, rgba(250, 204, 21, 0.035) 0 1px, transparent 1px 22px),
+    linear-gradient(180deg, #1b0b18 0%, #130916 55%, #0c0712 100%) !important;
+}
+
+#tab-casino .voilaroc-marquee {
+  border-color: #d9a036;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 220, 235, 0.35),
+    0 0 20px rgba(234, 179, 8, 0.22),
+    0 6px 14px rgba(0, 0, 0, 0.55);
+}
+
+#tab-casino .voilaroc-bulbs-slim {
+  height: 9px;
+  border-top: 1px solid #2b0f1b;
+  border-bottom: 1px solid #2b0f1b;
+  box-shadow: inset 0 0 6px rgba(250, 204, 21, 0.25);
+}
+
+#tab-casino .voilaroc-cabinet {
+  background: linear-gradient(180deg, #2d1424 0%, #1c0b17 100%);
+  border: 3px solid #d9a036;
+  box-shadow:
+    inset 0 1px 0 rgba(254, 240, 138, 0.35),
+    0 0 24px rgba(217, 160, 54, 0.24),
+    0 10px 24px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+  padding: 0;
+  gap: 0;
+}
+
+#tab-casino .voilaroc-top-screen,
+#tab-casino .voilaroc-bottom-screen {
+  margin: 6px;
+}
+
+#tab-casino .voilaroc-bottom-screen {
+  margin-top: 0;
+}
+
+#tab-casino .subtab-btn {
+  background: linear-gradient(180deg, #2a1426 0%, #1c0c19 100%);
+  border-color: #855c24;
+  color: #f5d89a;
+}
+
+#tab-casino .subtab-btn:hover {
+  border-color: #facc15;
+  color: #fffbeb;
+}
+
+#tab-casino .subtab-btn.active {
+  background: linear-gradient(180deg, #b91c52 0%, #831138 100%);
+  border-color: #fde047;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
+}
+
+#tab-casino .ds-card,
+#tab-casino .casino-prize-card {
+  background: linear-gradient(180deg, #231120 0%, #170b16 100%);
+  border: 2px solid #8a6227;
+  color: #f8eed8;
+  box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.14), 0 6px 16px rgba(0, 0, 0, 0.5);
+}
+
+#tab-casino .casino-paytable-card {
+  border: 2.5px solid #d9a036;
+  box-shadow: 0 0 18px rgba(234, 179, 8, 0.2), 0 6px 16px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+#tab-casino .pc-box-header {
+  background: linear-gradient(180deg, #4a1530 0%, #2d0b1e 100%);
+  border-bottom: 2px solid #8a6227;
+  color: #fde68a;
+}
+
+#tab-casino .muted,
+#tab-casino .subtab-toolbar {
+  color: #d6c2b0;
+}
+
+#tab-casino .pt-row {
+  background: rgba(255, 245, 225, 0.06);
+  border: 1px solid rgba(217, 160, 54, 0.32);
+  color: #f8eed8;
+}
+
+#tab-casino .pt-row.pt-jackpot {
+  background: linear-gradient(90deg, rgba(234, 179, 8, 0.24) 0%, rgba(185, 28, 82, 0.22) 100%);
+  border-color: #facc15;
+  color: #fef08a;
+}
+
+#tab-casino .pt-reward strong {
+  color: #fde047;
+}
+
+#tab-casino .paytable-tip {
+  background: rgba(15, 7, 18, 0.65);
+  border: 1px solid #8a6227;
+  color: #e9d8c5;
+}
+
+#tab-casino .paytable-tip strong {
+  color: #fde047;
+}
+
+#tab-casino .casino-stats-mini .stat-mini-line {
+  border-bottom-color: rgba(217, 160, 54, 0.2);
+}
+
+#tab-casino .casino-stats-mini strong {
+  color: #fde047;
+}
+
+#tab-casino .casino-prize-icon {
+  background: radial-gradient(circle, #351930 0%, #1c0c1a 100%);
+  border-color: #8a6227;
+}
+
+#tab-casino .casino-prize-card.is-mega-item {
+  border-color: #c084fc;
+  background: linear-gradient(180deg, #2d1438 0%, #1a0b24 100%);
+}
+
+/* ==========================================================================
+   ENERGY, REST BEDS (DORTOIR 1-6), BERRIES & TASTES, REGIONAL VOYAGES
+   ========================================================================== */
+.progress-fill.energy-fresh { background: linear-gradient(90deg, #22c55e, #4ade80); }
+.progress-fill.energy-tired { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+.progress-fill.energy-exhausted { background: linear-gradient(90deg, #dc2626, #f87171); }
+
+.nature-taste-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 3px;
+  font-size: 10.5px;
+}
+
+.taste-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 2px;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+.taste-pill.dislike {
+  opacity: 0.72;
+  text-decoration: line-through;
+}
+
+.pocket-dot.dot-berries { background: #ec4899; }
+.dot-bed { background: #38bdf8 !important; }
+.dot-voyage { background: #f59e0b !important; }
+.dot-tired { background: #ef4444 !important; }
+
+.dorm-section-card,
+.voyages-section-card {
+  background: var(--card-bg);
+  border: 2px solid var(--frame-dark);
+  box-shadow: inset 0 0 0 1px #ffffff, 2px 2px 0 rgba(0, 0, 0, 0.14);
+  padding: 10px 12px;
+  margin: 12px 0;
+}
+
+.voyages-section-card.hidden { display: none; }
+
+.dorm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.dorm-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.dorm-tuck-select {
+  padding: 4px 8px;
+  border: 2px solid #64748b;
+  background: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  max-width: 210px;
+}
+
+.dorm-beds-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 8px;
+}
+
+.dorm-bed-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 8px;
+  border: 2px solid #94a3b8;
+  background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+  text-align: center;
+}
+
+.dorm-bed-slot.occupied {
+  border-color: #0284c7;
+  background: linear-gradient(180deg, #eff6ff 0%, #e0f2fe 100%);
+}
+
+.dorm-bed-slot.locked {
+  opacity: 0.62;
+  border-style: dashed;
+  background: #f1f5f9;
+}
+
+.dorm-bed-visual {
+  position: relative;
+  width: 68px;
+  height: 54px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.dorm-bed-bg {
+  position: absolute;
+  bottom: 0;
+  width: 56px;
+  height: 56px;
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.dorm-bed-pet {
+  position: relative;
+  z-index: 2;
+  max-width: 48px;
+  max-height: 44px;
+  margin-bottom: 10px;
+  animation: bedSleepBob 2.4s ease-in-out infinite;
+}
+
+@keyframes bedSleepBob {
+  0%, 100% { transform: scaleY(0.95); }
+  50% { transform: scaleY(0.88) scaleX(1.04); }
+}
+
+.dorm-zzz {
+  position: absolute;
+  top: -2px;
+  right: 4px;
+  font-size: 11px;
+  font-weight: 900;
+  color: #0284c7;
+  animation: pastureHop 1.4s ease-in-out infinite;
+}
+
+.voyages-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 8px;
+}
+
+.voyage-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 70px;
+  padding: 10px 12px;
+  border: 2px solid #0369a1;
+  border-radius: 4px;
+  background: linear-gradient(
+    180deg,
+    #bae6fd 0%,
+    #e0f2fe 28%,
+    #7dd3fc 29%,
+    #4a86c8 31%,
+    #3b76bc 72%,
+    #2f66ab 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.voyage-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(248, 252, 255, 0.94) 0%,
+    rgba(240, 249, 255, 0.84) 32%,
+    rgba(240, 249, 255, 0.14) 45%,
+    rgba(240, 249, 255, 0) 54%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.voyage-card.ready {
+  border-color: #16a34a;
+  background: linear-gradient(
+    180deg,
+    #fef3c7 0%,
+    #fde68a 28%,
+    #86efac 29%,
+    #38bdf8 31%,
+    #0ea5e9 74%,
+    #0284c7 100%
+  );
+}
+
+.voyage-card.ready::after {
+  background: linear-gradient(
+    90deg,
+    rgba(240, 253, 244, 0.95) 0%,
+    rgba(240, 253, 244, 0.84) 32%,
+    rgba(240, 253, 244, 0.14) 45%,
+    rgba(240, 253, 244, 0) 54%
+  );
+}
+
+.voyage-sea-scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Seamless 64x28 tile of curved Pokémon ocean wave arcs + zero-seam GPU loop */
+.voyage-waves {
+  position: absolute;
+  left: 0;
+  right: -64px;
+  top: 31%;
+  bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='28' viewBox='0 0 64 28'%3E%3Cpath d='M4 9 Q12 4 20 9' fill='none' stroke='rgba(224,242,254,0.60)' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M6 12 Q12 9 18 12' fill='none' stroke='rgba(23,55,112,0.24)' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M36 10 Q44 5 52 10' fill='none' stroke='rgba(224,242,254,0.46)' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M18 22 Q26 17 34 22' fill='none' stroke='rgba(224,242,254,0.58)' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M20 25 Q26 22 32 25' fill='none' stroke='rgba(23,55,112,0.24)' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M47 22 Q54 18 61 22' fill='none' stroke='rgba(224,242,254,0.48)' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 64px 28px;
+  background-repeat: repeat;
+  will-change: transform;
+  animation: voyageSeaScroll 2.2s linear infinite;
+}
+
+.voyage-card.ready .voyage-waves {
+  animation-duration: 4.8s;
+}
+
+@keyframes voyageSeaScroll {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-64px, 0, 0); }
+}
+
+.voyage-ferry-wrap {
+  position: absolute;
+  right: 102px;
+  bottom: 7px;
+  display: flex;
+  align-items: flex-end;
+  animation: voyageBoatBob 2.2s ease-in-out infinite;
+}
+
+.voyage-card.ready .voyage-ferry-wrap {
+  animation: voyageBoatBob 3.6s ease-in-out infinite;
+}
+
+@keyframes voyageBoatBob {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%      { transform: translateY(-2.5px) rotate(-1.2deg); }
+}
+
+.voyage-ferry {
+  height: 40px;
+  width: auto;
+  image-rendering: pixelated;
+  transform: scaleX(-1);
+  filter: drop-shadow(0 2px 1px rgba(15, 39, 84, 0.45));
+}
+
+/* Curved frothy V-wake arcs trailing behind the stern */
+.voyage-wake {
+  display: block;
+  width: 54px;
+  height: 22px;
+  margin-right: -14px;
+  margin-bottom: -1px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='22' viewBox='0 0 54 22'%3E%3Cpath d='M52 12 Q38 6 24 10 Q14 13 4 9' fill='none' stroke='rgba(255,255,255,0.88)' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M50 16 Q36 13 22 17 Q12 19 3 16' fill='none' stroke='rgba(224,242,254,0.72)' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M42 8 Q34 4 26 6' fill='none' stroke='rgba(255,255,255,0.62)' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  transform-origin: right center;
+  animation: voyageWakePulse 1.1s ease-in-out infinite;
+}
+
+.voyage-card.ready .voyage-wake {
+  opacity: 0.28;
+}
+
+@keyframes voyageWakePulse {
+  0%, 100% { transform: scaleX(0.92); opacity: 0.78; }
+  50%      { transform: scaleX(1.06); opacity: 1; }
+}
+
+.voyage-info,
+.voyage-action-btn {
+  position: relative;
+  z-index: 2;
+}
+
+.voyage-timer-txt {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.voyage-action-btn {
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+}
+
+.region-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border-radius: 2px;
+}
+
+.berry-flavors-row {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 4px 0;
+}
+
+/* ==========================================================================
+   LA POFFINERIE & LE VERGER — ARTISAN BAKERY, OAK WOOD & CERAMIC TILES
+   ========================================================================== */
+.poffinerie-banner {
+  border-radius: 5px;
+  border: 3px solid #4a210a;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 224, 178, 0.06) 0 8px, transparent 8px 16px),
+    linear-gradient(180deg, #9a3e16 0%, #742a0e 55%, #541c08 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 220, 175, 0.3), 0 4px 0 rgba(74, 33, 10, 0.25);
+  margin-bottom: 12px;
+  overflow: hidden;
+  color: #fffbeb;
+}
+
+.poffinerie-gingham {
+  height: 11px;
+  background-color: #fef3c7;
+  background-image:
+    linear-gradient(90deg, rgba(185, 28, 28, 0.55) 50%, transparent 50%),
+    linear-gradient(rgba(185, 28, 28, 0.55) 50%, transparent 50%);
+  background-size: 14px 14px;
+  border-bottom: 2px solid #4a210a;
+}
+
+.poffinerie-banner-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  flex-wrap: wrap;
+}
+
+.poffinerie-banner-body h2 {
+  font-size: 18px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  text-shadow: 2px 2px 0 #3a1204;
+}
+
+.kitchen-layout {
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.kitchen-stage-card {
+  border: 3px solid #4a210a;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 5px 0 rgba(74, 33, 10, 0.22);
+  background: #fbf2de;
+}
+
+.kitchen-room {
+  display: flex;
+  flex-direction: column;
+  /* Warm ceramic tile wall running seamlessly behind everything */
+  background-color: #fbf2de;
+  background-image:
+    linear-gradient(to right, rgba(180, 120, 72, 0.20) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(180, 120, 72, 0.20) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* UPPER WALL: Larger Oak Cupboard + Fan, Copper Range Hood, Window */
+.kitchen-upper-wall {
+  display: grid;
+  grid-template-columns: 190px 1fr 164px;
+  align-items: end;
+  gap: 8px;
+  padding: 8px 14px 0;
+  min-height: 126px;
+}
+
+.kitchen-upper-cupboard-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cupboard-top-props {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 0 8px;
+  margin-bottom: -2px;
+}
+
+.oak-wall-cupboard {
+  position: relative;
+  width: 178px;
+  height: 76px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 6px;
+  background: linear-gradient(180deg, #9a5525 0%, #7a3e16 100%);
+  border: 2.5px solid #4a210a;
+  border-radius: 3px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 224, 180, 0.35),
+    0 6px 10px rgba(74, 33, 10, 0.28);
+}
+
+.oak-wall-cupboard::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: -4px;
+  right: -4px;
+  height: 5px;
+  background: linear-gradient(180deg, #b86c34 0%, #7c3f18 100%);
+  border: 2px solid #4a210a;
+  border-radius: 2px;
+}
+
+.cupboard-door {
+  position: relative;
+  border: 2px solid #5c2b0e;
+  background: linear-gradient(180deg, #bc7038 0%, #924e1e 100%);
+  border-radius: 2px;
+  box-shadow: inset 0 1px 0 rgba(255, 224, 180, 0.3);
+}
+
+.brass-knob {
+  position: absolute;
+  bottom: 9px;
+  right: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fde047;
+  border: 1.2px solid #78350f;
+}
+
+.cupboard-door:last-child .brass-knob {
+  right: auto;
+  left: 8px;
+}
+
+.spice-jar {
+  width: 17px;
+  height: 25px;
+  border-radius: 3px 3px 2px 2px;
+  border: 1.6px solid #4a210a;
+  background: linear-gradient(180deg, #9a3412 0 26%, #fbbf24 26% 100%);
+}
+.spice-jar.j2 {
+  height: 21px;
+  background: linear-gradient(180deg, #78350f 0 28%, #86efac 28% 100%);
+}
+
+/* Center Range Hood hanging right above the Poffin Stove */
+.kitchen-range-hood {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: stretch;
+  justify-content: flex-start;
+  margin-top: -8px;
+}
+.hood-chimney {
+  width: 78px;
+  height: 44px;
+  background: linear-gradient(90deg, #52525b 0%, #71717a 35%, #3f3f46 100%);
+  border-left: 2.5px solid #18181b;
+  border-right: 2.5px solid #18181b;
+}
+.hood-canopy {
+  position: relative;
+  width: 196px;
+  height: 40px;
+  background: linear-gradient(180deg, #71717a 0%, #3f3f46 75%, #27272a 100%);
+  border: 2.5px solid #18181b;
+  clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.25);
+}
+.hood-trim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 7px;
+  background: linear-gradient(180deg, #d97706 0%, #92400e 100%);
+  border-top: 1.5px solid #451a03;
+}
+
+.kitchen-window {
+  position: relative;
+  width: 152px;
+  height: 98px;
+  border: 4px solid #7c3f18;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.25), 0 4px 6px rgba(74, 33, 10, 0.18);
+  margin-bottom: 4px;
+  justify-self: end;
+}
+.kw-valance {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 15px;
+  z-index: 4;
+  background-color: #fef3c7;
+  background-image:
+    linear-gradient(90deg, rgba(185, 28, 28, 0.58) 50%, transparent 50%),
+    linear-gradient(rgba(185, 28, 28, 0.58) 50%, transparent 50%);
+  background-size: 10px 10px;
+  border-bottom: 2px solid #7f1d1d;
+}
+.kw-sky {
+  position: absolute;
+  inset: 0 0 42% 0;
+  background: linear-gradient(180deg, #60a5fa 0%, #bae6fd 100%);
+}
+.kw-hills {
+  position: absolute;
+  left: -8px; right: -8px; bottom: 26px; height: 26px;
+  background: radial-gradient(ellipse 55% 100% at 30% 100%, #22c55e 0 85%, transparent 86%),
+              radial-gradient(ellipse 60% 100% at 78% 100%, #16a34a 0 85%, transparent 86%);
+}
+.kw-meadow {
+  position: absolute;
+  inset: 64% 0 0 0;
+  background: linear-gradient(180deg, #4ade80 0%, #15803d 100%);
+  border-top: 2px solid #166534;
+}
+.kw-tree {
+  position: absolute;
+  bottom: 14px;
+  width: 30px;
+  height: 36px;
+  object-fit: contain;
+  z-index: 2;
+  pointer-events: none;
+}
+.kw-tree-1 { left: 16px; }
+.kw-tree-2 { right: 16px; }
+.kw-mullion-v {
+  position: absolute;
+  top: 0; bottom: 0; left: 50%;
+  width: 3px; transform: translateX(-50%);
+  background: #7c3f18; pointer-events: none; z-index: 3;
+}
+.kw-mullion-h {
+  position: absolute;
+  left: 0; right: 0; top: 54%;
+  height: 3px; transform: translateY(-50%);
+  background: #7c3f18; pointer-events: none; z-index: 3;
+}
+
+.rotom-appliance {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.12s ease;
+  position: relative;
+  z-index: 2;
+}
+.rotom-appliance:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 7px rgba(249, 115, 22, 0.78));
+}
+.rotom-appliance.app-fan { width: 48px; height: 52px; }
+.rotom-appliance.app-heat { width: 108px; height: 70px; display: block; margin: 0 auto 4px; }
+.rotom-appliance.app-wash { width: 92px; height: 90px; display: block; margin: 0 auto; }
+.rotom-appliance.app-frost { width: 132px; height: 256px; display: block; margin: 0 auto; }
+.rotom-appliance.app-mow-orchard {
+  position: absolute;
+  right: 14px;
+  bottom: 0;
+  width: 52px;
+  height: 36px;
+  z-index: 3;
+}
+
+/* 3-COLUMN ARCHITECTURAL ELEVATION — ONE CONTINUOUS SEAMLESS COUNTERTOP + FULL-HEIGHT FRIDGE */
+.kitchen-elevation {
+  display: grid;
+  grid-template-columns: 146px 1fr 142px;
+  align-items: end;
+  padding: 0 12px;
+}
+
+.kitchen-bay-left {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Exact 34px bottom-anchored oak top plane — identical pixel height in BOTH left & center bays! */
+.counter-surface-left {
+  height: 174px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 8px 4px;
+  background: linear-gradient(
+    0deg,
+    #d6a368 0px,
+    #e5be8a 34px,
+    #7c3f18 34px,
+    #7c3f18 36px,
+    transparent 36px
+  );
+}
+
+.counter-edge-lip {
+  height: 11px;
+  background: linear-gradient(180deg, #deb178 0%, #b57435 65%, #7c3f18 100%);
+  border-top: 2px solid #5c2d0c;
+  border-bottom: 2.5px solid #451a03;
+  box-shadow: inset 0 2px 0 rgba(255, 240, 210, 0.55);
+}
+
+.under-counter-alcove {
+  height: 106px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  background:
+    repeating-linear-gradient(90deg, rgba(60, 25, 8, 0.16) 0 1px, transparent 1px 22px),
+    linear-gradient(180deg, #7c3f18 0%, #5c2b0e 100%);
+  border-left: 2.5px solid #3f1d0b;
+  border-right: 2px solid #3f1d0b;
+}
+
+/* Center Stove Bay */
+.kitchen-bay-center {
+  display: flex;
+  flex-direction: column;
+}
+
+.stove-hearth-surface {
+  height: 174px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 0 10px 0;
+  background:
+    radial-gradient(ellipse 68% 18% at 50% 94%, rgba(24, 24, 27, 0.28) 0%, transparent 72%),
+    linear-gradient(
+      0deg,
+      #d6a368 0px,
+      #e5be8a 34px,
+      #7c3f18 34px,
+      #7c3f18 36px,
+      transparent 36px
+    );
+}
+
+.poffin-hud-strip {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.poffin-dir-badge,
+.poffin-timer-badge {
+  padding: 2px 9px;
+  border-radius: 3px;
+  background: #3f1d0b;
+  border: 1.5px solid #f59e0b;
+  color: #fef08a;
+  font-size: 11px;
+  font-weight: 800;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.poffin-dir-badge.dir-cw {
+  background: #7c2d12;
+  border-color: #fb923c;
+  color: #ffedd5;
+}
+
+.poffin-dir-badge.dir-ccw {
+  background: #0c4a6e;
+  border-color: #38bdf8;
+  color: #e0f2fe;
+}
+
+.poffin-dir-badge.dir-flipped {
+  transform: scale(1.1);
+}
+
+/* SIDE-PROFILE CAST-IRON MARMITE ON STOVE BURNER */
+.poffin-pot-outer {
+  position: relative;
+  width: 196px;
+  height: 138px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  cursor: pointer;
+  user-select: none;
+}
+
+.poffin-pot-outer.cooking {
+  cursor: pointer;
+}
+
+.poffin-pot-outer.pot-bump .poffin-pot-profile {
+  transform: translateY(-2px) scale(1.015);
+}
+
+.poffin-pot-outer.wrong-click .poffin-pot-profile {
+  animation: potWrongShake 0.24s ease;
+}
+
+@keyframes potWrongShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px) rotate(-1.5deg); }
+  75% { transform: translateX(5px) rotate(1.5deg); }
+}
+
+.pot-steam-wrap {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 90px;
+  height: 36px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: 1;
+}
+
+.poffin-pot-outer.cooking .pot-steam-wrap {
+  opacity: 1;
+}
+
+.pot-steam {
+  position: absolute;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 70%);
+  animation: potSteamRise 1.7s ease-out infinite;
+}
+.pot-steam.s1 { left: 16px; animation-delay: 0s; }
+.pot-steam.s2 { left: 38px; width: 20px; height: 20px; animation-delay: 0.55s; }
+.pot-steam.s3 { left: 60px; animation-delay: 1.1s; }
+
+@keyframes potSteamRise {
+  0%   { transform: translateY(4px) scale(0.6); opacity: 0; }
+  30%  { opacity: 0.85; }
+  100% { transform: translateY(-28px) scale(1.45); opacity: 0; }
+}
+
+.poffin-spoon-wrap {
+  position: absolute;
+  top: -34px;
+  left: 50%;
+  width: 14px;
+  height: 52px;
+  margin-left: -7px;
+  transform-origin: 50% 48px;
+  transform: translateX(0px) rotate(16deg);
+  transition: transform 0.08s ease-out;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.poffin-spoon-shaft {
+  width: 12px;
+  height: 48px;
+  margin: 0 auto;
+  border-radius: 6px 6px 3px 3px;
+  background: linear-gradient(90deg, #92400e 0%, #f59e0b 48%, #78350f 100%);
+  border: 2px solid #451a03;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.32);
+}
+
+.poffin-pot-profile {
+  position: relative;
+  width: 152px;
+  height: 82px;
+  z-index: 3;
+  transition: transform 0.07s ease;
+}
+
+.pot-handle {
+  position: absolute;
+  top: 22px;
+  width: 18px;
+  height: 22px;
+  border: 4px solid #18181b;
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
+  z-index: 1;
+}
+.pot-handle-l { left: -12px; }
+.pot-handle-r { right: -12px; }
+
+/* Perspective open top oval rim (back half behind spoon!) */
+.poffin-pot-rim {
+  position: relative;
+  z-index: 2;
+  width: 152px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #52525b 0%, #27272a 55%, #18181b 100%);
+  border: 3px solid #09090b;
+  box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Front curved lip overlaps the spoon base so the spoon plunges INSIDE the pot! */
+.poffin-pot-front-lip {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  width: 152px;
+  height: 16px;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  border-bottom: 5px solid #27272a;
+  box-shadow: 0 2px 0 #09090b;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.poffin-dough {
+  position: relative;
+  width: 132px;
+  height: 19px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 42% 40%, #fef3c7 0%, #f5c97b 60%, #d97706 100%);
+  border: 2px solid #78350f;
+  box-shadow: inset 0 3px 6px rgba(92, 45, 12, 0.45);
+  overflow: hidden;
+  transition: background 0.3s ease;
+}
+
+.poffin-swirl {
+  position: absolute;
+  inset: 2px 10px;
+  border-radius: 50%;
+  border: 2.5px dashed rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+  transition: transform 0.08s linear;
+}
+
+/* Curved cast-iron cauldron belly (in front of spoon!) */
+.poffin-pot-belly {
+  position: relative;
+  z-index: 4;
+  width: 146px;
+  height: 64px;
+  margin: -15px auto 0;
+  border-radius: 14px 14px 52px 52px / 12px 12px 46px 46px;
+  background: linear-gradient(90deg, #18181b 0%, #3f3f46 24%, #52525b 36%, #27272a 68%, #09090b 100%);
+  border: 3px solid #09090b;
+  border-top: none;
+  box-shadow:
+    inset -6px -8px 14px rgba(0, 0, 0, 0.55),
+    0 5px 8px rgba(20, 10, 4, 0.45);
+  overflow: hidden;
+}
+
+.poffin-pot-sheen {
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  width: 14px;
+  height: 36px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.04) 100%);
+  transform: rotate(-8deg);
+}
+
+/* Cast-iron burner grate + live gas flames under the cauldron */
+.stove-burner-base {
+  position: relative;
+  width: 162px;
+  height: 16px;
+  margin-top: -3px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.poffin-flames {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.poffin-pot-outer.cooking .poffin-flames {
+  opacity: 1;
+}
+
+.stove-flame {
+  display: block;
+  width: 12px;
+  height: 16px;
+  border-radius: 50% 50% 35% 35% / 75% 75% 25% 25%;
+  background: radial-gradient(ellipse at 50% 78%, #fef08a 0%, #fb923c 48%, #dc2626 88%);
+  box-shadow: 0 0 8px rgba(249, 115, 22, 0.8);
+  animation: flameFlicker 0.28s ease-in-out infinite alternate;
+}
+.stove-flame.f2 { height: 20px; animation-delay: 0.08s; }
+.stove-flame.f3 { height: 22px; animation-delay: 0.15s; }
+.stove-flame.f4 { height: 19px; animation-delay: 0.05s; }
+.stove-flame.f5 { height: 15px; animation-delay: 0.12s; }
+
+@keyframes flameFlicker {
+  0%   { transform: scaleY(0.88) scaleX(0.95); opacity: 0.88; }
+  100% { transform: scaleY(1.16) scaleX(1.06); opacity: 1; }
+}
+
+.stove-burner-grate {
+  width: 156px;
+  height: 8px;
+  border-radius: 3px 3px 0 0;
+  background: repeating-linear-gradient(90deg, #18181b 0 18px, #3f3f46 18px 26px);
+  border: 2px solid #09090b;
+  border-bottom: none;
+}
+
+.poffin-pot-fx {
+  position: absolute;
+  top: 26px;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  pointer-events: none;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 900;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
+}
+
+/* Built-in Cast-Iron Stove Front Control Panel */
+.stove-control-fascia {
+  height: 106px;
+  padding: 10px 14px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: linear-gradient(180deg, #3f3f46 0%, #27272a 55%, #18181b 100%);
+  border-left: 2px solid #18181b;
+  border-right: 2px solid #18181b;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.14);
+}
+
+.poffin-gauge-wrap {
+  width: 100%;
+  max-width: 230px;
+}
+.poffin-gauge-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #fde68a;
+  margin-bottom: 3px;
+}
+.poffin-gauge-track {
+  position: relative;
+  height: 12px;
+  border-radius: 3px;
+  border: 2px solid #09090b;
+  background: linear-gradient(90deg, #475569 0%, #f59e0b 25%, #22c55e 42%, #22c55e 66%, #f59e0b 80%, #dc2626 100%);
+}
+.poffin-gauge-needle {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 5px;
+  transform: translateX(-50%);
+  background: #ffffff;
+  border: 1.5px solid #0f172a;
+  border-radius: 2px;
+  transition: left 0.08s linear;
+}
+
+.stove-oven-drawer {
+  width: 82%;
+  height: 36px;
+  border: 2px solid #09090b;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #27272a 0%, #18181b 100%);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 7px;
+}
+.stove-drawer-bar {
+  width: 60%;
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #e2e8f0 0%, #94a3b8 100%);
+  border: 1px solid #0f172a;
+}
+
+.kitchen-bay-right {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0 2px 0 6px;
+}
+
+/* Terracotta Kitchen Floor & Bottom Oak Status Bar */
+.kitchen-floor-strip {
+  height: 18px;
+  border-top: 2.5px solid #451a03;
+  background-color: #d9a06c;
+  background-image:
+    linear-gradient(45deg, rgba(146, 64, 14, 0.25) 25%, transparent 25%, transparent 75%, rgba(146, 64, 14, 0.25) 75%),
+    linear-gradient(45deg, rgba(146, 64, 14, 0.25) 25%, transparent 25%, transparent 75%, rgba(146, 64, 14, 0.25) 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+}
+
+.kitchen-status-bar {
+  padding: 8px 14px;
+  background: linear-gradient(180deg, #6b3514 0%, #4a210a 100%);
+  border-top: 2px solid #3a1606;
+  color: #fef3c7;
+}
+.kitchen-status-note {
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.kitchen-side-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.poffin-wood-card {
+  background: #fffdf7;
+  border: 2.5px solid #6b3514;
+  border-radius: 4px;
+  padding: 10px 11px;
+  box-shadow: inset 0 1px 0 #ffffff, 2px 2px 0 rgba(74, 33, 10, 0.16);
+}
+
+.poffin-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  color: #7c2d12;
+  margin-bottom: 8px;
+  padding-bottom: 5px;
+  border-bottom: 1.5px solid #fed7aa;
+}
+
+.poffin-bowl-slots {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 9px;
+}
+.poffin-bowl-slot {
+  height: 50px;
+  border: 2px dashed #c28046;
+  border-radius: 4px;
+  background: #fef9ef;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #92400e;
+}
+.poffin-bowl-slot.filled {
+  border-style: solid;
+  border-color: #b45309;
+  background: #ffedd5;
+}
+.poffin-bowl-slot img { width: 26px; height: 26px; object-fit: contain; }
+
+.poffin-cook-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+}
+
+.btn-poffin-cook {
+  padding: 8px 12px;
+  border-radius: 4px;
+  border: 2px solid #451a03;
+  background: linear-gradient(180deg, #fb923c 0%, #ea580c 52%, #c2410c 100%);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 2px 0 #451a03;
+}
+.btn-poffin-cook:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+.btn-poffin-auto {
+  padding: 8px 10px;
+  border-radius: 4px;
+  border: 2px solid #3f1d0b;
+  background: #334155;
+  color: #e2e8f0;
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.btn-poffin-auto.active {
+  background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+  border-color: #052e16;
+  color: #ffffff;
+}
+
+.poffin-auto-bar-wrap { margin-top: 8px; }
+.poffin-auto-bar-wrap.hidden { display: none; }
+
+.poffin-berry-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 5px;
+  max-height: 155px;
+  overflow-y: auto;
+}
+.poffin-berry-chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 6px;
+  border: 1.5px solid #fed7aa;
+  border-radius: 3px;
+  background: #fffbeb;
+  cursor: pointer;
+  text-align: left;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #451a03;
+}
+.poffin-berry-chip:hover { border-color: #ea580c; background: #ffedd5; }
+.poffin-berry-chip img { width: 20px; height: 20px; object-fit: contain; flex-shrink: 0; }
+
+.poffin-basket-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.poffin-basket-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px;
+  border: 1.5px solid #e5d5c0;
+  border-radius: 3px;
+  background: #fefcf7;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+}
+.poffin-basket-item img { width: 26px; height: 26px; }
+
+/* === SUNNY BERRY ORCHARD (OFFICIAL GEN 4-5 BERRY TREES & LUSH MEADOW) === */
+.orchard-scene-card {
+  border: 3px solid #14532d;
+  border-radius: 5px;
+  /* Rich lush Sinnoh meadow grass texture */
+  background:
+    repeating-linear-gradient(90deg, rgba(22, 101, 52, 0.08) 0 18px, transparent 18px 36px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.06) 0 12px, transparent 12px 24px),
+    linear-gradient(180deg, #65c956 0%, #44a842 48%, #2e8734 100%);
+  padding: 12px;
+  box-shadow: inset 0 2px 0 rgba(220, 252, 231, 0.45), 0 4px 0 rgba(20, 83, 45, 0.3);
+}
+
+.orchard-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: rgba(255, 253, 245, 0.94);
+  border: 2px solid #166534;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 0 rgba(20, 83, 45, 0.2);
+}
+
+.orchard-horizon {
+  position: relative;
+  border: 2.5px solid #166534;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  background: linear-gradient(180deg, #7dd3fc 0%, #bae6fd 42%, #4ade80 42%, #22923c 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5);
+}
+
+.orchard-treeline {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  padding: 14px 16px 0;
+  height: 76px;
+}
+
+.ot-tree {
+  width: 44px;
+  height: 56px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 2px rgba(20, 83, 45, 0.42));
+}
+
+.orchard-fence-wrap {
+  position: relative;
+  margin-top: -12px;
+  padding-bottom: 6px;
+}
+
+.orchard-fence {
+  height: 18px;
+  background:
+    repeating-linear-gradient(90deg, #a16207 0 12px, #713f12 12px 14px, transparent 14px 26px),
+    linear-gradient(180deg, transparent 4px, #854d0e 4px 7px, transparent 7px 11px, #854d0e 11px 14px, transparent 14px);
+}
+
+.orchard-tree-sprite {
+  width: 48px;
+  height: 54px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 2px rgba(30, 12, 2, 0.48));
+}
+
+.orchard-ripe-berry {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  top: -4px;
+  right: 2px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+  animation: pastureHop 1.4s ease-in-out infinite;
+}
+
+.sprayduck-btn-icon {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+.orchard-plots-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.orchard-plot {
+  border: 2.5px solid #5c3415;
+  border-radius: 5px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  /* Rich loamy soil texture */
+  background:
+    radial-gradient(circle 2px at 18% 28%, rgba(69, 26, 3, 0.25) 0 100%, transparent),
+    radial-gradient(circle 2px at 74% 66%, rgba(69, 26, 3, 0.25) 0 100%, transparent),
+    linear-gradient(180deg, #b88454 0%, #9b683b 100%);
+  color: #fffbeb;
+  box-shadow: inset 0 3px 6px rgba(60, 26, 4, 0.35);
+}
+
+.orchard-plot.watered {
+  background:
+    radial-gradient(circle 2px at 22% 30%, rgba(28, 12, 2, 0.35) 0 100%, transparent),
+    radial-gradient(circle 2px at 76% 62%, rgba(28, 12, 2, 0.35) 0 100%, transparent),
+    linear-gradient(180deg, #7c4a21 0%, #5c3312 100%);
+  border-color: #0284c7;
+}
+
+.orchard-plot.ripe {
+  border-color: #facc15;
+  box-shadow: inset 0 3px 6px rgba(60, 26, 4, 0.3), 0 0 12px rgba(250, 204, 21, 0.55);
+}
+
+.orchard-plant-stage {
+  position: relative;
+  width: 64px;
+  height: 54px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.orchard-bush {
+  width: 50px;
+  height: 36px;
+  border-radius: 50% 50% 35% 35%;
+  background: radial-gradient(circle at 35% 30%, #4ade80 0%, #16a34a 60%, #14532d 100%);
+  border: 2px solid #052e16;
+  position: relative;
+}
+
+.orchard-sprout {
+  width: 24px;
+  height: 22px;
+  border-radius: 50% 50% 0 50%;
+  background: #4ade80;
+  border: 2px solid #14532d;
+}
+
+.orchard-ripe-berry {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+  animation: pastureHop 1.4s ease-in-out infinite;
+}
+
+/* === LEGENDARY FUSION & SPECIAL FORM BOX IN PC SUMMARY === */
+.summary-fusion-box {
+  background: linear-gradient(180deg, #eff6ff 0%, #f5f3ff 100%);
+  border: 2px solid #4f46e5;
+  padding: 7px 8px;
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.summary-fusion-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 6px;
+  background: #ffffff;
+  border: 1.5px solid #c7d2fe;
+}
+
+/* ==========================================================================
+   GEN 5 POKÉMON EVOLUTION CEREMONY (CENTERED STAGE SQUARE + CANVAS VFX)
+   ========================================================================== */
+.evo-ceremony-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 10, 24, 0.78);
+  backdrop-filter: blur(4px);
+  animation: evoOverlayFadeIn 0.25s ease-out;
+}
+.evo-ceremony-overlay.hidden { display: none; }
+
+@keyframes evoOverlayFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.evo-ceremony-frame {
+  width: 432px;
+  max-width: 94vw;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 3px solid #cbd5e1;
+  background: #0b1224;
+  box-shadow:
+    0 0 0 2px #0f172a,
+    0 24px 60px rgba(0, 0, 0, 0.75),
+    0 0 38px rgba(56, 189, 248, 0.35);
+  animation: evoFramePop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes evoFramePop {
+  from { transform: scale(0.9); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.evo-stage-square {
+  position: relative;
+  width: 100%;
+  height: 310px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 52%, #1d4ed8 0%, #1e1b4b 54%, #070b1a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.evo-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+.evo-stage-badge {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  z-index: 5;
+  padding: 3px 9px;
+  border-radius: 3px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1.5px solid rgba(125, 211, 252, 0.75);
+  color: #e0f2fe;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+}
+
+.evo-skip-btn {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  z-index: 6;
+  padding: 3px 9px;
+  border-radius: 3px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1.5px solid rgba(148, 163, 184, 0.55);
+  color: #cbd5e1;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.evo-skip-btn:hover {
+  background: rgba(30, 41, 59, 0.95);
+  color: #ffffff;
+  border-color: #7dd3fc;
+}
+.evo-skip-btn.hidden { display: none; }
+
+.evo-pedestal {
+  position: absolute;
+  bottom: 46px;
+  left: 50%;
+  width: 190px;
+  height: 44px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(125, 211, 252, 0.42) 0%, rgba(56, 189, 248, 0.14) 55%, transparent 74%);
+  border: 2px solid rgba(186, 230, 253, 0.45);
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.45), inset 0 0 12px rgba(255, 255, 255, 0.35);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.evo-sprites-anchor {
+  position: relative;
+  width: 184px;
+  height: 184px;
+  margin-top: -12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+
+.evo-sprite {
+  position: absolute;
+  max-width: 152px;
+  max-height: 152px;
+  width: auto;
+  height: auto;
+  min-width: 88px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  will-change: transform, opacity, filter;
+  transform-origin: 50% 62%;
+  pointer-events: none;
+}
+
+.evo-flash-veil {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Classic Gen 5 Framed Dialogue Box */
+.evo-dialogue-box {
+  position: relative;
+  padding: 13px 16px 14px;
+  background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+  border-top: 3px solid #334155;
+  box-shadow: inset 0 2px 0 #ffffff;
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.evo-dialogue-text {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.4;
+}
+
+.evo-reveal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.evo-reveal-footer.hidden { display: none; }
+
+.evo-reveal-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.evo-continue-btn {
+  padding: 6px 16px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+/* === CRASHED DEOXYS METEORITE IN THE PENSION PASTURE === */
+.daycare-pasture {
+  position: relative;
+}
+
+.pasture-meteorite {
+  position: absolute;
+  right: 16px;
+  bottom: 10px;
+  z-index: 5;
+  width: 56px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.pasture-meteorite:hover {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.85));
+}
+
+.meteor-crater {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 52px;
+  height: 18px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, #292524 0%, #57534e 52%, #78716c 76%, rgba(63, 98, 18, 0.55) 100%);
+  border: 1.5px solid #44403c;
+  box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.65);
+}
+
+.meteor-rock {
+  position: relative;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 5px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+}

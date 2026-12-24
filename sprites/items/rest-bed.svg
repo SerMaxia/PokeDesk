@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <!-- Cozy Pokémon Center / PokéBall Rest Cushion Bed -->
+  <ellipse cx="24" cy="39" rx="19" ry="5.5" fill="rgba(15,23,42,0.28)"/>
+  <!-- Outer soft wooden/plush frame -->
+  <rect x="4" y="21" width="40" height="17" rx="8.5" fill="#9a3412" stroke="#291207" stroke-width="2.4"/>
+  <!-- Upper plush rim -->
+  <rect x="6" y="18" width="36" height="14" rx="7" fill="#ef4444" stroke="#450a0a" stroke-width="2"/>
+  <!-- Inner creamy PokéBall cushion -->
+  <ellipse cx="24" cy="24.5" rx="14.5" ry="6.5" fill="#fef3c7" stroke="#78350f" stroke-width="1.6"/>
+  <!-- Pillowy white stripe & center button -->
+  <path d="M10 24.5 H38" stroke="#1e293b" stroke-width="2"/>
+  <circle cx="24" cy="24.5" r="3.4" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+  <!-- Cute pillow tucked at the left -->
+  <ellipse cx="14" cy="21" rx="6" ry="3.5" transform="rotate(-12 14 21)" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <!-- Floating Zzz sleep icons -->
+  <text x="31" y="14" font-family="Arial Black, sans-serif" font-size="9" font-weight="900" fill="#38bdf8" stroke="#0c4a6e" stroke-width="0.7">Z</text>
+  <text x="38" y="9" font-family="Arial Black, sans-serif" font-size="6.5" font-weight="900" fill="#93c5fd" stroke="#0c4a6e" stroke-width="0.5">z</text>
+</svg>

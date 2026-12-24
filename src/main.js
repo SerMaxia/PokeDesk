@@ -233,8 +233,21 @@ function registerIpc() {
   ipcMain.handle('game:releaseDaycareDuplicates', () => engine.releaseDaycareDuplicates());
   ipcMain.handle('game:toggleGym', (_e, petUid) => engine.toggleGym(petUid));
   ipcMain.handle('game:cheerGymPet', (_e, petUid) => engine.cheerGymPet(petUid));
+  ipcMain.handle('game:toggleRestBed', (_e, petUid) => engine.toggleRestBed(petUid));
+  ipcMain.handle('game:feedBerry', (_e, petUid, berryId, autoBuy) => engine.feedBerry(petUid, berryId, autoBuy));
+  ipcMain.handle('game:startRegionalVoyage', (_e, petUid, targetSpeciesId) => engine.startRegionalVoyage(petUid, targetSpeciesId));
+  ipcMain.handle('game:claimRegionalVoyage', (_e, petUid) => engine.claimRegionalVoyage(petUid));
+  ipcMain.handle('game:fuseLegendaryPet', (_e, hostUid, partnerUid) => engine.fuseLegendaryPet(hostUid, partnerUid));
+  ipcMain.handle('game:unfuseLegendaryPet', (_e, hostUid) => engine.unfuseLegendaryPet(hostUid));
+  ipcMain.handle('game:changePetForm', (_e, petUid, targetSpeciesId) => engine.changePetForm(petUid, targetSpeciesId));
+  ipcMain.handle('game:cookPoffin', (_e, berryIds, qualityScore) => engine.cookPoffin(berryIds, qualityScore));
+  ipcMain.handle('game:feedPoffin', (_e, petUid, poffinId) => engine.feedPoffin(petUid, poffinId));
+  ipcMain.handle('game:plantBerry', (_e, slotIdx, berryId) => engine.plantBerry(slotIdx, berryId));
+  ipcMain.handle('game:waterOrchardPlot', (_e, slotIdx) => engine.waterOrchardPlot(slotIdx));
+  ipcMain.handle('game:harvestOrchardPlot', (_e, slotIdx) => engine.harvestOrchardPlot(slotIdx));
 
   ipcMain.handle('game:petCreature', (_e, petUid) => engine.petCreature(petUid));
+  ipcMain.handle('game:deskPlayEvent', (_e, petUid, kind, distancePx, bounces) => engine.deskPlayEvent(petUid, kind, distancePx, bounces));
   ipcMain.handle('game:toggleDesk', (_e, petUid) => engine.toggleDesk(petUid));
   ipcMain.handle('game:setDeskSolo', (_e, petUid) => engine.setDeskSolo(petUid));
   ipcMain.handle('game:syncDeskToTeam', () => engine.syncDeskToTeam());
@@ -247,6 +260,7 @@ function registerIpc() {
   ipcMain.handle('game:releasePet', (_e, petUid) => engine.releasePet(petUid));
 
   ipcMain.handle('game:evolvePet', (_e, petUid, targetSpeciesId) => engine.evolvePet(petUid, targetSpeciesId));
+  ipcMain.handle('game:activateMegaEvolution', (_e, petUid, megaId) => engine.activateMegaEvolution(petUid, megaId));
   ipcMain.handle('game:ascendPet', (_e, targetUid, sacUid) => engine.ascendPet(targetUid, sacUid));
   ipcMain.handle('game:fuseRarity', (_e, uids) => engine.fuseRarity(uids));
 
@@ -258,6 +272,12 @@ function registerIpc() {
   ipcMain.handle('game:buyDailyEvoItem', (_e, slotIdx) => engine.buyDailyEvoItem(slotIdx));
   ipcMain.handle('game:rerollDailyItemsShop', () => engine.rerollDailyItemsShop());
   ipcMain.handle('game:useTrainingItem', (_e, petUid, itemId, autoBuy) => engine.useTrainingItem(petUid, itemId, autoBuy));
+  ipcMain.handle('game:buyCasinoTokens', (_e, amount) => engine.buyCasinoTokens(amount));
+  ipcMain.handle('game:startSlotSpin', () => engine.startSlotSpin());
+  ipcMain.handle('game:resolveSlotSpin', (_e, firstStoppedReel) => engine.resolveSlotSpin(firstStoppedReel));
+  ipcMain.handle('game:buyCasinoPrize', (_e, slotIdx) => engine.buyCasinoPrize(slotIdx));
+  ipcMain.handle('game:rerollDailyCasinoPrizes', () => engine.rerollDailyCasinoPrizes());
+  ipcMain.handle('game:toggleShopReserve', (_e, shopKind, slotIdx) => engine.toggleShopReserve(shopKind, slotIdx));
   ipcMain.handle('game:setBattleStage', (_e, stage) => engine.setBattleStage(stage));
   ipcMain.handle('game:toggleAutoBattle', () => engine.toggleAutoBattle());
 

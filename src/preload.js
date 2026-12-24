@@ -16,9 +16,22 @@ contextBridge.exposeInMainWorld('pocketDesk', {
   releaseDaycareDuplicates: () => ipcRenderer.invoke('game:releaseDaycareDuplicates'),
   toggleGym: (petUid) => ipcRenderer.invoke('game:toggleGym', petUid),
   cheerGymPet: (petUid) => ipcRenderer.invoke('game:cheerGymPet', petUid),
+  toggleRestBed: (petUid) => ipcRenderer.invoke('game:toggleRestBed', petUid),
+  feedBerry: (petUid, berryId, autoBuy) => ipcRenderer.invoke('game:feedBerry', petUid, berryId, autoBuy),
+  startRegionalVoyage: (petUid, targetSpeciesId) => ipcRenderer.invoke('game:startRegionalVoyage', petUid, targetSpeciesId),
+  claimRegionalVoyage: (petUid) => ipcRenderer.invoke('game:claimRegionalVoyage', petUid),
+  fuseLegendaryPet: (hostUid, partnerUid) => ipcRenderer.invoke('game:fuseLegendaryPet', hostUid, partnerUid),
+  unfuseLegendaryPet: (hostUid) => ipcRenderer.invoke('game:unfuseLegendaryPet', hostUid),
+  changePetForm: (petUid, targetSpeciesId) => ipcRenderer.invoke('game:changePetForm', petUid, targetSpeciesId),
+  cookPoffin: (berryIds, qualityScore) => ipcRenderer.invoke('game:cookPoffin', berryIds, qualityScore),
+  feedPoffin: (petUid, poffinId) => ipcRenderer.invoke('game:feedPoffin', petUid, poffinId),
+  plantBerry: (slotIdx, berryId) => ipcRenderer.invoke('game:plantBerry', slotIdx, berryId),
+  waterOrchardPlot: (slotIdx) => ipcRenderer.invoke('game:waterOrchardPlot', slotIdx),
+  harvestOrchardPlot: (slotIdx) => ipcRenderer.invoke('game:harvestOrchardPlot', slotIdx),
 
   // Pets
   petCreature: (petUid) => ipcRenderer.invoke('game:petCreature', petUid),
+  deskPlayEvent: (petUid, kind, distancePx, bounces) => ipcRenderer.invoke('game:deskPlayEvent', petUid, kind, distancePx, bounces),
   toggleDesk: (petUid) => ipcRenderer.invoke('game:toggleDesk', petUid),
   setDeskSolo: (petUid) => ipcRenderer.invoke('game:setDeskSolo', petUid),
   syncDeskToTeam: () => ipcRenderer.invoke('game:syncDeskToTeam'),
@@ -32,6 +45,7 @@ contextBridge.exposeInMainWorld('pocketDesk', {
 
   // Evolution & Fusion
   evolvePet: (petUid, targetSpeciesId) => ipcRenderer.invoke('game:evolvePet', petUid, targetSpeciesId),
+  activateMegaEvolution: (petUid, megaId) => ipcRenderer.invoke('game:activateMegaEvolution', petUid, megaId),
   ascendPet: (targetUid, sacrificeUid) => ipcRenderer.invoke('game:ascendPet', targetUid, sacrificeUid),
   fuseRarity: (uids) => ipcRenderer.invoke('game:fuseRarity', uids),
 
@@ -44,6 +58,12 @@ contextBridge.exposeInMainWorld('pocketDesk', {
   buyDailyEvoItem: (slotIdx) => ipcRenderer.invoke('game:buyDailyEvoItem', slotIdx),
   rerollDailyItemsShop: () => ipcRenderer.invoke('game:rerollDailyItemsShop'),
   useTrainingItem: (petUid, itemId, autoBuy) => ipcRenderer.invoke('game:useTrainingItem', petUid, itemId, autoBuy),
+  buyCasinoTokens: (amount) => ipcRenderer.invoke('game:buyCasinoTokens', amount),
+  startSlotSpin: () => ipcRenderer.invoke('game:startSlotSpin'),
+  resolveSlotSpin: (firstStoppedReel) => ipcRenderer.invoke('game:resolveSlotSpin', firstStoppedReel),
+  buyCasinoPrize: (slotIdx) => ipcRenderer.invoke('game:buyCasinoPrize', slotIdx),
+  rerollDailyCasinoPrizes: () => ipcRenderer.invoke('game:rerollDailyCasinoPrizes'),
+  toggleShopReserve: (shopKind, slotIdx) => ipcRenderer.invoke('game:toggleShopReserve', shopKind, slotIdx),
   setBattleStage: (stage) => ipcRenderer.invoke('game:setBattleStage', stage),
   toggleAutoBattle: () => ipcRenderer.invoke('game:toggleAutoBattle'),
 

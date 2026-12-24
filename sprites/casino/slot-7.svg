@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 56">
+  <defs>
+    <linearGradient id="v7body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff3b30"/>
+      <stop offset="52%" stop-color="#e11d1d"/>
+      <stop offset="76%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#facc15"/>
+    </linearGradient>
+  </defs>
+  <!-- Chunky wide italic Voilaroc 7 with black outer outline + white inner rim -->
+  <path d="M14 7 H71 L53 49 H20 C24 38, 34 27, 45 20 H18 L12 24 L10 12 Z"
+        fill="#1a0900" stroke="#1a0900" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M14 7 H71 L53 49 H20 C24 38, 34 27, 45 20 H18 L12 24 L10 12 Z"
+        fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M16 10 H66 L50 46 H25 C29 36, 39 26, 49 18 H19 L14 20 L13 13 Z"
+        fill="url(#v7body)"/>
+  <!-- Specular top highlight -->
+  <path d="M18 12 H61 L59 15 H18 Z" fill="#ffb4a2" opacity="0.72"/>
+  <!-- Iconic Voilaroc yellow sparkle stars across lower 7 -->
+  <polygon points="36,33 38,37 42,37 39,40 40,44 36,41.5 32,44 33,40 30,37 34,37" fill="#fef08a"/>
+  <polygon points="48,37 49.3,39.8 52,39.8 49.8,41.6 50.6,44.4 48,42.7 45.4,44.4 46.2,41.6 44,39.8 46.7,39.8" fill="#fef08a"/>
+  <circle cx="28" cy="41" r="2" fill="#fef9c3"/>
+</svg>

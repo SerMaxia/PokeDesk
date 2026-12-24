@@ -1,0 +1,1819 @@
+{
+  "version": 1,
+  "megas": [
+    {
+      "id": "venusaur-mega",
+      "baseSpeciesId": "venusaur",
+      "name": "Méga-Florizarre",
+      "stoneId": "venusaurite",
+      "stoneName": "Florizarrite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "venusaur-mega.png",
+      "shinySprite": "venusaur-mega-shiny.png",
+      "types": [
+        "grass",
+        "poison"
+      ],
+      "type": "grass",
+      "baseStats": {
+        "hp": 84,
+        "atk": 68,
+        "def": 80,
+        "spd": 36
+      },
+      "heightDm": 24,
+      "weightHg": 1250
+    },
+    {
+      "id": "charizard-megax",
+      "baseSpeciesId": "charizard",
+      "name": "Méga-Dracaufeu X",
+      "stoneId": "charizardite-x",
+      "stoneName": "Dracaufite X",
+      "isPrimal": false,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "charizard-megax.gif",
+      "shinySprite": "charizard-megax-shiny.gif",
+      "types": [
+        "fire",
+        "dragon"
+      ],
+      "type": "fire",
+      "baseStats": {
+        "hp": 82,
+        "atk": 100,
+        "def": 69,
+        "spd": 45
+      },
+      "heightDm": 20,
+      "weightHg": 1131
+    },
+    {
+      "id": "charizard-megay",
+      "baseSpeciesId": "charizard",
+      "name": "Méga-Dracaufeu Y",
+      "stoneId": "charizardite-y",
+      "stoneName": "Dracaufite Y",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "charizard-megay.png",
+      "shinySprite": "charizard-megay-shiny.png",
+      "types": [
+        "fire",
+        "flying"
+      ],
+      "type": "fire",
+      "baseStats": {
+        "hp": 82,
+        "atk": 74,
+        "def": 40,
+        "spd": 45
+      },
+      "heightDm": 20,
+      "weightHg": 1131
+    },
+    {
+      "id": "blastoise-mega",
+      "baseSpeciesId": "blastoise",
+      "name": "Méga-Tortank",
+      "stoneId": "blastoisinite",
+      "stoneName": "Tortankite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "blastoise-mega.png",
+      "shinySprite": "blastoise-mega-shiny.png",
+      "types": [
+        "water"
+      ],
+      "type": "water",
+      "baseStats": {
+        "hp": 83,
+        "atk": 64,
+        "def": 65,
+        "spd": 35
+      },
+      "heightDm": 19,
+      "weightHg": 1069
+    },
+    {
+      "id": "beedrill-mega",
+      "baseSpeciesId": "beedrill",
+      "name": "Méga-Dardargnan",
+      "stoneId": "beedrillite",
+      "stoneName": "Dardargnite",
+      "isPrimal": false,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "beedrill-mega.gif",
+      "shinySprite": "beedrill-mega-shiny.gif",
+      "types": [
+        "bug",
+        "poison"
+      ],
+      "type": "bug",
+      "baseStats": {
+        "hp": 68,
+        "atk": 102,
+        "def": 40,
+        "spd": 104
+      },
+      "heightDm": 12,
+      "weightHg": 369
+    },
+    {
+      "id": "pidgeot-mega",
+      "baseSpeciesId": "pidgeot",
+      "name": "Méga-Roucarnage",
+      "stoneId": "pidgeotite",
+      "stoneName": "Roucarnagite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "pidgeot-mega.png",
+      "shinySprite": "pidgeot-mega-shiny.png",
+      "types": [
+        "normal",
+        "flying"
+      ],
+      "type": "normal",
+      "baseStats": {
+        "hp": 87,
+        "atk": 41,
+        "def": 40,
+        "spd": 65
+      },
+      "heightDm": 18,
+      "weightHg": 494
+    },
+    {
+      "id": "alakazam-mega",
+      "baseSpeciesId": "alakazam",
+      "name": "Méga-Alakazam",
+      "stoneId": "alakazite",
+      "stoneName": "Alakazamite",
+      "isPrimal": false,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "alakazam-mega.gif",
+      "shinySprite": "alakazam-mega-shiny.gif",
+      "types": [
+        "psychic"
+      ],
+      "type": "psychic",
+      "baseStats": {
+        "hp": 58,
+        "atk": 62,
+        "def": 51,
+        "spd": 84
+      },
+      "heightDm": 18,
+      "weightHg": 600
+    },
+    {
+      "id": "slowbro-mega",
+      "baseSpeciesId": "slowbro",
+      "name": "Méga-Flagadoss",
+      "stoneId": "slowbronite",
+      "stoneName": "Flagadossite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "slowbro-mega.png",
+      "shinySprite": "slowbro-mega-shiny.png",
+      "types": [
+        "water",
+        "psychic"
+      ],
+      "type": "water",
+      "baseStats": {
+        "hp": 100,
+        "atk": 50,
+        "def": 112,
+        "spd": 30
+      },
+      "heightDm": 19,
+      "weightHg": 981
+    },
+    {
+      "id": "gengar-mega",
+      "baseSpeciesId": "gengar",
+      "name": "Méga-Ectoplasma",
+      "stoneId": "gengarite",
+      "stoneName": "Ectoplasmite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "gengar-mega.png",
+      "shinySprite": "gengar-mega-shiny.png",
+      "types": [
+        "ghost",
+        "poison"
+      ],
+      "type": "ghost",
+      "baseStats": {
+        "hp": 63,
+        "atk": 61,
+        "def": 50,
+        "spd": 70
+      },
+      "heightDm": 18,
+      "weightHg": 506
+    },
+    {
+      "id": "kangaskhan-mega",
+      "baseSpeciesId": "kangaskhan",
+      "name": "Méga-Kangourex",
+      "stoneId": "kangaskhanite",
+      "stoneName": "Kangourexite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "kangaskhan-mega.png",
+      "shinySprite": "kangaskhan-mega-shiny.png",
+      "types": [
+        "normal"
+      ],
+      "type": "normal",
+      "baseStats": {
+        "hp": 110,
+        "atk": 74,
+        "def": 55,
+        "spd": 51
+      },
+      "heightDm": 26,
+      "weightHg": 1000
+    },
+    {
+      "id": "pinsir-mega",
+      "baseSpeciesId": "pinsir",
+      "name": "Méga-Scarabrute",
+      "stoneId": "pinsirite",
+      "stoneName": "Scarabruite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "pinsir-mega.png",
+      "shinySprite": "pinsir-mega-shiny.png",
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "type": "bug",
+      "baseStats": {
+        "hp": 68,
+        "atk": 88,
+        "def": 57,
+        "spd": 58
+      },
+      "heightDm": 18,
+      "weightHg": 688
+    },
+    {
+      "id": "gyarados-mega",
+      "baseSpeciesId": "gyarados",
+      "name": "Méga-Léviator",
+      "stoneId": "gyaradosite",
+      "stoneName": "Léviatorite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "gyarados-mega.png",
+      "shinySprite": "gyarados-mega-shiny.png",
+      "types": [
+        "water",
+        "dark"
+      ],
+      "type": "water",
+      "baseStats": {
+        "hp": 100,
+        "atk": 89,
+        "def": 69,
+        "spd": 36
+      },
+      "heightDm": 77,
+      "weightHg": 2938
+    },
+    {
+      "id": "aerodactyl-mega",
+      "baseSpeciesId": "aerodactyl",
+      "name": "Méga-Ptéra",
+      "stoneId": "aerodactylite",
+      "stoneName": "Ptéraïte",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "aerodactyl-mega.png",
+      "shinySprite": "aerodactyl-mega-shiny.png",
+      "types": [
+        "rock",
+        "flying"
+      ],
+      "type": "rock",
+      "baseStats": {
+        "hp": 84,
+        "atk": 80,
+        "def": 51,
+        "spd": 79
+      },
+      "heightDm": 21,
+      "weightHg": 738
+    },
+    {
+      "id": "mewtwo-megax",
+      "baseSpeciesId": "mewtwo",
+      "name": "Méga-Mewtwo X",
+      "stoneId": "mewtwonite-x",
+      "stoneName": "Mewtwoïte X",
+      "isPrimal": false,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "mewtwo-megax.gif",
+      "shinySprite": "mewtwo-megax-shiny.gif",
+      "types": [
+        "psychic",
+        "fighting"
+      ],
+      "type": "psychic",
+      "baseStats": {
+        "hp": 111,
+        "atk": 156,
+        "def": 50,
+        "spd": 59
+      },
+      "heightDm": 24,
+      "weightHg": 1525
+    },
+    {
+      "id": "mewtwo-megay",
+      "baseSpeciesId": "mewtwo",
+      "name": "Méga-Mewtwo Y",
+      "stoneId": "mewtwonite-y",
+      "stoneName": "Mewtwoïte Y",
+      "isPrimal": false,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "mewtwo-megay.gif",
+      "shinySprite": "mewtwo-megay-shiny.gif",
+      "types": [
+        "psychic"
+      ],
+      "type": "psychic",
+      "baseStats": {
+        "hp": 111,
+        "atk": 116,
+        "def": 40,
+        "spd": 69
+      },
+      "heightDm": 24,
+      "weightHg": 1525
+    },
+    {
+      "id": "ampharos-mega",
+      "baseSpeciesId": "ampharos",
+      "name": "Méga-Pharamp",
+      "stoneId": "ampharosite",
+      "stoneName": "Pharampite",
+      "isPrimal": false,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "ampharos-mega.gif",
+      "shinySprite": "ampharos-mega-shiny.gif",
+      "types": [
+        "electric",
+        "dragon"
+      ],
+      "type": "electric",
+      "baseStats": {
+        "hp": 95,
+        "atk": 76,
+        "def": 59,
+        "spd": 30
+      },
+      "heightDm": 17,
+      "weightHg": 769
+    },
+    {
+      "id": "steelix-mega",
+      "baseSpeciesId": "steelix",
+      "name": "Méga-Steelix",
+      "stoneId": "steelixite",
+      "stoneName": "Steelixite",
+      "isPrimal": false,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "steelix-mega.gif",
+      "shinySprite": "steelix-mega-shiny.gif",
+      "types": [
+        "steel",
+        "ground"
+      ],
+      "type": "steel",
+      "baseStats": {
+        "hp": 79,
+        "atk": 81,
+        "def": 88,
+        "spd": 30
+      },
+      "heightDm": 109,
+      "weightHg": 5000
+    },
+    {
+      "id": "scizor-mega",
+      "baseSpeciesId": "scizor",
+      "name": "Méga-Cizayox",
+      "stoneId": "scizorite",
+      "stoneName": "Cizayoxite",
+      "isPrimal": false,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "scizor-mega.gif",
+      "shinySprite": "scizor-mega-shiny.gif",
+      "types": [
+        "bug",
+        "steel"
+      ],
+      "type": "bug",
+      "baseStats": {
+        "hp": 74,
+        "atk": 80,
+        "def": 80,
+        "spd": 39
+      },
+      "heightDm": 21,
+      "weightHg": 1475
+    },
+    {
+      "id": "heracross-mega",
+      "baseSpeciesId": "heracross",
+      "name": "Méga-Scarhino",
+      "stoneId": "heracronite",
+      "stoneName": "Scarhinoïte",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "heracross-mega.png",
+      "shinySprite": "heracross-mega-shiny.png",
+      "types": [
+        "bug",
+        "fighting"
+      ],
+      "type": "bug",
+      "baseStats": {
+        "hp": 84,
+        "atk": 117,
+        "def": 77,
+        "spd": 30
+      },
+      "heightDm": 18,
+      "weightHg": 675
+    },
+    {
+      "id": "houndoom-mega",
+      "baseSpeciesId": "houndoom",
+      "name": "Méga-Démolosse",
+      "stoneId": "houndoominite",
+      "stoneName": "Démolossite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "houndoom-mega.png",
+      "shinySprite": "houndoom-mega-shiny.png",
+      "types": [
+        "dark",
+        "fire"
+      ],
+      "type": "dark",
+      "baseStats": {
+        "hp": 79,
+        "atk": 55,
+        "def": 69,
+        "spd": 63
+      },
+      "heightDm": 17,
+      "weightHg": 438
+    },
+    {
+      "id": "tyranitar-mega",
+      "baseSpeciesId": "tyranitar",
+      "name": "Méga-Tyranocif",
+      "stoneId": "tyranitarite",
+      "stoneName": "Tyranocivite",
+      "isPrimal": false,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "tyranitar-mega.gif",
+      "shinySprite": "tyranitar-mega-shiny.gif",
+      "types": [
+        "rock",
+        "dark"
+      ],
+      "type": "rock",
+      "baseStats": {
+        "hp": 105,
+        "atk": 96,
+        "def": 86,
+        "spd": 37
+      },
+      "heightDm": 24,
+      "weightHg": 2525
+    },
+    {
+      "id": "sceptile-mega",
+      "baseSpeciesId": "sceptile",
+      "name": "Méga-Jungko",
+      "stoneId": "sceptilite",
+      "stoneName": "Jungkite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "sceptile-mega.png",
+      "shinySprite": "sceptile-mega-shiny.png",
+      "types": [
+        "grass",
+        "dragon"
+      ],
+      "type": "grass",
+      "baseStats": {
+        "hp": 74,
+        "atk": 78,
+        "def": 43,
+        "spd": 79
+      },
+      "heightDm": 20,
+      "weightHg": 653
+    },
+    {
+      "id": "blaziken-mega",
+      "baseSpeciesId": "blaziken",
+      "name": "Méga-Braségali",
+      "stoneId": "blazikenite",
+      "stoneName": "Braségalite",
+      "isPrimal": false,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "blaziken-mega.gif",
+      "shinySprite": "blaziken-mega-shiny.gif",
+      "types": [
+        "fire",
+        "fighting"
+      ],
+      "type": "fire",
+      "baseStats": {
+        "hp": 84,
+        "atk": 101,
+        "def": 41,
+        "spd": 56
+      },
+      "heightDm": 22,
+      "weightHg": 650
+    },
+    {
+      "id": "swampert-mega",
+      "baseSpeciesId": "swampert",
+      "name": "Méga-Laggron",
+      "stoneId": "swampertite",
+      "stoneName": "Laggronite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "swampert-mega.png",
+      "shinySprite": "swampert-mega-shiny.png",
+      "types": [
+        "water",
+        "ground"
+      ],
+      "type": "water",
+      "baseStats": {
+        "hp": 105,
+        "atk": 95,
+        "def": 60,
+        "spd": 37
+      },
+      "heightDm": 18,
+      "weightHg": 1024
+    },
+    {
+      "id": "gardevoir-mega",
+      "baseSpeciesId": "gardevoir",
+      "name": "Méga-Gardevoir",
+      "stoneId": "gardevoirite",
+      "stoneName": "Gardevoirite",
+      "isPrimal": false,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "gardevoir-mega.gif",
+      "shinySprite": "gardevoir-mega-shiny.gif",
+      "types": [
+        "psychic",
+        "fairy"
+      ],
+      "type": "psychic",
+      "baseStats": {
+        "hp": 71,
+        "atk": 79,
+        "def": 40,
+        "spd": 56
+      },
+      "heightDm": 19,
+      "weightHg": 605
+    },
+    {
+      "id": "sableye-mega",
+      "baseSpeciesId": "sableye",
+      "name": "Méga-Ténéfix",
+      "stoneId": "sablenite",
+      "stoneName": "Ténéfixite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "sableye-mega.png",
+      "shinySprite": "sableye-mega-shiny.png",
+      "types": [
+        "dark",
+        "ghost"
+      ],
+      "type": "dark",
+      "baseStats": {
+        "hp": 53,
+        "atk": 48,
+        "def": 81,
+        "spd": 30
+      },
+      "heightDm": 6,
+      "weightHg": 138
+    },
+    {
+      "id": "mawile-mega",
+      "baseSpeciesId": "mawile",
+      "name": "Méga-Mysdibule",
+      "stoneId": "mawilite",
+      "stoneName": "Mysdibulite",
+      "isPrimal": false,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "mawile-mega.gif",
+      "shinySprite": "mawile-mega-shiny.gif",
+      "types": [
+        "steel",
+        "fairy"
+      ],
+      "type": "steel",
+      "baseStats": {
+        "hp": 53,
+        "atk": 61,
+        "def": 71,
+        "spd": 30
+      },
+      "heightDm": 7,
+      "weightHg": 144
+    },
+    {
+      "id": "aggron-mega",
+      "baseSpeciesId": "aggron",
+      "name": "Méga-Galeking",
+      "stoneId": "aggronite",
+      "stoneName": "Galekingite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "aggron-mega.png",
+      "shinySprite": "aggron-mega-shiny.png",
+      "types": [
+        "steel"
+      ],
+      "type": "steel",
+      "baseStats": {
+        "hp": 74,
+        "atk": 82,
+        "def": 103,
+        "spd": 30
+      },
+      "heightDm": 25,
+      "weightHg": 4500
+    },
+    {
+      "id": "medicham-mega",
+      "baseSpeciesId": "medicham",
+      "name": "Méga-Charmina",
+      "stoneId": "medichamite",
+      "stoneName": "Charminite",
+      "isPrimal": false,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "medicham-mega.gif",
+      "shinySprite": "medicham-mega-shiny.gif",
+      "types": [
+        "fighting",
+        "psychic"
+      ],
+      "type": "fighting",
+      "baseStats": {
+        "hp": 63,
+        "atk": 71,
+        "def": 43,
+        "spd": 56
+      },
+      "heightDm": 15,
+      "weightHg": 394
+    },
+    {
+      "id": "manectric-mega",
+      "baseSpeciesId": "manectric",
+      "name": "Méga-Élecsprint",
+      "stoneId": "manectite",
+      "stoneName": "Élecsprintite",
+      "isPrimal": false,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "manectric-mega.gif",
+      "shinySprite": "manectric-mega-shiny.gif",
+      "types": [
+        "electric"
+      ],
+      "type": "electric",
+      "baseStats": {
+        "hp": 74,
+        "atk": 52,
+        "def": 46,
+        "spd": 77
+      },
+      "heightDm": 18,
+      "weightHg": 503
+    },
+    {
+      "id": "sharpedo-mega",
+      "baseSpeciesId": "sharpedo",
+      "name": "Méga-Sharpedo",
+      "stoneId": "sharpedonite",
+      "stoneName": "Sharpedite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "sharpedo-mega.png",
+      "shinySprite": "sharpedo-mega-shiny.png",
+      "types": [
+        "water",
+        "dark"
+      ],
+      "type": "water",
+      "baseStats": {
+        "hp": 74,
+        "atk": 80,
+        "def": 48,
+        "spd": 53
+      },
+      "heightDm": 21,
+      "weightHg": 1110
+    },
+    {
+      "id": "camerupt-mega",
+      "baseSpeciesId": "camerupt",
+      "name": "Méga-Camérupt",
+      "stoneId": "cameruptite",
+      "stoneName": "Caméruptite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "camerupt-mega.png",
+      "shinySprite": "camerupt-mega-shiny.png",
+      "types": [
+        "fire",
+        "ground"
+      ],
+      "type": "fire",
+      "baseStats": {
+        "hp": 74,
+        "atk": 74,
+        "def": 62,
+        "spd": 30
+      },
+      "heightDm": 22,
+      "weightHg": 2750
+    },
+    {
+      "id": "altaria-mega",
+      "baseSpeciesId": "altaria",
+      "name": "Méga-Altaria",
+      "stoneId": "altarianite",
+      "stoneName": "Altarite",
+      "isPrimal": false,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "altaria-mega.gif",
+      "shinySprite": "altaria-mega.gif",
+      "types": [
+        "dragon",
+        "fairy"
+      ],
+      "type": "dragon",
+      "baseStats": {
+        "hp": 79,
+        "atk": 76,
+        "def": 63,
+        "spd": 36
+      },
+      "heightDm": 13,
+      "weightHg": 258
+    },
+    {
+      "id": "banette-mega",
+      "baseSpeciesId": "banette",
+      "name": "Méga-Branette",
+      "stoneId": "banettite",
+      "stoneName": "Branettite",
+      "isPrimal": false,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "banette-mega.gif",
+      "shinySprite": "banette-mega-shiny.gif",
+      "types": [
+        "ghost"
+      ],
+      "type": "ghost",
+      "baseStats": {
+        "hp": 67,
+        "atk": 107,
+        "def": 40,
+        "spd": 39
+      },
+      "heightDm": 13,
+      "weightHg": 156
+    },
+    {
+      "id": "absol-mega",
+      "baseSpeciesId": "absol",
+      "name": "Méga-Absol",
+      "stoneId": "absolite",
+      "stoneName": "Absolite",
+      "isPrimal": false,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "absol-mega.gif",
+      "shinySprite": "absol-mega-shiny.gif",
+      "types": [
+        "dark"
+      ],
+      "type": "dark",
+      "baseStats": {
+        "hp": 68,
+        "atk": 82,
+        "def": 40,
+        "spd": 74
+      },
+      "heightDm": 14,
+      "weightHg": 588
+    },
+    {
+      "id": "glalie-mega",
+      "baseSpeciesId": "glalie",
+      "name": "Méga-Oniglali",
+      "stoneId": "glalitite",
+      "stoneName": "Oniglalite",
+      "isPrimal": false,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "glalie-mega.gif",
+      "shinySprite": "glalie-mega-shiny.gif",
+      "types": [
+        "ice"
+      ],
+      "type": "ice",
+      "baseStats": {
+        "hp": 84,
+        "atk": 82,
+        "def": 40,
+        "spd": 56
+      },
+      "heightDm": 18,
+      "weightHg": 3206
+    },
+    {
+      "id": "salamence-mega",
+      "baseSpeciesId": "salamence",
+      "name": "Méga-Drattak",
+      "stoneId": "salamencite",
+      "stoneName": "Drattakite",
+      "isPrimal": false,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "salamence-mega.gif",
+      "shinySprite": "salamence-mega-shiny.gif",
+      "types": [
+        "dragon",
+        "flying"
+      ],
+      "type": "dragon",
+      "baseStats": {
+        "hp": 100,
+        "atk": 78,
+        "def": 85,
+        "spd": 65
+      },
+      "heightDm": 18,
+      "weightHg": 1283
+    },
+    {
+      "id": "metagross-mega",
+      "baseSpeciesId": "metagross",
+      "name": "Méga-Métalosse",
+      "stoneId": "metagrossite",
+      "stoneName": "Métalossite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "metagross-mega.png",
+      "shinySprite": "metagross-mega-shiny.png",
+      "types": [
+        "steel",
+        "psychic"
+      ],
+      "type": "steel",
+      "baseStats": {
+        "hp": 84,
+        "atk": 76,
+        "def": 68,
+        "spd": 72
+      },
+      "heightDm": 19,
+      "weightHg": 6875
+    },
+    {
+      "id": "latias-mega",
+      "baseSpeciesId": "latias",
+      "name": "Méga-Latias",
+      "stoneId": "latiasite",
+      "stoneName": "Latiasite",
+      "isPrimal": false,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "latias-mega.gif",
+      "shinySprite": "latias-mega-shiny.gif",
+      "types": [
+        "dragon",
+        "psychic"
+      ],
+      "type": "dragon",
+      "baseStats": {
+        "hp": 84,
+        "atk": 74,
+        "def": 78,
+        "spd": 50
+      },
+      "heightDm": 17,
+      "weightHg": 500
+    },
+    {
+      "id": "latios-mega",
+      "baseSpeciesId": "latios",
+      "name": "Méga-Latios",
+      "stoneId": "latiosite",
+      "stoneName": "Latiosite",
+      "isPrimal": false,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "latios-mega.gif",
+      "shinySprite": "latios-mega-shiny.gif",
+      "types": [
+        "dragon",
+        "psychic"
+      ],
+      "type": "dragon",
+      "baseStats": {
+        "hp": 84,
+        "atk": 104,
+        "def": 62,
+        "spd": 50
+      },
+      "heightDm": 24,
+      "weightHg": 750
+    },
+    {
+      "id": "rayquaza-mega",
+      "baseSpeciesId": "rayquaza",
+      "name": "Méga-Rayquaza",
+      "stoneId": "meteorite-mega",
+      "stoneName": "Météorite",
+      "isPrimal": false,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "rayquaza-mega.gif",
+      "shinySprite": "rayquaza-mega-shiny.gif",
+      "types": [
+        "dragon",
+        "flying"
+      ],
+      "type": "dragon",
+      "baseStats": {
+        "hp": 110,
+        "atk": 108,
+        "def": 50,
+        "spd": 63
+      },
+      "heightDm": 83,
+      "weightHg": 2581
+    },
+    {
+      "id": "lopunny-mega",
+      "baseSpeciesId": "lopunny",
+      "name": "Méga-Lockpin",
+      "stoneId": "lopunnite",
+      "stoneName": "Lockpinite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "lopunny-mega.png",
+      "shinySprite": "lopunny-mega-shiny.png",
+      "types": [
+        "normal",
+        "fighting"
+      ],
+      "type": "normal",
+      "baseStats": {
+        "hp": 68,
+        "atk": 97,
+        "def": 50,
+        "spd": 77
+      },
+      "heightDm": 14,
+      "weightHg": 416
+    },
+    {
+      "id": "garchomp-mega",
+      "baseSpeciesId": "garchomp",
+      "name": "Méga-Carchacrok",
+      "stoneId": "garchompite",
+      "stoneName": "Carchacrokite",
+      "isPrimal": false,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "garchomp-mega.gif",
+      "shinySprite": "garchomp-mega-shiny.gif",
+      "types": [
+        "dragon",
+        "ground"
+      ],
+      "type": "dragon",
+      "baseStats": {
+        "hp": 113,
+        "atk": 103,
+        "def": 60,
+        "spd": 36
+      },
+      "heightDm": 22,
+      "weightHg": 1188
+    },
+    {
+      "id": "lucario-mega",
+      "baseSpeciesId": "lucario",
+      "name": "Méga-Lucario",
+      "stoneId": "lucarionite",
+      "stoneName": "Lucarite",
+      "isPrimal": false,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "lucario-mega.gif",
+      "shinySprite": "lucario-mega-shiny.gif",
+      "types": [
+        "fighting",
+        "steel"
+      ],
+      "type": "fighting",
+      "baseStats": {
+        "hp": 74,
+        "atk": 94,
+        "def": 49,
+        "spd": 63
+      },
+      "heightDm": 14,
+      "weightHg": 675
+    },
+    {
+      "id": "abomasnow-mega",
+      "baseSpeciesId": "abomasnow",
+      "name": "Méga-Blizzaroi",
+      "stoneId": "abomasite",
+      "stoneName": "Blizzarite",
+      "isPrimal": false,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "abomasnow-mega.gif",
+      "shinySprite": "abomasnow-mega-shiny.gif",
+      "types": [
+        "grass",
+        "ice"
+      ],
+      "type": "grass",
+      "baseStats": {
+        "hp": 95,
+        "atk": 88,
+        "def": 65,
+        "spd": 30
+      },
+      "heightDm": 26,
+      "weightHg": 1694
+    },
+    {
+      "id": "gallade-mega",
+      "baseSpeciesId": "gallade",
+      "name": "Méga-Gallame",
+      "stoneId": "galladite",
+      "stoneName": "Gallamite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "gallade-mega.png",
+      "shinySprite": "gallade-mega-shiny.png",
+      "types": [
+        "psychic",
+        "fighting"
+      ],
+      "type": "psychic",
+      "baseStats": {
+        "hp": 71,
+        "atk": 99,
+        "def": 70,
+        "spd": 66
+      },
+      "heightDm": 19,
+      "weightHg": 650
+    },
+    {
+      "id": "audino-mega",
+      "baseSpeciesId": "audino",
+      "name": "Méga-Nanméouïe",
+      "stoneId": "audinite",
+      "stoneName": "Nanméouïte",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "audino-mega.png",
+      "shinySprite": "audino-mega-shiny.png",
+      "types": [
+        "normal",
+        "fairy"
+      ],
+      "type": "normal",
+      "baseStats": {
+        "hp": 108,
+        "atk": 40,
+        "def": 78,
+        "spd": 30
+      },
+      "heightDm": 13,
+      "weightHg": 388
+    },
+    {
+      "id": "diancie-mega",
+      "baseSpeciesId": "diancie",
+      "name": "Méga-Diancie",
+      "stoneId": "diancite",
+      "stoneName": "Diancite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "diancie-mega.png",
+      "shinySprite": "diancie-mega-shiny.png",
+      "types": [
+        "rock",
+        "fairy"
+      ],
+      "type": "rock",
+      "baseStats": {
+        "hp": 53,
+        "atk": 112,
+        "def": 40,
+        "spd": 83
+      },
+      "heightDm": 8,
+      "weightHg": 110
+    },
+    {
+      "id": "groudon-primal",
+      "baseSpeciesId": "groudon",
+      "name": "Primo-Groudon",
+      "stoneId": "red-orb",
+      "stoneName": "Gemme Rouge",
+      "isPrimal": true,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "groudon-primal.gif",
+      "shinySprite": "groudon-primal-shiny.gif",
+      "types": [
+        "ground",
+        "fire"
+      ],
+      "type": "ground",
+      "baseStats": {
+        "hp": 105,
+        "atk": 103,
+        "def": 71,
+        "spd": 41
+      },
+      "heightDm": 41,
+      "weightHg": 11875
+    },
+    {
+      "id": "kyogre-primal",
+      "baseSpeciesId": "kyogre",
+      "name": "Primo-Kyogre",
+      "stoneId": "blue-orb",
+      "stoneName": "Gemme Bleue",
+      "isPrimal": true,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "kyogre-primal.gif",
+      "shinySprite": "kyogre-primal-shiny.gif",
+      "types": [
+        "water"
+      ],
+      "type": "water",
+      "baseStats": {
+        "hp": 105,
+        "atk": 123,
+        "def": 51,
+        "spd": 41
+      },
+      "heightDm": 53,
+      "weightHg": 4400
+    },
+    {
+      "id": "meganium-mega",
+      "baseSpeciesId": "meganium",
+      "name": "Méga-Méganium",
+      "stoneId": "meganiumite",
+      "stoneName": "Méganiumite",
+      "isPrimal": false,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "meganium-mega.gif",
+      "shinySprite": "meganium-mega-shiny.gif",
+      "types": [
+        "grass",
+        "fairy"
+      ],
+      "type": "grass",
+      "baseStats": {
+        "hp": 84,
+        "atk": 68,
+        "def": 69,
+        "spd": 51
+      },
+      "heightDm": 21,
+      "weightHg": 1256
+    },
+    {
+      "id": "chandelure-mega",
+      "baseSpeciesId": "chandelure",
+      "name": "Méga-Lugulabre",
+      "stoneId": "chandelurite",
+      "stoneName": "Lugulabrite",
+      "isPrimal": false,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "chandelure-mega.gif",
+      "shinySprite": "chandelure-mega-shiny.gif",
+      "types": [
+        "ghost",
+        "fire"
+      ],
+      "type": "ghost",
+      "baseStats": {
+        "hp": 63,
+        "atk": 101,
+        "def": 60,
+        "spd": 61
+      },
+      "heightDm": 12,
+      "weightHg": 429
+    },
+    {
+      "id": "eelektross-mega",
+      "baseSpeciesId": "eelektross",
+      "name": "Méga-Ohmassacre",
+      "stoneId": "eelektrossite",
+      "stoneName": "Ohmassacrite",
+      "isPrimal": false,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "eelektross-mega.gif",
+      "shinySprite": "eelektross-mega-shiny.gif",
+      "types": [
+        "electric"
+      ],
+      "type": "electric",
+      "baseStats": {
+        "hp": 89,
+        "atk": 94,
+        "def": 55,
+        "spd": 48
+      },
+      "heightDm": 25,
+      "weightHg": 1006
+    },
+    {
+      "id": "malamar-mega",
+      "baseSpeciesId": "malamar",
+      "name": "Méga-Sepiatroce",
+      "stoneId": "malamarite",
+      "stoneName": "Sepiatrocite",
+      "isPrimal": false,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "malamar-mega.gif",
+      "shinySprite": "malamar-mega-shiny.gif",
+      "types": [
+        "dark",
+        "psychic"
+      ],
+      "type": "dark",
+      "baseStats": {
+        "hp": 90,
+        "atk": 75,
+        "def": 56,
+        "spd": 58
+      },
+      "heightDm": 18,
+      "weightHg": 588
+    },
+    {
+      "id": "victreebel-mega",
+      "baseSpeciesId": "victreebel",
+      "name": "Méga-Empiflor",
+      "stoneId": "victreebelite",
+      "stoneName": "Empiflorite",
+      "isPrimal": false,
+      "animated": true,
+      "spriteStyle": "gen5ani",
+      "sprite": "victreebel-mega.gif",
+      "shinySprite": "victreebel-mega-shiny.gif",
+      "types": [
+        "grass",
+        "poison"
+      ],
+      "type": "grass",
+      "baseStats": {
+        "hp": 84,
+        "atk": 89,
+        "def": 50,
+        "spd": 52
+      },
+      "heightDm": 20,
+      "weightHg": 194
+    },
+    {
+      "id": "dragonite-mega",
+      "baseSpeciesId": "dragonite",
+      "name": "Méga-Dracolosse",
+      "stoneId": "dragonite-stone",
+      "stoneName": "Dracolossite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "dragonite-mega.png",
+      "shinySprite": "dragonite-mega-shiny.png",
+      "types": [
+        "dragon",
+        "flying"
+      ],
+      "type": "dragon",
+      "baseStats": {
+        "hp": 96,
+        "atk": 101,
+        "def": 63,
+        "spd": 61
+      },
+      "heightDm": 26,
+      "weightHg": 2625
+    },
+    {
+      "id": "feraligatr-mega",
+      "baseSpeciesId": "feraligatr",
+      "name": "Méga-Aligatueur",
+      "stoneId": "feraligatrite",
+      "stoneName": "Aligatueurite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "feraligatr-mega.png",
+      "shinySprite": "feraligatr-mega-shiny.png",
+      "types": [
+        "water",
+        "dragon"
+      ],
+      "type": "water",
+      "baseStats": {
+        "hp": 89,
+        "atk": 87,
+        "def": 65,
+        "spd": 55
+      },
+      "heightDm": 27,
+      "weightHg": 1110
+    },
+    {
+      "id": "emboar-mega",
+      "baseSpeciesId": "emboar",
+      "name": "Méga-Roitiflam",
+      "stoneId": "emboarite",
+      "stoneName": "Roitiflamite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "emboar-mega.png",
+      "shinySprite": "emboar-mega-shiny.png",
+      "types": [
+        "fire",
+        "fighting"
+      ],
+      "type": "fire",
+      "baseStats": {
+        "hp": 116,
+        "atk": 97,
+        "def": 54,
+        "spd": 44
+      },
+      "heightDm": 19,
+      "weightHg": 1875
+    },
+    {
+      "id": "clefable-mega",
+      "baseSpeciesId": "clefable",
+      "name": "Méga-Mélodelfe",
+      "stoneId": "clefabilite",
+      "stoneName": "Mélodelfite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "clefable-mega.png",
+      "shinySprite": "clefable-mega-shiny.png",
+      "types": [
+        "fairy",
+        "flying"
+      ],
+      "type": "fairy",
+      "baseStats": {
+        "hp": 100,
+        "atk": 72,
+        "def": 61,
+        "spd": 47
+      },
+      "heightDm": 15,
+      "weightHg": 500
+    },
+    {
+      "id": "starmie-mega",
+      "baseSpeciesId": "starmie",
+      "name": "Méga-Staross",
+      "stoneId": "starmite",
+      "stoneName": "Starossite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "starmie-mega.png",
+      "shinySprite": "starmie-mega-shiny.png",
+      "types": [
+        "water",
+        "psychic"
+      ],
+      "type": "water",
+      "baseStats": {
+        "hp": 63,
+        "atk": 80,
+        "def": 57,
+        "spd": 77
+      },
+      "heightDm": 13,
+      "weightHg": 1000
+    },
+    {
+      "id": "skarmory-mega",
+      "baseSpeciesId": "skarmory",
+      "name": "Méga-Airmure",
+      "stoneId": "skarmorite",
+      "stoneName": "Airmurite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "skarmory-mega.png",
+      "shinySprite": "skarmory-mega-shiny.png",
+      "types": [
+        "steel",
+        "flying"
+      ],
+      "type": "steel",
+      "baseStats": {
+        "hp": 68,
+        "atk": 68,
+        "def": 81,
+        "spd": 52
+      },
+      "heightDm": 20,
+      "weightHg": 631
+    },
+    {
+      "id": "froslass-mega",
+      "baseSpeciesId": "froslass",
+      "name": "Méga-Momartik",
+      "stoneId": "froslassite",
+      "stoneName": "Momartikite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "froslass-mega.png",
+      "shinySprite": "froslass-mega-shiny.png",
+      "types": [
+        "ice",
+        "ghost"
+      ],
+      "type": "ice",
+      "baseStats": {
+        "hp": 74,
+        "atk": 72,
+        "def": 51,
+        "spd": 75
+      },
+      "heightDm": 15,
+      "weightHg": 333
+    },
+    {
+      "id": "heatran-mega",
+      "baseSpeciesId": "heatran",
+      "name": "Méga-Heatran",
+      "stoneId": "heatranite",
+      "stoneName": "Heatranite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "heatran-mega.png",
+      "shinySprite": "heatran-mega-shiny.png",
+      "types": [
+        "fire",
+        "steel"
+      ],
+      "type": "fire",
+      "baseStats": {
+        "hp": 96,
+        "atk": 99,
+        "def": 72,
+        "spd": 50
+      },
+      "heightDm": 20,
+      "weightHg": 5375
+    },
+    {
+      "id": "excadrill-mega",
+      "baseSpeciesId": "excadrill",
+      "name": "Méga-Minotaupe",
+      "stoneId": "excadrillite",
+      "stoneName": "Minotaupite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "excadrill-mega.png",
+      "shinySprite": "excadrill-mega-shiny.png",
+      "types": [
+        "ground",
+        "steel"
+      ],
+      "type": "ground",
+      "baseStats": {
+        "hp": 116,
+        "atk": 97,
+        "def": 53,
+        "spd": 60
+      },
+      "heightDm": 8,
+      "weightHg": 505
+    },
+    {
+      "id": "golurk-mega",
+      "baseSpeciesId": "golurk",
+      "name": "Méga-Golemastoc",
+      "stoneId": "golurkite",
+      "stoneName": "Golemastocite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "golurk-mega.png",
+      "shinySprite": "golurk-mega-shiny.png",
+      "types": [
+        "ground",
+        "ghost"
+      ],
+      "type": "ground",
+      "baseStats": {
+        "hp": 93,
+        "atk": 93,
+        "def": 65,
+        "spd": 35
+      },
+      "heightDm": 33,
+      "weightHg": 4125
+    },
+    {
+      "id": "chesnaught-mega",
+      "baseSpeciesId": "chesnaught",
+      "name": "Méga-Blindépique",
+      "stoneId": "chesnaughtite",
+      "stoneName": "Blindépiquite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "chesnaught-mega.png",
+      "shinySprite": "chesnaught-mega-shiny.png",
+      "types": [
+        "grass",
+        "fighting"
+      ],
+      "type": "grass",
+      "baseStats": {
+        "hp": 92,
+        "atk": 82,
+        "def": 78,
+        "spd": 44
+      },
+      "heightDm": 19,
+      "weightHg": 1125
+    },
+    {
+      "id": "delphox-mega",
+      "baseSpeciesId": "delphox",
+      "name": "Méga-Goupelin",
+      "stoneId": "delphoxite",
+      "stoneName": "Goupelinite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "delphox-mega.png",
+      "shinySprite": "delphox-mega-shiny.png",
+      "types": [
+        "fire",
+        "psychic"
+      ],
+      "type": "fire",
+      "baseStats": {
+        "hp": 79,
+        "atk": 85,
+        "def": 58,
+        "spd": 72
+      },
+      "heightDm": 18,
+      "weightHg": 488
+    },
+    {
+      "id": "greninja-mega",
+      "baseSpeciesId": "greninja",
+      "name": "Méga-Amphinobi",
+      "stoneId": "greninjite",
+      "stoneName": "Amphinobite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "greninja-mega.png",
+      "shinySprite": "greninja-mega-shiny.png",
+      "types": [
+        "water",
+        "dark"
+      ],
+      "type": "water",
+      "baseStats": {
+        "hp": 76,
+        "atk": 88,
+        "def": 45,
+        "spd": 85
+      },
+      "heightDm": 18,
+      "weightHg": 500
+    },
+    {
+      "id": "hawlucha-mega",
+      "baseSpeciesId": "hawlucha",
+      "name": "Méga-Brutalibré",
+      "stoneId": "hawluchite",
+      "stoneName": "Brutalibrite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "hawlucha-mega.png",
+      "shinySprite": "hawlucha-mega-shiny.png",
+      "types": [
+        "fighting",
+        "flying"
+      ],
+      "type": "fighting",
+      "baseStats": {
+        "hp": 82,
+        "atk": 81,
+        "def": 50,
+        "spd": 78
+      },
+      "heightDm": 9,
+      "weightHg": 269
+    },
+    {
+      "id": "drampa-mega",
+      "baseSpeciesId": "drampa",
+      "name": "Méga-Draïeul",
+      "stoneId": "drampite",
+      "stoneName": "Draïeulite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "drampa-mega.png",
+      "shinySprite": "drampa-mega-shiny.png",
+      "types": [
+        "normal",
+        "dragon"
+      ],
+      "type": "normal",
+      "baseStats": {
+        "hp": 82,
+        "atk": 93,
+        "def": 64,
+        "spd": 31
+      },
+      "heightDm": 35,
+      "weightHg": 2313
+    },
+    {
+      "id": "golisopod-mega",
+      "baseSpeciesId": "golisopod",
+      "name": "Méga-Sarmuraï",
+      "stoneId": "golisopodite",
+      "stoneName": "Sarmuraïte",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "golisopod-mega.png",
+      "shinySprite": "golisopod-mega-shiny.png",
+      "types": [
+        "bug",
+        "water"
+      ],
+      "type": "bug",
+      "baseStats": {
+        "hp": 79,
+        "atk": 94,
+        "def": 81,
+        "spd": 33
+      },
+      "heightDm": 24,
+      "weightHg": 1350
+    },
+    {
+      "id": "baxcalibur-mega",
+      "baseSpeciesId": "baxcalibur",
+      "name": "Méga-Glaivodo",
+      "stoneId": "baxcaliburite",
+      "stoneName": "Glaivodite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "baxcalibur-mega.png",
+      "shinySprite": "baxcalibur-mega-shiny.png",
+      "types": [
+        "dragon",
+        "ice"
+      ],
+      "type": "dragon",
+      "baseStats": {
+        "hp": 121,
+        "atk": 103,
+        "def": 64,
+        "spd": 59
+      },
+      "heightDm": 25,
+      "weightHg": 2625
+    },
+    {
+      "id": "glimmora-mega",
+      "baseSpeciesId": "glimmora",
+      "name": "Méga-Floréclat",
+      "stoneId": "glimmorite",
+      "stoneName": "Floréclatite",
+      "isPrimal": false,
+      "animated": false,
+      "spriteStyle": "gen5",
+      "sprite": "glimmora-mega.png",
+      "shinySprite": "glimmora-mega-shiny.png",
+      "types": [
+        "rock",
+        "poison"
+      ],
+      "type": "rock",
+      "baseStats": {
+        "hp": 87,
+        "atk": 90,
+        "def": 63,
+        "spd": 59
+      },
+      "heightDm": 18,
+      "weightHg": 563
+    }
+  ]
+}
